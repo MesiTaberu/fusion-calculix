@@ -1,0 +1,11 @@
+{
+  "arpack": "win-64/arpack-3.9.1-nompi_h1f7371d_102.conda",
+  "calculix": "win-64/calculix-2.24-pl5321h7abefab_0.conda",
+  "libblas": "win-64/libblas-3.11.0-12_h0adab6e_openblas.conda",
+  "libgcc": "win-64/libgcc-16.2.0-h110b43a_8.conda",
+  "libgfortran5": "win-64/libgfortran5-16.2.0-h7c9de5e_8.conda",
+  "libgomp": "win-64/libgomp-16.2.0-h8ee18e1_8.conda",
+  "liblapack": "win-64/liblapack-3.11.0-12_hd232482_openblas.conda",
+  "libopenblas": "win-64/libopenblas-0.3.34-pthreads_h952cde7_2.conda",
+  "libwinpthread": "win-64/libwinpthread-12.0.0.r4.gg4f2fc60ca-h11686cb_12.conda"
+}

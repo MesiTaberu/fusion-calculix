@@ -1,0 +1,12 @@
+gmsh>=4.15
+numpy
+scipy
+pandas
+pyvista>=0.49
+matplotlib
+pyyaml
+psutil
+meshio
+pytest
+nbformat
+

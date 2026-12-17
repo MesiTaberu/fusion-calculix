@@ -1,0 +1,13 @@
+.venv/
+tools/
+__pycache__/
+.pytest_cache/
+*.log
+results/
+*.zip
+*.pyc
+
+.ruff_cache/
+models/*/*
+!models/*/main.inp
+

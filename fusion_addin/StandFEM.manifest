@@ -1,0 +1,4 @@
+{
+ "autodeskProduct":"Fusion360","type":"addin","id":"63d9a780-d006-476f-9a73-d602a916934d",
+ "author":"StandFEM","description":{"":"CalculiX | StandFEM"},"version":"0.1.0","runOnStartup":false,"supportedOS":"windows"
+}

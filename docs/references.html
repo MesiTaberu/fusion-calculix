@@ -1,0 +1,30 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{font-family:"Yu Gothic UI",Meiryo,sans-serif;max-width:990px;margin:auto;padding:4vw;background:#fafaf7;color:#213337;font-size:16px;line-height:1.9}
+h1{font-size:clamp(24px,3vw,37px);line-height:1.4;color:#143e40;margin:.4em 0 1em}
+h2{margin:2em 0 .4em;font-size:1.38em;color:#185653;border-top:1px solid #b8cbc6;padding-top:.8em}
+a{color:#00665b}strong{background:#f8edce;padding:3px}table{display:block;overflow:auto;border-spacing:0;font-size:.92em;line-height:1.6;font-variant-numeric:tabular-nums}td,th{padding:9px 13px;border-bottom:1px solid #cddcd6;white-space:nowrap}th{background:#164c4a;color:white}td{background:white}tr:nth-child(even) td{background:#eaf2f0}img{width:100%;max-width:810px;margin:1em auto;display:block}header{letter-spacing:.12em;font-weight:bold;color:#227469;font-size:.8em}nav{font-size:.90em;display:flex;flex-wrap:wrap;gap:1em}li{margin-bottom:.9em}
+@media print{body{font-size:10pt;padding:0}h2{break-after:avoid}img,table{break-inside:avoid}td,th{padding:3px 5px}nav{display:none}}
+</style><title>StandFEM | OakStand</title></head><body><header>STAND FEM &nbsp; / &nbsp; 01 &nbsp; · &nbsp; OAKSTAND</header><nav><a href="report.html">解析結果</a><a href="references.html">出典・検証環境</a><a href="summary.csv">7荷重</a><a href="balance.csv">釣合い</a><a href="study.csv">比較表</a></nav><h1>動作記録と参照元</h1>
+<h2>確認範囲</h2>
+<ul>
+<li>Windows実機、Python 3.12.10、Fusion 2707.1.23、Gmsh 4.15.2、CalculiX 2.24、PyVista 0.49.3。依存バージョンはwindows.lockとscripts/windows-packages.json。細メッシュ7ステップの初回解法は約22秒、RSS最大約474 MB、4スレッド。前処理と後処理は別。3水準と接触結果はquality.csv、convergence.csv、joints.csv。外表面22,564頂点と45,128三角形、座標APIの最大差0.0000038 cm、RGBA全値一致。天板のみの軽量表示2,952三角形。メニュー3群21コマンドの登録・解除と描画関数を実機試験。全操作の通し試験は未実施。</li>
+<li>WSLコマンドは未インストールと応答したため、Ubuntuスクリプトは未実行。Windowsのシステム機能には変更なし。</li>
+<li>実ColabのCPUは2、RAM約12.67 GB。Python 3.13.18、aptのcalculix-ccx 2.21、libglu1-mesa、libegl1、libgl1、pipのGmsh 4.15.2、PyVista 0.49.3、meshio 5.3.5を確認。単位長C3D4でE=600、ν=0、X方向1 N、自由度1個、計算Ux=0.010000 mm。Google Drive容量超過およびChrome拡張のローカルファイル転送権限がなく、クラウド上での家具計算と永続保存は未試験。CADは送信していない。</li>
+<li>数値検証は梁2種、全7ケース、床固定比較、異方性感度、木板と金具の圧縮接触、木ネジの分散ばね、38行の骨組比較、10行の板厚比較。滑り・浮上後の床接触、ねじ山・穴縁、材料破壊、疲労、固有振動、DOE、規格認証は対象外。</li>
+</ul>
+<h2>技術資料</h2>
+<ul>
+<li><a href="https://www.calculix.de/">CalculiX 配布元</a> と <a href="https://www.dhondt.de/">Dhondtの公式ページ</a>、<a href="https://www.dhondt.de/ccx_2.24.pdf">ccx 2.24マニュアル</a> 6.2.7、6.2.41、6.2.42、7.121。SPRING2とORIENTATIONで固定局所方向を指定する。SPRINGAの変形依存方向は採用していない。</li>
+<li><a href="https://gmsh.info/doc/texinfo/gmsh.html">Gmsh リファレンス</a> のOCC fragment、element ordering、getElementQualities。<a href="https://github.com/calculix/ccx2paraview">ccx2paraview</a> はASCII FRD変換候補。今回の出力とDATの相互照合用に限定パーサーを実装。バイナリ、別の出力順、複数増分を一般的に解釈する機能はない。</li>
+<li><a href="https://docs.pyvista.org/">PyVista</a> のUnstructuredGrid、warp_by_vector、clipを使用。<a href="https://research.google.com/colaboratory/faq.html">ColabのFAQ</a> を参照し対話実行を前提にした。</li>
+<li>Autodesk公式の <a href="https://help.autodesk.com/cloudhelp/ENU/Fusion-360-API/files/CustomGraphicsSample_Sample.htm">サンプル</a>、<a href="https://help.autodesk.com/cloudhelp/ENU/Fusion-360-API/files/fusion_CustomGraphicsCoordinates_create.htm">座標</a>、<a href="https://help.autodesk.com/cloudhelp/ENU/Fusion-360-API/files/fusion_CustomGraphicsGroup_addMesh.htm">三角形</a>、<a href="https://help.autodesk.com/cloudhelp/ENU/Fusion-360-API/files/fusion_CustomGraphicsVertexColorEffect_create.htm">頂点色</a>。実機ではCustomGraphicsCoordinates.colorsにRGBAを設定してmesh.colorに効果を付与した。</li>
+<li>木材の暫定密度・弾性率は <a href="https://www.wood-database.com/white-oak/">ホワイトオーク</a> と <a href="https://www.wood-database.com/rubberwood/">ラバーウッド</a> の代表値に照合。異方性比は <a href="https://www.fpl.fs.usda.gov/documnts/fplgtr/fplgtr282/chapter_05_fpl_gtr282.pdf">USDA Wood Handbook 第5章</a> 表5–1。欠落定数は仮定として明示した。材等級の保証値ではない。</li>
+<li><a href="https://www.sciencedirect.com/science/article/pii/S0950061822020542">木ネジ引抜・支圧剛性の研究</a>、<a href="https://link.springer.com/article/10.1007/s00107-021-01740-0">ねじの軸力分布実験</a>、<a href="https://www.dibt.de/pdf_storage/2022/ETA-12%210063%288.06.03-114%2122%29e.pdf">製品別技術評価の例</a>。径、埋込み長、繊維方向の依存性があり、本件と同条件の製品データは未決定。解析ばねの数値をこれらの資料から直接転用していない。</li>
+<li><a href="https://webdesk.jsa.or.jp/books/W11M0090/index/?bunsyo_id=JIS+S+1205%3A1998">JIS S 1205</a>、<a href="https://www.boken.or.jp/find_items/lifestyle_goods/furniture_interior/desk/48462/">机・テーブル試験方法の解説</a>、<a href="https://knowledge.bsigroup.com/products/office-furniture-work-tables-safety-strength-and-durability-requirements">EN 527-2のBSI案内</a>。規格本文全条項との適合照合は行っていない。</li>
+</ul>
+<h2>配布前の追試</h2>
+<ul>
+<li>Notebookのセル02〜17はWindows上で同梱のZIPを展開し、作業先をローカルに置換して実行した。依存インストール、Drive、ブラウザダウンロードはこの試験から除外し、結果ZIPの作成まで確認。初回はdocs未作成で停止したため梁検証側を修正した。</li>
+<li>3Dばね版のLC04もFusionで頂点26,996・三角形53,944を確認した。分離した部品の境界面を含む。色配列は一致し、最大座標差は0.0000038 cm。表示凡例は全表面の最小−0.288566 mm、最大+0.047603 mm。上面のみの集計と対象範囲が異なる。</li>
+</ul></body></html>
