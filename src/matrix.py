@@ -143,7 +143,7 @@ def export(rows, out, detail=False):
 def main():
     p = argparse.ArgumentParser()
     for key, choices in dict(
-        variant=["v03", "v02", "all"],
+        variant=["v03", "v02","v03_6100", "all"],
         mesh=LEVELS,
         material=["orthotropic", "isotropic", "both", "transverse", "yaml"],
         connection=["fixed", "joint", "both"],

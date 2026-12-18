@@ -109,7 +109,7 @@ def select_project():
     new = root
     if d.rootComponent.allOccurrences.count == 12:
         parts = active_parts()
-        for v in ["v02", "v03"]:
+        for v in ["v02", "v03","v03_6100"]:
             directory = ci_io.variant_path(root, v)
             if (directory / "cad/parts.json").exists() and ci_io.compatible(
                 ci_io.inventory(root, v), parts
@@ -243,7 +243,7 @@ def launch(action):
                     "scripts.fusion_job",
                     action,
                     "--variant",
-                    "v03" if project.name == "v03" else "v02",
+                    project.name if project.name.startswith("v03") else "v02",
                     "--mesh",
                     "fine",
                     "--material",

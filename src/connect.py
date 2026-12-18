@@ -60,6 +60,8 @@ def build(level="coarse", case="LC04", stiff=False):
         )
     screw = cfg("study")["screw"]
     opts = cfg("study")["cad_screws"]
+    distribution = cfg("study").get("distribution")
+    refs, weights, equations = [], [], []
     slots = []
     patches = []
     springs = []
@@ -128,6 +130,34 @@ def build(level="coarse", case="LC04", stiff=False):
             assert len(sel) > 0
             used.update(sel)
             ka, kt = (1e5, 1e5) if stiff else (screw["axial"], screw["shear"])
+            if distribution:
+                from .distribution import fit, equation
+
+                ixseat, coeff = fit(x[ids], w[ids], center, distribution["radius"])
+                ns = ids[ixseat]
+                I = len(X) + len(refs)
+                for k in (i, j):
+                    ref = len(X) + len(refs)
+                    refs.append(center)
+                    nodes = [ix[k][node] for node in ns]
+                    equation(equations, ref, nodes, coeff)
+                    weights.append([nodes, coeff.tolist()])
+                for axis, K in enumerate([ka, kt, kt], 1):
+                    spring(springs, [(I, I + 1)], axis, K, ori)
+                slots.append(
+                    [
+                        label,
+                        row,
+                        I,
+                        I + 1,
+                        *normal,
+                        ka,
+                        kt,
+                        *center,
+                        np.linalg.norm(coeff @ x[ns] - center),
+                    ]
+                )
+                continue
             for axis, K in enumerate([ka, kt, kt], 1):
                 spring(springs, pairs(sel), axis, K / len(sel), ori)
             for k, (I, J) in zip(sel, pairs(sel)):
@@ -149,6 +179,19 @@ def build(level="coarse", case="LC04", stiff=False):
 
     for args in interfaces(x, e, p, names, cfg("geometry")):
         interface(*args)
+    if refs:
+        with (target / "mesh.inp").open("a") as f:
+            print("*NODE", file=f)
+            for n, q in enumerate(refs, len(X) + 1):
+                print(n, *q, sep=",", file=f)
+        springs.extend(equations)
+        (target / "weights.json").write_text(json.dumps(weights))
+        output = target / "outputs.inp"
+        output.write_text(
+            output.read_text()
+            .replace("*NODE FILE", "*NODE FILE,NSET=ALLN")
+            .replace("*EL FILE", "*EL FILE,NSET=ALLN")
+        )
     (target / "connections.inp").write_text("\n".join(springs) + "\n")
     (target / "contacts.inp").write_text("\n".join(contact) + "\n")
     pd.DataFrame(
@@ -174,8 +217,19 @@ def read(target):
     stress = vm(ip[steel[p]]).max()
     df = pd.read_csv(target / "slots.csv")
 
+    if (target / "weights.json").exists():
+        refs = np.array(
+            [
+                np.array(w) @ u[ids]
+                for ids, w in json.loads((target / "weights.json").read_text())
+            ]
+        )
+        ext = np.vstack((u, refs))
+    else:
+        ext = u
+
     def disp(df):
-        v = u[df.I] - u[df.J]
+        v = ext[df.I] - ext[df.J]
         N = df[["nx", "ny", "nz"]].values
         return v, N, (v * N).sum(1)
 

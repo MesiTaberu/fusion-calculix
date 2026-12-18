@@ -5,7 +5,7 @@ from pathlib import PurePosixPath
 
 
 def variant_path(root, name):
-    return root / "variants" / dict(v02="flat", v03="v03")[name]
+    return root / "variants" / dict(v02="flat", v03="v03",v03_6100="v03_6100")[name]
 
 
 def fingerprint(root, name):
@@ -38,7 +38,7 @@ def compatible(parts, actual):
 
 def validate(root, m, d):
     v = m["variant"]
-    if v not in ["v02", "v03"] or m["units"] != "mm" or m["origin"] != [0, 0, 0]:
+    if v not in ["v02", "v03","v03_6100"] or m["units"] != "mm" or m["origin"] != [0, 0, 0]:
         raise ValueError("Unexpected variant, origin or unit")
     lf = (variant_path(root, v) / "cad/stand.step").read_bytes().replace(b"\r\n", b"\n")
     if m["step_sha256"] not in {

@@ -1,0 +1,15 @@
+species: Hevea brasiliensis
+publication: Nadir et al. (2014), Table 1, Eur. J. Wood Prod.
+source_url: https://doi.org/10.1007/s00107-014-0842-4
+source_copy: https://www.researchgate.net/publication/278166579_Measuring_elastic_constants_of_Hevea_brasiliensis_using_compression_and_Iosipescu_shear_test
+measurement_method: compression and Iosipescu shear
+moisture_content: null
+confidence: small sample, not product certified
+order: [EL, ER, ET, nuLR, nuLT, nuRT, GLR, GLT, GRT]
+unit: [MPa, MPa, MPa, '1', '1', '1', MPa, MPa, MPa]
+engineering: [8174.6, 2324.6, 793.4, 0.489, 0.771, 0.808, 1070.33, 1008.0, 256.33]
+sample_count: [5, 5, 5, 5, 5, 5, 3, 3, 3]
+cv_percent: [11.109, 8.857, 4.077, 3.825, 7.987, 10.277, 1.753, 0.525, 3.539]
+observed_min: [7305, 2076, 738, 0.463, 0.708, 0.675, 1059, 1004, 246]
+observed_max: [9704, 2537, 819, 0.511, 0.853, 0.902, 1092, 1014, 263]
+reverse_measured: {nuRL: 0.139, nuTL: 0.097, nuTR: 0.318}

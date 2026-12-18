@@ -83,6 +83,11 @@ def apply(mat, geo, modes, factor=1.0, swap=False):
         v = [
             lib[name][k]["value"] * (1 if k.startswith("nu") else factor) for k in ORDER
         ]
+        if name == "Rubber" and "rubber_constants" in geo:
+            v = [
+                x * (1 if k.startswith("nu") else factor)
+                for k, x in zip(ORDER, geo["rubber_constants"], strict=True)
+            ]
         row.update(
             E=v[0], nu=lib[name]["nu_iso"]["value"], rho=lib[name]["rho"]["value"]
         )

@@ -1,0 +1,65 @@
+name: Vertical VV
+on:
+  workflow_dispatch:
+    inputs:
+      analysis_mode:
+        type: choice
+        options: [standard, regression, high_fidelity, convergence, contact, fastener, uncertainty, submodel, verification, full_vv]
+      mesh:
+        type: choice
+        options: [F0, A, B, F1, F2, F3, F4, F5, adaptive]
+      joint:
+        type: choice
+        options: [J1, J0, J2, J3, J4]
+      backend:
+        type: choice
+        options: [github, colab, local]
+      cases:
+        default: LC04
+        type: string
+  push:
+    branches: [feature/high-fidelity-vv]
+permissions:
+  contents: read
+concurrency:
+  group: vv-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  vertical:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 155
+    env:
+      OPENBLAS_NUM_THREADS: 1
+      MODE: ${{ inputs.analysis_mode || 'standard' }}
+      LEVEL: ${{ inputs.mesh || 'F0' }}
+      JOINT: ${{ inputs.joint || 'J1' }}
+      CASES: ${{ inputs.cases || 'LC04' }}
+      BACKEND: ${{ inputs.backend || 'github' }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq calculix-ccx libglu1-mesa libgl1 libegl1
+          python -m pip install -r requirements.txt
+      - uses: actions/cache@v5
+        with:
+          path: .femcache/meshes
+          key: vv-${{ runner.os }}-${{ env.LEVEL }}-${{ hashFiles('src/mesh.py','variants/v03_6100/**') }}
+      - if: inputs.backend == 'colab'
+        run: pip install google-colab-cli==0.8.1
+      - run: python -m scripts.vertical --mode "$MODE" --mesh "$LEVEL" --joint "$JOINT" --cases "$CASES" --backend "$BACKEND"
+      - if: always()
+        run: |
+          if test -f out/vv/vv.md; then cat out/vv/vv.md >> "$GITHUB_STEP_SUMMARY"; fi
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: vv-${{ github.sha }}
+          path: out/vv
+          retention-days: 2

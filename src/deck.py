@@ -16,6 +16,10 @@ def skin(e, p):
 
 
 def patch(x, t, c):
+    if "polygon" in c or c.get("consistent"):
+        from .regions import region
+
+        return region(x, t, c)
     # integrate with equal area subtriangles and positive mid-edge lumping
     a = x[t[:, :3]]
     area = np.linalg.norm(np.cross(a[:, 1] - a[:, 0], a[:, 2] - a[:, 0]), axis=1) * 0.5

@@ -1,0 +1,8 @@
+,pass_two
+center_mm,False
+max_norm,True
+rotation_deg,True
+pull_N,True
+shear_N,True
+p95,True
+bearing_N,True

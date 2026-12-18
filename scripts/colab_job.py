@@ -28,8 +28,14 @@ def run_fem():
         check=True,
         cwd=root,
     )
+    (root / "docs/results").mkdir(parents=True, exist_ok=True)
     subprocess.run(
-        [sys.executable, "-m", "src.matrix", *args],
+        [
+            sys.executable,
+            "-m",
+            "scripts.vertical" if "--mode" in args else "src.matrix",
+            *args,
+        ],
         check=True,
         cwd=root,
         env=dict(
@@ -40,6 +46,8 @@ def run_fem():
             PYVISTA_OFF_SCREEN="true",
         ),
     )
+    if "--mode" in args:
+        shutil.copy(root / "out/vv/vv.md", root / "out/report.md")
     shutil.make_archive("/content/report", "zip", root / "out")
 
 

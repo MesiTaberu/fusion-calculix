@@ -21,7 +21,7 @@ def key(obj):
 
 
 def variant(v):
-    return ROOT / "variants" / dict(v02="flat", v03="v03")[v]
+    return ROOT / "variants" / dict(v02="flat", v03="v03", v03_6100="v03_6100")[v]
 
 
 def solver():
@@ -61,6 +61,21 @@ def inputs(v, mesh, material, ids, params):
         **yaml.safe_load((ROOT / "config/extra.yaml").read_text()),
     }
     cfg["loads"]["cases"] = {i: allcases[i] for i in ids}
+    if "mesh_override" in params:
+        cfg["mesh"].update(params["mesh_override"])
+    if "distribution" in params:
+        st["distribution"] = params["distribution"]
+    if "regions" in params:
+        cfg["loads"]["cases"].update(params["regions"])
+    if params.get("nadir"):
+        g["rubber_constants"] = yaml.safe_load(
+            (ROOT / "config/rubber_nadir.yaml").read_text(encoding="utf8")
+        )["engineering"]
+    if params.get("consistent"):
+        for load in cfg["loads"]["cases"].values():
+            for a in load.get("parts", [load]):
+                if "diameter" in a:
+                    a["consistent"] = True
     shape = dict(
         step=sha(g["step"]),
         parts=sha(g["manifest"]),
@@ -80,7 +95,17 @@ def inputs(v, mesh, material, ids, params):
         solver=solver(),
         code={
             n: sha(ROOT / "src" / (n + ".py"))
-            for n in ["jobs", "deck", "connect", "interfaces", "solve", "wood", "post"]
+            for n in [
+                "jobs",
+                "deck",
+                "connect",
+                "interfaces",
+                "solve",
+                "wood",
+                "post",
+                "distribution",
+                "regions",
+            ]
         },
     )
     return cfg, signature
