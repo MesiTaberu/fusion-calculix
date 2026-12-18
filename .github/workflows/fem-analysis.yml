@@ -92,7 +92,9 @@ jobs:
           python -m venv "$RUNNER_TEMP/cli"
           "$RUNNER_TEMP/cli/bin/python" -m pip install google-colab-cli==0.8.1
           "$RUNNER_TEMP/cli/bin/colab" version
-          echo "$RUNNER_TEMP/cli/bin" >> "$GITHUB_PATH"
+          mkdir -p "$RUNNER_TEMP/colab-only"
+          ln -s "$RUNNER_TEMP/cli/bin/colab" "$RUNNER_TEMP/colab-only/colab"
+          echo "$RUNNER_TEMP/colab-only" >> "$GITHUB_PATH"
       - uses: actions/cache/restore@v5
         with:
           path: |
