@@ -1,5 +1,9 @@
 # StandFEM | Fusion と CalculiX で家具を解析する
 
+## 鉛直荷重の高精度化ブランチ
+
+最新選定の金具は6×30×100 mm。[検証レポート](docs/high_fidelity_vv.md) ・ [編集用Fusion](variants/v03_6100/cad/OakStand_v03_6100.f3d) ・ [実測準備](docs/vv_measurement.md)。以下は旧金具の比較基準。
+
 ## v03　全木板30 mm、脚なし、底面固定
 
 [編集用Fusion](variants/v03/cad/OakStand_v03_30mm.f3d) ・ [STEP](variants/v03/cad/stand.step) ・ [形状](docs/v03_design.md) ・ [解析比較](docs/v02_v03_comparison.md) ・ [78ケース](docs/results/summary.csv) ・ [検証](docs/validation.md)

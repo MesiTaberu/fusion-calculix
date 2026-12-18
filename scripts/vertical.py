@@ -51,7 +51,7 @@ def main():
         (out / "vv.md").write_text(
             "締結単体試験。家具全体の解析とは区別する。", encoding="utf8"
         )
-        if a.mode != "full_vv":
+        if a.mode not in ("full_vv", "submodel"):
             return
         if a.joint not in ("J0", "J1"):
             args[3] = "J1"
@@ -59,6 +59,15 @@ def main():
         run("scripts.beam_vv")
         shutil.copy("docs/results/beam_vv.csv", out)
     run("src.vv", *args)
+    if a.mode in ("high_fidelity", "submodel", "full_vv"):
+        import pandas as pd
+        from scripts.cut_vv import replay
+
+        d = pd.read_csv(out / "vv.csv")
+        r = d[d.case == "LC04"]
+        if len(r):
+            job = Path(".femcache/jobs") / r.iloc[0].job
+            replay(job / "results/fine/joint/LC04").to_csv(out / "cut.csv", index=False)
     if a.mode in ("uncertainty", "full_vv"):
         import pandas as pd
 

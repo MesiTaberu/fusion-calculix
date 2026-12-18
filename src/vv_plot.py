@@ -52,6 +52,29 @@ def fusion_export(folder, G, dest, q, cp):
             np.maximum.at(values, cp[side].values, vals.values)
         d["fields"][key] = values[ids].tolist()
     dest.mkdir(parents=True, exist_ok=True)
+    import shutil
+    from .jobs import variant
+
+    job = folder.parents[3]
+    sig = json.loads((job / "input.json").read_text())
+    model = "v03_6100" if sig["settings"]["geometry"]["plate"]["L"] == 100 else "v03"
+    (dest / "metadata.json").write_text(
+        json.dumps(
+            dict(
+                variant=model,
+                material="orthotropic",
+                mesh=folder.parents[1].name,
+                connection="joint",
+                case=folder.name,
+                job=job.name,
+                step_sha256=sig["shape"]["step"],
+                units="mm",
+                origin=[0, 0, 0],
+                study_id="J1" if (folder / "weights.json").exists() else "J0",
+            )
+        )
+    )
+    shutil.copy(variant(model) / "cad/parts.json", dest / "component_map.json")
     (dest / source.name).write_text(json.dumps(d, separators=(",", ":")))
 
 
