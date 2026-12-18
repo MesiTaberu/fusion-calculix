@@ -1,0 +1,6132 @@
+{
+  "commit": "623f81b5f8550558f0946b2ae5140db9cd256467",
+  "backend": "local",
+  "utc": "2026-12-18T03:40:07.440259+00:00",
+  "seconds": 38.43800000000192,
+  "jobs": {
+    "0d5a7f59b74e0bd3a48ec40607af5db998863ce568f5c171a9e26de8a25758d7": {
+      "shape": {
+        "step": "84e373d29cedb41912f484c126cb932858340f4bcf38a91efae2d7f3c8229815",
+        "parts": "1c93f03ca318c3184a576959ce0c815cc563ad21c63c73dc70828121e6cdff1f",
+        "mesh": {
+          "coarse": 49,
+          "medium": 34,
+          "fine": 24,
+          "local_ratio": 0.52
+        },
+        "level": "fine",
+        "groups": {
+          "Oak": "Oak",
+          "Bottom": "Rubber",
+          "SideL": "Rubber",
+          "SideR": "Rubber",
+          "Foot": "Rubber",
+          "Upper": "Steel",
+          "Lower": "Steel"
+        },
+        "generator": "eae82c10f952423cfe668a3c348b98e4bc871d424a00daf46b0f1944ff12e025",
+        "gmsh": "4.15.2"
+      },
+      "settings": {
+        "boundary": {
+          "floor": 150,
+          "support": "fixed",
+          "mu": 0.4
+        },
+        "geometry": {
+          "parts": {
+            "Oak": "Oak",
+            "Bottom": "Rubber",
+            "SideL": "Rubber",
+            "SideR": "Rubber",
+            "Foot": "Rubber",
+            "Upper": "Steel",
+            "Lower": "Steel"
+          },
+          "plate": {
+            "t": 3,
+            "b": 30,
+            "L": 35,
+            "angles": [
+              80,
+              100
+            ]
+          },
+          "grain": {
+            "Oak": [
+              1,
+              0,
+              0
+            ],
+            "Bottom": [
+              1,
+              0,
+              0
+            ],
+            "SideL": [
+              -0.173648,
+              0,
+              0.984808
+            ],
+            "SideR": [
+              0.173648,
+              0,
+              0.984808
+            ]
+          },
+          "material_model": {
+            "oak": "isotropic",
+            "rubber": "isotropic",
+            "steel": "isotropic"
+          },
+          "modulus_factor": 1.0,
+          "swap_all": false
+        },
+        "loads": {
+          "gravity": 9810,
+          "type": "independent project cases, not standard tests",
+          "surface": "Oak",
+          "cases": {
+            "LC01": {
+              "F": [
+                0,
+                0,
+                0
+              ]
+            },
+            "LC02": {
+              "F": [
+                0,
+                0,
+                -400
+              ]
+            },
+            "LC03": {
+              "F": [
+                0,
+                0,
+                -500
+              ],
+              "xy": [
+                0,
+                -400
+              ],
+              "diameter": 100
+            },
+            "LC04": {
+              "F": [
+                0,
+                0,
+                -1000
+              ],
+              "xy": [
+                0,
+                -225
+              ],
+              "diameter": 100
+            },
+            "LC05": {
+              "F": [
+                0,
+                0,
+                -1000
+              ],
+              "xy": [
+                260,
+                -400
+              ],
+              "diameter": 100
+            },
+            "LC06": {
+              "F": [
+                450,
+                0,
+                0
+              ],
+              "xy": [
+                0,
+                -225
+              ],
+              "diameter": 100
+            },
+            "LC07": {
+              "F": [
+                0,
+                450,
+                0
+              ],
+              "xy": [
+                0,
+                -225
+              ],
+              "diameter": 100
+            }
+          }
+        },
+        "materials": {
+          "units": {
+            "E": "MPa",
+            "nu": "dimensionless",
+            "rho": "tonne/mm3",
+            "yield": "MPa"
+          },
+          "source": "User brief section 5, provisional, ungraded dry timber, static small strain; not allowable values",
+          "Oak": {
+            "E": 12150,
+            "nu": 0.3,
+            "rho": 7.55e-10,
+            "confidence": "low",
+            "note": "white oak longitudinal proxy"
+          },
+          "Rubber": {
+            "E": 9070,
+            "nu": 0.3,
+            "rho": 5.95e-10,
+            "confidence": "low",
+            "note": "longitudinal proxy including unknown feet"
+          },
+          "Steel": {
+            "E": 205000,
+            "nu": 0.3,
+            "rho": 7.85e-09,
+            "yield": 245,
+            "confidence": "provisional",
+            "note": "SS400 verify certificate"
+          },
+          "references": {
+            "Oak": "https://www.wood-database.com/white-oak/",
+            "Rubber": "https://www.wood-database.com/rubberwood/",
+            "ratios": "https://www.fpl.fs.usda.gov/documnts/fplgtr/fplgtr282/chapter_05_fpl_gtr282.pdf",
+            "screws": "https://www.sciencedirect.com/science/article/pii/S0950061822020542",
+            "Steel": "project section 5 (SS400, t 3-6 mm, unverified yield)"
+          },
+          "orthotropic_screen": {
+            "order": [
+              "EL",
+              "ER",
+              "ET",
+              "nuLR",
+              "nuLT",
+              "nuRT",
+              "GLR",
+              "GLT",
+              "GRT"
+            ],
+            "source": "USDA FPL GTR 282 Ch5 white oak ER/EL 0.163 ET/EL 0.072 GLR/EL 0.086 at approx 12 percent moisture",
+            "assumptions": "GLT/EL 0.06, GRT/EL 0.015 and all nu assumed. Rubber uses oak ratios for sensitivity only. R axis along depth. Low confidence.",
+            "Oak": [
+              12150,
+              1980.45,
+              874.8,
+              0.3,
+              0.3,
+              0.4,
+              1044.9,
+              729,
+              182.25
+            ],
+            "Rubber": [
+              9070,
+              1478.41,
+              653.04,
+              0.3,
+              0.3,
+              0.4,
+              780.02,
+              544.2,
+              136.05
+            ]
+          },
+          "screw_data": {
+            "source": "hypothetical linear springs, values in study.yaml, not a rated product",
+            "units": {
+              "axial": "N/mm",
+              "shear": "N/mm",
+              "compression_N_mm3": "N/mm3"
+            },
+            "confidence": "uncalibrated"
+          }
+        },
+        "mesh": {
+          "coarse": 49,
+          "medium": 34,
+          "fine": 24,
+          "local_ratio": 0.52
+        },
+        "study": {
+          "base": {
+            "t": 6,
+            "b": 80,
+            "L": 150,
+            "n": 12,
+            "ks": 1,
+            "ew": 1,
+            "gap": 0
+          },
+          "values": {
+            "t": [
+              3.2,
+              4.5,
+              6
+            ],
+            "b": [
+              50,
+              80,
+              100
+            ],
+            "L": [
+              100,
+              150,
+              200
+            ],
+            "n": [
+              6,
+              8,
+              12,
+              16
+            ],
+            "ks": [
+              0.5,
+              1,
+              2
+            ],
+            "ew": [
+              0.7,
+              1,
+              1.3
+            ],
+            "gap": [
+              0,
+              0.2,
+              0.5
+            ]
+          },
+          "targets": {
+            "service_mm": 1,
+            "max_mm": 3,
+            "rotation_deg": 0.1,
+            "steel_factor": 2
+          },
+          "screw": {
+            "diameter": 5,
+            "embed": 16,
+            "axial": 2000.0,
+            "shear": 1000.0,
+            "compression_N_mm3": 20
+          },
+          "cad_screws": {
+            "stations": [
+              9,
+              17.5,
+              26
+            ],
+            "nodes": 2
+          },
+          "gap_mm": 0.0
+        }
+      },
+      "library": "13c1ef82d26a8906835177e14f8686238b714a80a70a6aa18e82f1de4e5766d7",
+      "solver": {
+        "version": "This is Version 2.24",
+        "binary": "20f8700ef70d6072463285beee738156b08c51d480e51016e305e31142b8ee87"
+      },
+      "code": {
+        "jobs": "16b1b10a14b0f58a468566c172b19fc5345999347969fba91a6fca02233c0df9",
+        "deck": "054204eb042c838943e7afcd3af62722e03e533cc02a1bb5f5cc9efbb03ec19c",
+        "connect": "8e4021375a74442154a0dfd4c3de98217f755a9c61e4badd5e835f401475660f",
+        "interfaces": "5c2d4a7beb2c8e1380cb6e371abed04b5dfabef149c3474cf2753c75cc52a565",
+        "solve": "94255fe714158316d11eb7ccd86f61a33f68d71da83c0b9451e0be534b9bddb6",
+        "wood": "db6418730aecaf2c6ed9812956370597988777153a344aa608eecab33ea2b138",
+        "post": "6ee4c4acfeea55a68b8f109821f63b9eceba8ece0dc1fc844868f76e7139df9f"
+      }
+    },
+    "167d5f1160639ac8a0d1e6985d244646e2529062b528f4f0e819c4e0a88d89e9": {
+      "shape": {
+        "step": "84e373d29cedb41912f484c126cb932858340f4bcf38a91efae2d7f3c8229815",
+        "parts": "1c93f03ca318c3184a576959ce0c815cc563ad21c63c73dc70828121e6cdff1f",
+        "mesh": {
+          "coarse": 49,
+          "medium": 34,
+          "fine": 24,
+          "local_ratio": 0.52
+        },
+        "level": "fine",
+        "groups": {
+          "Oak": "Oak",
+          "Bottom": "Rubber",
+          "SideL": "Rubber",
+          "SideR": "Rubber",
+          "Foot": "Rubber",
+          "Upper": "Steel",
+          "Lower": "Steel"
+        },
+        "generator": "eae82c10f952423cfe668a3c348b98e4bc871d424a00daf46b0f1944ff12e025",
+        "gmsh": "4.15.2"
+      },
+      "settings": {
+        "boundary": {
+          "floor": 150,
+          "support": "fixed",
+          "mu": 0.4
+        },
+        "geometry": {
+          "parts": {
+            "Oak": "Oak",
+            "Bottom": "Rubber",
+            "SideL": "Rubber",
+            "SideR": "Rubber",
+            "Foot": "Rubber",
+            "Upper": "Steel",
+            "Lower": "Steel"
+          },
+          "plate": {
+            "t": 3,
+            "b": 30,
+            "L": 35,
+            "angles": [
+              80,
+              100
+            ]
+          },
+          "grain": {
+            "Oak": [
+              1,
+              0,
+              0
+            ],
+            "Bottom": [
+              1,
+              0,
+              0
+            ],
+            "SideL": [
+              -0.173648,
+              0,
+              0.984808
+            ],
+            "SideR": [
+              0.173648,
+              0,
+              0.984808
+            ]
+          },
+          "material_model": {
+            "oak": "orthotropic",
+            "rubber": "orthotropic",
+            "steel": "isotropic"
+          },
+          "modulus_factor": 1.0,
+          "swap_all": false
+        },
+        "loads": {
+          "gravity": 9810,
+          "type": "independent project cases, not standard tests",
+          "surface": "Oak",
+          "cases": {
+            "LC01": {
+              "F": [
+                0,
+                0,
+                0
+              ]
+            },
+            "LC02": {
+              "F": [
+                0,
+                0,
+                -400
+              ]
+            },
+            "LC03": {
+              "F": [
+                0,
+                0,
+                -500
+              ],
+              "xy": [
+                0,
+                -400
+              ],
+              "diameter": 100
+            },
+            "LC04": {
+              "F": [
+                0,
+                0,
+                -1000
+              ],
+              "xy": [
+                0,
+                -225
+              ],
+              "diameter": 100
+            },
+            "LC05": {
+              "F": [
+                0,
+                0,
+                -1000
+              ],
+              "xy": [
+                260,
+                -400
+              ],
+              "diameter": 100
+            },
+            "LC06": {
+              "F": [
+                450,
+                0,
+                0
+              ],
+              "xy": [
+                0,
+                -225
+              ],
+              "diameter": 100
+            },
+            "LC07": {
+              "F": [
+                0,
+                450,
+                0
+              ],
+              "xy": [
+                0,
+                -225
+              ],
+              "diameter": 100
+            }
+          }
+        },
+        "materials": {
+          "units": {
+            "E": "MPa",
+            "nu": "dimensionless",
+            "rho": "tonne/mm3",
+            "yield": "MPa"
+          },
+          "source": "User brief section 5, provisional, ungraded dry timber, static small strain; not allowable values",
+          "Oak": {
+            "E": 12150,
+            "nu": 0.3,
+            "rho": 7.55e-10,
+            "confidence": "low",
+            "note": "white oak longitudinal proxy"
+          },
+          "Rubber": {
+            "E": 9070,
+            "nu": 0.3,
+            "rho": 5.95e-10,
+            "confidence": "low",
+            "note": "longitudinal proxy including unknown feet"
+          },
+          "Steel": {
+            "E": 205000,
+            "nu": 0.3,
+            "rho": 7.85e-09,
+            "yield": 245,
+            "confidence": "provisional",
+            "note": "SS400 verify certificate"
+          },
+          "references": {
+            "Oak": "https://www.wood-database.com/white-oak/",
+            "Rubber": "https://www.wood-database.com/rubberwood/",
+            "ratios": "https://www.fpl.fs.usda.gov/documnts/fplgtr/fplgtr282/chapter_05_fpl_gtr282.pdf",
+            "screws": "https://www.sciencedirect.com/science/article/pii/S0950061822020542",
+            "Steel": "project section 5 (SS400, t 3-6 mm, unverified yield)"
+          },
+          "orthotropic_screen": {
+            "order": [
+              "EL",
+              "ER",
+              "ET",
+              "nuLR",
+              "nuLT",
+              "nuRT",
+              "GLR",
+              "GLT",
+              "GRT"
+            ],
+            "source": "USDA FPL GTR 282 Ch5 white oak ER/EL 0.163 ET/EL 0.072 GLR/EL 0.086 at approx 12 percent moisture",
+            "assumptions": "GLT/EL 0.06, GRT/EL 0.015 and all nu assumed. Rubber uses oak ratios for sensitivity only. R axis along depth. Low confidence.",
+            "Oak": [
+              12150,
+              1980.45,
+              874.8,
+              0.3,
+              0.3,
+              0.4,
+              1044.9,
+              729,
+              182.25
+            ],
+            "Rubber": [
+              9070,
+              1478.41,
+              653.04,
+              0.3,
+              0.3,
+              0.4,
+              780.02,
+              544.2,
+              136.05
+            ]
+          },
+          "screw_data": {
+            "source": "hypothetical linear springs, values in study.yaml, not a rated product",
+            "units": {
+              "axial": "N/mm",
+              "shear": "N/mm",
+              "compression_N_mm3": "N/mm3"
+            },
+            "confidence": "uncalibrated"
+          }
+        },
+        "mesh": {
+          "coarse": 49,
+          "medium": 34,
+          "fine": 24,
+          "local_ratio": 0.52
+        },
+        "study": {
+          "base": {
+            "t": 6,
+            "b": 80,
+            "L": 150,
+            "n": 12,
+            "ks": 1,
+            "ew": 1,
+            "gap": 0
+          },
+          "values": {
+            "t": [
+              3.2,
+              4.5,
+              6
+            ],
+            "b": [
+              50,
+              80,
+              100
+            ],
+            "L": [
+              100,
+              150,
+              200
+            ],
+            "n": [
+              6,
+              8,
+              12,
+              16
+            ],
+            "ks": [
+              0.5,
+              1,
+              2
+            ],
+            "ew": [
+              0.7,
+              1,
+              1.3
+            ],
+            "gap": [
+              0,
+              0.2,
+              0.5
+            ]
+          },
+          "targets": {
+            "service_mm": 1,
+            "max_mm": 3,
+            "rotation_deg": 0.1,
+            "steel_factor": 2
+          },
+          "screw": {
+            "diameter": 5,
+            "embed": 16,
+            "axial": 2000.0,
+            "shear": 1000.0,
+            "compression_N_mm3": 20
+          },
+          "cad_screws": {
+            "stations": [
+              9,
+              17.5,
+              26
+            ],
+            "nodes": 2
+          },
+          "gap_mm": 0.0
+        }
+      },
+      "library": "13c1ef82d26a8906835177e14f8686238b714a80a70a6aa18e82f1de4e5766d7",
+      "solver": {
+        "version": "This is Version 2.24",
+        "binary": "20f8700ef70d6072463285beee738156b08c51d480e51016e305e31142b8ee87"
+      },
+      "code": {
+        "jobs": "16b1b10a14b0f58a468566c172b19fc5345999347969fba91a6fca02233c0df9",
+        "deck": "054204eb042c838943e7afcd3af62722e03e533cc02a1bb5f5cc9efbb03ec19c",
+        "connect": "8e4021375a74442154a0dfd4c3de98217f755a9c61e4badd5e835f401475660f",
+        "interfaces": "5c2d4a7beb2c8e1380cb6e371abed04b5dfabef149c3474cf2753c75cc52a565",
+        "solve": "94255fe714158316d11eb7ccd86f61a33f68d71da83c0b9451e0be534b9bddb6",
+        "wood": "db6418730aecaf2c6ed9812956370597988777153a344aa608eecab33ea2b138",
+        "post": "6ee4c4acfeea55a68b8f109821f63b9eceba8ece0dc1fc844868f76e7139df9f"
+      }
+    },
+    "936e6be95d6f299fbbe4ce7e4cf37f56a6631f820d508b0acdd714b9c9aa181d": {
+      "shape": {
+        "step": "b194b36e4632ad6898b8b4d2c11e3573f3a246fdb92d7e0bb2cc47a8976991a3",
+        "parts": "cefbf4eb09fc5eab604013ce2240cd5a4934788b2bcef6a0d55926bd8e54c79a",
+        "mesh": {
+          "coarse": 49,
+          "medium": 34,
+          "fine": 24,
+          "local_ratio": 0.52
+        },
+        "level": "fine",
+        "groups": {
+          "Oak": "Oak",
+          "Bottom": "Rubber",
+          "SideL": "Rubber",
+          "SideR": "Rubber",
+          "Foot": "Rubber",
+          "Upper": "Steel",
+          "Lower": "Steel"
+        },
+        "generator": "eae82c10f952423cfe668a3c348b98e4bc871d424a00daf46b0f1944ff12e025",
+        "gmsh": "4.15.2"
+      },
+      "settings": {
+        "boundary": {
+          "floor": 150,
+          "support": "fixed",
+          "mu": 0.4
+        },
+        "geometry": {
+          "parts": {
+            "Oak": "Oak",
+            "Bottom": "Rubber",
+            "SideL": "Rubber",
+            "SideR": "Rubber",
+            "Foot": "Rubber",
+            "Upper": "Steel",
+            "Lower": "Steel"
+          },
+          "plate": {
+            "t": 3,
+            "b": 30,
+            "L": 35,
+            "angles": [
+              80,
+              100
+            ]
+          },
+          "grain": {
+            "Oak": [
+              1,
+              0,
+              0
+            ],
+            "Bottom": [
+              1,
+              0,
+              0
+            ],
+            "SideL": [
+              -0.173648,
+              0,
+              0.984808
+            ],
+            "SideR": [
+              0.173648,
+              0,
+              0.984808
+            ]
+          },
+          "tilt_deg": 10,
+          "thickness": {
+            "Oak": 30,
+            "Bottom": 30,
+            "SideL": 30,
+            "SideR": 30
+          },
+          "radius": 30,
+          "material_model": {
+            "oak": "isotropic",
+            "rubber": "isotropic",
+            "steel": "isotropic"
+          },
+          "swap_rt": {
+            "Oak": false,
+            "Bottom": false,
+            "SideL": false,
+            "SideR": false
+          },
+          "modulus_factor": 1.0,
+          "swap_all": false
+        },
+        "loads": {
+          "gravity": 9810,
+          "type": "independent project cases, not standard tests",
+          "surface": "Oak",
+          "cases": {
+            "LC01": {
+              "F": [
+                0,
+                0,
+                0
+              ]
+            },
+            "LC02": {
+              "F": [
+                0,
+                0,
+                -400
+              ]
+            },
+            "LC03": {
+              "F": [
+                0,
+                0,
+                -500
+              ],
+              "xy": [
+                0,
+                -400
+              ],
+              "diameter": 100
+            },
+            "LC04": {
+              "F": [
+                0,
+                0,
+                -1000
+              ],
+              "xy": [
+                0,
+                -225
+              ],
+              "diameter": 100
+            },
+            "LC05": {
+              "F": [
+                0,
+                0,
+                -1000
+              ],
+              "xy": [
+                260,
+                -400
+              ],
+              "diameter": 100
+            },
+            "LC06": {
+              "F": [
+                450,
+                0,
+                0
+              ],
+              "xy": [
+                0,
+                -225
+              ],
+              "diameter": 100
+            },
+            "LC07": {
+              "F": [
+                0,
+                450,
+                0
+              ],
+              "xy": [
+                0,
+                -225
+              ],
+              "diameter": 100
+            }
+          }
+        },
+        "materials": {
+          "units": {
+            "E": "MPa",
+            "nu": "dimensionless",
+            "rho": "tonne/mm3",
+            "yield": "MPa"
+          },
+          "source": "User brief section 5, provisional, ungraded dry timber, static small strain; not allowable values",
+          "Oak": {
+            "E": 12150,
+            "nu": 0.3,
+            "rho": 7.55e-10,
+            "confidence": "low",
+            "note": "white oak longitudinal proxy"
+          },
+          "Rubber": {
+            "E": 9070,
+            "nu": 0.3,
+            "rho": 5.95e-10,
+            "confidence": "low",
+            "note": "longitudinal proxy including unknown feet"
+          },
+          "Steel": {
+            "E": 205000,
+            "nu": 0.3,
+            "rho": 7.85e-09,
+            "yield": 245,
+            "confidence": "provisional",
+            "note": "SS400 verify certificate"
+          },
+          "references": {
+            "Oak": "https://www.wood-database.com/white-oak/",
+            "Rubber": "https://www.wood-database.com/rubberwood/",
+            "ratios": "https://www.fpl.fs.usda.gov/documnts/fplgtr/fplgtr282/chapter_05_fpl_gtr282.pdf",
+            "screws": "https://www.sciencedirect.com/science/article/pii/S0950061822020542",
+            "Steel": "project section 5 (SS400, t 3-6 mm, unverified yield)"
+          },
+          "orthotropic_screen": {
+            "order": [
+              "EL",
+              "ER",
+              "ET",
+              "nuLR",
+              "nuLT",
+              "nuRT",
+              "GLR",
+              "GLT",
+              "GRT"
+            ],
+            "source": "USDA FPL GTR 282 Ch5 white oak ER/EL 0.163 ET/EL 0.072 GLR/EL 0.086 at approx 12 percent moisture",
+            "assumptions": "GLT/EL 0.06, GRT/EL 0.015 and all nu assumed. Rubber uses oak ratios for sensitivity only. R axis along depth. Low confidence.",
+            "Oak": [
+              12150,
+              1980.45,
+              874.8,
+              0.3,
+              0.3,
+              0.4,
+              1044.9,
+              729,
+              182.25
+            ],
+            "Rubber": [
+              9070,
+              1478.41,
+              653.04,
+              0.3,
+              0.3,
+              0.4,
+              780.02,
+              544.2,
+              136.05
+            ]
+          },
+          "screw_data": {
+            "source": "hypothetical linear springs, values in study.yaml, not a rated product",
+            "units": {
+              "axial": "N/mm",
+              "shear": "N/mm",
+              "compression_N_mm3": "N/mm3"
+            },
+            "confidence": "uncalibrated"
+          }
+        },
+        "mesh": {
+          "coarse": 49,
+          "medium": 34,
+          "fine": 24,
+          "local_ratio": 0.52
+        },
+        "study": {
+          "base": {
+            "t": 6,
+            "b": 80,
+            "L": 150,
+            "n": 12,
+            "ks": 1,
+            "ew": 1,
+            "gap": 0
+          },
+          "values": {
+            "t": [
+              3.2,
+              4.5,
+              6
+            ],
+            "b": [
+              50,
+              80,
+              100
+            ],
+            "L": [
+              100,
+              150,
+              200
+            ],
+            "n": [
+              6,
+              8,
+              12,
+              16
+            ],
+            "ks": [
+              0.5,
+              1,
+              2
+            ],
+            "ew": [
+              0.7,
+              1,
+              1.3
+            ],
+            "gap": [
+              0,
+              0.2,
+              0.5
+            ]
+          },
+          "targets": {
+            "service_mm": 1,
+            "max_mm": 3,
+            "rotation_deg": 0.1,
+            "steel_factor": 2
+          },
+          "screw": {
+            "diameter": 5,
+            "embed": 16,
+            "axial": 2000.0,
+            "shear": 1000.0,
+            "compression_N_mm3": 20
+          },
+          "cad_screws": {
+            "stations": [
+              9,
+              17.5,
+              26
+            ],
+            "nodes": 2
+          },
+          "gap_mm": 0.0
+        }
+      },
+      "library": "13c1ef82d26a8906835177e14f8686238b714a80a70a6aa18e82f1de4e5766d7",
+      "solver": {
+        "version": "This is Version 2.24",
+        "binary": "20f8700ef70d6072463285beee738156b08c51d480e51016e305e31142b8ee87"
+      },
+      "code": {
+        "jobs": "16b1b10a14b0f58a468566c172b19fc5345999347969fba91a6fca02233c0df9",
+        "deck": "054204eb042c838943e7afcd3af62722e03e533cc02a1bb5f5cc9efbb03ec19c",
+        "connect": "8e4021375a74442154a0dfd4c3de98217f755a9c61e4badd5e835f401475660f",
+        "interfaces": "5c2d4a7beb2c8e1380cb6e371abed04b5dfabef149c3474cf2753c75cc52a565",
+        "solve": "94255fe714158316d11eb7ccd86f61a33f68d71da83c0b9451e0be534b9bddb6",
+        "wood": "db6418730aecaf2c6ed9812956370597988777153a344aa608eecab33ea2b138",
+        "post": "6ee4c4acfeea55a68b8f109821f63b9eceba8ece0dc1fc844868f76e7139df9f"
+      }
+    },
+    "e0c9f4923a3274d456a611a378ead62e73c0892c7de1268a1a7c9353382545e8": {
+      "shape": {
+        "step": "b194b36e4632ad6898b8b4d2c11e3573f3a246fdb92d7e0bb2cc47a8976991a3",
+        "parts": "cefbf4eb09fc5eab604013ce2240cd5a4934788b2bcef6a0d55926bd8e54c79a",
+        "mesh": {
+          "coarse": 49,
+          "medium": 34,
+          "fine": 24,
+          "local_ratio": 0.52
+        },
+        "level": "fine",
+        "groups": {
+          "Oak": "Oak",
+          "Bottom": "Rubber",
+          "SideL": "Rubber",
+          "SideR": "Rubber",
+          "Foot": "Rubber",
+          "Upper": "Steel",
+          "Lower": "Steel"
+        },
+        "generator": "eae82c10f952423cfe668a3c348b98e4bc871d424a00daf46b0f1944ff12e025",
+        "gmsh": "4.15.2"
+      },
+      "settings": {
+        "boundary": {
+          "floor": 150,
+          "support": "fixed",
+          "mu": 0.4
+        },
+        "geometry": {
+          "parts": {
+            "Oak": "Oak",
+            "Bottom": "Rubber",
+            "SideL": "Rubber",
+            "SideR": "Rubber",
+            "Foot": "Rubber",
+            "Upper": "Steel",
+            "Lower": "Steel"
+          },
+          "plate": {
+            "t": 3,
+            "b": 30,
+            "L": 35,
+            "angles": [
+              80,
+              100
+            ]
+          },
+          "grain": {
+            "Oak": [
+              1,
+              0,
+              0
+            ],
+            "Bottom": [
+              1,
+              0,
+              0
+            ],
+            "SideL": [
+              -0.173648,
+              0,
+              0.984808
+            ],
+            "SideR": [
+              0.173648,
+              0,
+              0.984808
+            ]
+          },
+          "tilt_deg": 10,
+          "thickness": {
+            "Oak": 30,
+            "Bottom": 30,
+            "SideL": 30,
+            "SideR": 30
+          },
+          "radius": 30,
+          "material_model": {
+            "oak": "orthotropic",
+            "rubber": "orthotropic",
+            "steel": "isotropic"
+          },
+          "swap_rt": {
+            "Oak": false,
+            "Bottom": false,
+            "SideL": false,
+            "SideR": false
+          },
+          "modulus_factor": 1.0,
+          "swap_all": false
+        },
+        "loads": {
+          "gravity": 9810,
+          "type": "independent project cases, not standard tests",
+          "surface": "Oak",
+          "cases": {
+            "LC01": {
+              "F": [
+                0,
+                0,
+                0
+              ]
+            },
+            "LC02": {
+              "F": [
+                0,
+                0,
+                -400
+              ]
+            },
+            "LC03": {
+              "F": [
+                0,
+                0,
+                -500
+              ],
+              "xy": [
+                0,
+                -400
+              ],
+              "diameter": 100
+            },
+            "LC04": {
+              "F": [
+                0,
+                0,
+                -1000
+              ],
+              "xy": [
+                0,
+                -225
+              ],
+              "diameter": 100
+            },
+            "LC05": {
+              "F": [
+                0,
+                0,
+                -1000
+              ],
+              "xy": [
+                260,
+                -400
+              ],
+              "diameter": 100
+            },
+            "LC06": {
+              "F": [
+                450,
+                0,
+                0
+              ],
+              "xy": [
+                0,
+                -225
+              ],
+              "diameter": 100
+            },
+            "LC07": {
+              "F": [
+                0,
+                450,
+                0
+              ],
+              "xy": [
+                0,
+                -225
+              ],
+              "diameter": 100
+            }
+          }
+        },
+        "materials": {
+          "units": {
+            "E": "MPa",
+            "nu": "dimensionless",
+            "rho": "tonne/mm3",
+            "yield": "MPa"
+          },
+          "source": "User brief section 5, provisional, ungraded dry timber, static small strain; not allowable values",
+          "Oak": {
+            "E": 12150,
+            "nu": 0.3,
+            "rho": 7.55e-10,
+            "confidence": "low",
+            "note": "white oak longitudinal proxy"
+          },
+          "Rubber": {
+            "E": 9070,
+            "nu": 0.3,
+            "rho": 5.95e-10,
+            "confidence": "low",
+            "note": "longitudinal proxy including unknown feet"
+          },
+          "Steel": {
+            "E": 205000,
+            "nu": 0.3,
+            "rho": 7.85e-09,
+            "yield": 245,
+            "confidence": "provisional",
+            "note": "SS400 verify certificate"
+          },
+          "references": {
+            "Oak": "https://www.wood-database.com/white-oak/",
+            "Rubber": "https://www.wood-database.com/rubberwood/",
+            "ratios": "https://www.fpl.fs.usda.gov/documnts/fplgtr/fplgtr282/chapter_05_fpl_gtr282.pdf",
+            "screws": "https://www.sciencedirect.com/science/article/pii/S0950061822020542",
+            "Steel": "project section 5 (SS400, t 3-6 mm, unverified yield)"
+          },
+          "orthotropic_screen": {
+            "order": [
+              "EL",
+              "ER",
+              "ET",
+              "nuLR",
+              "nuLT",
+              "nuRT",
+              "GLR",
+              "GLT",
+              "GRT"
+            ],
+            "source": "USDA FPL GTR 282 Ch5 white oak ER/EL 0.163 ET/EL 0.072 GLR/EL 0.086 at approx 12 percent moisture",
+            "assumptions": "GLT/EL 0.06, GRT/EL 0.015 and all nu assumed. Rubber uses oak ratios for sensitivity only. R axis along depth. Low confidence.",
+            "Oak": [
+              12150,
+              1980.45,
+              874.8,
+              0.3,
+              0.3,
+              0.4,
+              1044.9,
+              729,
+              182.25
+            ],
+            "Rubber": [
+              9070,
+              1478.41,
+              653.04,
+              0.3,
+              0.3,
+              0.4,
+              780.02,
+              544.2,
+              136.05
+            ]
+          },
+          "screw_data": {
+            "source": "hypothetical linear springs, values in study.yaml, not a rated product",
+            "units": {
+              "axial": "N/mm",
+              "shear": "N/mm",
+              "compression_N_mm3": "N/mm3"
+            },
+            "confidence": "uncalibrated"
+          }
+        },
+        "mesh": {
+          "coarse": 49,
+          "medium": 34,
+          "fine": 24,
+          "local_ratio": 0.52
+        },
+        "study": {
+          "base": {
+            "t": 6,
+            "b": 80,
+            "L": 150,
+            "n": 12,
+            "ks": 1,
+            "ew": 1,
+            "gap": 0
+          },
+          "values": {
+            "t": [
+              3.2,
+              4.5,
+              6
+            ],
+            "b": [
+              50,
+              80,
+              100
+            ],
+            "L": [
+              100,
+              150,
+              200
+            ],
+            "n": [
+              6,
+              8,
+              12,
+              16
+            ],
+            "ks": [
+              0.5,
+              1,
+              2
+            ],
+            "ew": [
+              0.7,
+              1,
+              1.3
+            ],
+            "gap": [
+              0,
+              0.2,
+              0.5
+            ]
+          },
+          "targets": {
+            "service_mm": 1,
+            "max_mm": 3,
+            "rotation_deg": 0.1,
+            "steel_factor": 2
+          },
+          "screw": {
+            "diameter": 5,
+            "embed": 16,
+            "axial": 2000.0,
+            "shear": 1000.0,
+            "compression_N_mm3": 20
+          },
+          "cad_screws": {
+            "stations": [
+              9,
+              17.5,
+              26
+            ],
+            "nodes": 2
+          },
+          "gap_mm": 0.0
+        }
+      },
+      "library": "13c1ef82d26a8906835177e14f8686238b714a80a70a6aa18e82f1de4e5766d7",
+      "solver": {
+        "version": "This is Version 2.24",
+        "binary": "20f8700ef70d6072463285beee738156b08c51d480e51016e305e31142b8ee87"
+      },
+      "code": {
+        "jobs": "16b1b10a14b0f58a468566c172b19fc5345999347969fba91a6fca02233c0df9",
+        "deck": "054204eb042c838943e7afcd3af62722e03e533cc02a1bb5f5cc9efbb03ec19c",
+        "connect": "8e4021375a74442154a0dfd4c3de98217f755a9c61e4badd5e835f401475660f",
+        "interfaces": "5c2d4a7beb2c8e1380cb6e371abed04b5dfabef149c3474cf2753c75cc52a565",
+        "solve": "94255fe714158316d11eb7ccd86f61a33f68d71da83c0b9451e0be534b9bddb6",
+        "wood": "db6418730aecaf2c6ed9812956370597988777153a344aa608eecab33ea2b138",
+        "post": "6ee4c4acfeea55a68b8f109821f63b9eceba8ece0dc1fc844868f76e7139df9f"
+      }
+    },
+    "bd2d0bc168f397f91086e89f9dc4628a5d8e494955ff10e4351d28d5ec76cb44": {
+      "shape": {
+        "step": "84e373d29cedb41912f484c126cb932858340f4bcf38a91efae2d7f3c8229815",
+        "parts": "1c93f03ca318c3184a576959ce0c815cc563ad21c63c73dc70828121e6cdff1f",
+        "mesh": {
+          "coarse": 49,
+          "medium": 34,
+          "fine": 24,
+          "local_ratio": 0.52
+        },
+        "level": "fine",
+        "groups": {
+          "Oak": "Oak",
+          "Bottom": "Rubber",
+          "SideL": "Rubber",
+          "SideR": "Rubber",
+          "Foot": "Rubber",
+          "Upper": "Steel",
+          "Lower": "Steel"
+        },
+        "generator": "eae82c10f952423cfe668a3c348b98e4bc871d424a00daf46b0f1944ff12e025",
+        "gmsh": "4.15.2"
+      },
+      "settings": {
+        "boundary": {
+          "floor": 150,
+          "support": "fixed",
+          "mu": 0.4
+        },
+        "geometry": {
+          "parts": {
+            "Oak": "Oak",
+            "Bottom": "Rubber",
+            "SideL": "Rubber",
+            "SideR": "Rubber",
+            "Foot": "Rubber",
+            "Upper": "Steel",
+            "Lower": "Steel"
+          },
+          "plate": {
+            "t": 3,
+            "b": 30,
+            "L": 35,
+            "angles": [
+              80,
+              100
+            ]
+          },
+          "grain": {
+            "Oak": [
+              1,
+              0,
+              0
+            ],
+            "Bottom": [
+              1,
+              0,
+              0
+            ],
+            "SideL": [
+              -0.173648,
+              0,
+              0.984808
+            ],
+            "SideR": [
+              0.173648,
+              0,
+              0.984808
+            ]
+          },
+          "material_model": {
+            "oak": "isotropic",
+            "rubber": "isotropic",
+            "steel": "isotropic"
+          },
+          "modulus_factor": 1.0,
+          "swap_all": false
+        },
+        "loads": {
+          "gravity": 9810,
+          "type": "independent project cases, not standard tests",
+          "surface": "Oak",
+          "cases": {
+            "LC02": {
+              "F": [
+                0,
+                0,
+                -400
+              ]
+            },
+            "LC03": {
+              "F": [
+                0,
+                0,
+                -500
+              ],
+              "xy": [
+                0,
+                -400
+              ],
+              "diameter": 100
+            },
+            "LC04": {
+              "F": [
+                0,
+                0,
+                -1000
+              ],
+              "xy": [
+                0,
+                -225
+              ],
+              "diameter": 100
+            }
+          }
+        },
+        "materials": {
+          "units": {
+            "E": "MPa",
+            "nu": "dimensionless",
+            "rho": "tonne/mm3",
+            "yield": "MPa"
+          },
+          "source": "User brief section 5, provisional, ungraded dry timber, static small strain; not allowable values",
+          "Oak": {
+            "E": 12150,
+            "nu": 0.3,
+            "rho": 7.55e-10,
+            "confidence": "low",
+            "note": "white oak longitudinal proxy"
+          },
+          "Rubber": {
+            "E": 9070,
+            "nu": 0.3,
+            "rho": 5.95e-10,
+            "confidence": "low",
+            "note": "longitudinal proxy including unknown feet"
+          },
+          "Steel": {
+            "E": 205000,
+            "nu": 0.3,
+            "rho": 7.85e-09,
+            "yield": 245,
+            "confidence": "provisional",
+            "note": "SS400 verify certificate"
+          },
+          "references": {
+            "Oak": "https://www.wood-database.com/white-oak/",
+            "Rubber": "https://www.wood-database.com/rubberwood/",
+            "ratios": "https://www.fpl.fs.usda.gov/documnts/fplgtr/fplgtr282/chapter_05_fpl_gtr282.pdf",
+            "screws": "https://www.sciencedirect.com/science/article/pii/S0950061822020542",
+            "Steel": "project section 5 (SS400, t 3-6 mm, unverified yield)"
+          },
+          "orthotropic_screen": {
+            "order": [
+              "EL",
+              "ER",
+              "ET",
+              "nuLR",
+              "nuLT",
+              "nuRT",
+              "GLR",
+              "GLT",
+              "GRT"
+            ],
+            "source": "USDA FPL GTR 282 Ch5 white oak ER/EL 0.163 ET/EL 0.072 GLR/EL 0.086 at approx 12 percent moisture",
+            "assumptions": "GLT/EL 0.06, GRT/EL 0.015 and all nu assumed. Rubber uses oak ratios for sensitivity only. R axis along depth. Low confidence.",
+            "Oak": [
+              12150,
+              1980.45,
+              874.8,
+              0.3,
+              0.3,
+              0.4,
+              1044.9,
+              729,
+              182.25
+            ],
+            "Rubber": [
+              9070,
+              1478.41,
+              653.04,
+              0.3,
+              0.3,
+              0.4,
+              780.02,
+              544.2,
+              136.05
+            ]
+          },
+          "screw_data": {
+            "source": "hypothetical linear springs, values in study.yaml, not a rated product",
+            "units": {
+              "axial": "N/mm",
+              "shear": "N/mm",
+              "compression_N_mm3": "N/mm3"
+            },
+            "confidence": "uncalibrated"
+          }
+        },
+        "mesh": {
+          "coarse": 49,
+          "medium": 34,
+          "fine": 24,
+          "local_ratio": 0.52
+        },
+        "study": {
+          "base": {
+            "t": 6,
+            "b": 80,
+            "L": 150,
+            "n": 12,
+            "ks": 1,
+            "ew": 1,
+            "gap": 0
+          },
+          "values": {
+            "t": [
+              3.2,
+              4.5,
+              6
+            ],
+            "b": [
+              50,
+              80,
+              100
+            ],
+            "L": [
+              100,
+              150,
+              200
+            ],
+            "n": [
+              6,
+              8,
+              12,
+              16
+            ],
+            "ks": [
+              0.5,
+              1,
+              2
+            ],
+            "ew": [
+              0.7,
+              1,
+              1.3
+            ],
+            "gap": [
+              0,
+              0.2,
+              0.5
+            ]
+          },
+          "targets": {
+            "service_mm": 1,
+            "max_mm": 3,
+            "rotation_deg": 0.1,
+            "steel_factor": 2
+          },
+          "screw": {
+            "diameter": 5,
+            "embed": 16,
+            "axial": 2000.0,
+            "shear": 1000.0,
+            "compression_N_mm3": 20
+          },
+          "cad_screws": {
+            "stations": [
+              9,
+              17.5,
+              26
+            ],
+            "nodes": 2
+          },
+          "gap_mm": 0.0
+        }
+      },
+      "library": "13c1ef82d26a8906835177e14f8686238b714a80a70a6aa18e82f1de4e5766d7",
+      "solver": {
+        "version": "This is Version 2.24",
+        "binary": "20f8700ef70d6072463285beee738156b08c51d480e51016e305e31142b8ee87"
+      },
+      "code": {
+        "jobs": "16b1b10a14b0f58a468566c172b19fc5345999347969fba91a6fca02233c0df9",
+        "deck": "054204eb042c838943e7afcd3af62722e03e533cc02a1bb5f5cc9efbb03ec19c",
+        "connect": "8e4021375a74442154a0dfd4c3de98217f755a9c61e4badd5e835f401475660f",
+        "interfaces": "5c2d4a7beb2c8e1380cb6e371abed04b5dfabef149c3474cf2753c75cc52a565",
+        "solve": "94255fe714158316d11eb7ccd86f61a33f68d71da83c0b9451e0be534b9bddb6",
+        "wood": "db6418730aecaf2c6ed9812956370597988777153a344aa608eecab33ea2b138",
+        "post": "6ee4c4acfeea55a68b8f109821f63b9eceba8ece0dc1fc844868f76e7139df9f"
+      }
+    },
+    "63db4d70909f73c920f89d5b84a70b3cc72e1e28da0d2f7761b98cfb3d99934d": {
+      "shape": {
+        "step": "84e373d29cedb41912f484c126cb932858340f4bcf38a91efae2d7f3c8229815",
+        "parts": "1c93f03ca318c3184a576959ce0c815cc563ad21c63c73dc70828121e6cdff1f",
+        "mesh": {
+          "coarse": 49,
+          "medium": 34,
+          "fine": 24,
+          "local_ratio": 0.52
+        },
+        "level": "fine",
+        "groups": {
+          "Oak": "Oak",
+          "Bottom": "Rubber",
+          "SideL": "Rubber",
+          "SideR": "Rubber",
+          "Foot": "Rubber",
+          "Upper": "Steel",
+          "Lower": "Steel"
+        },
+        "generator": "eae82c10f952423cfe668a3c348b98e4bc871d424a00daf46b0f1944ff12e025",
+        "gmsh": "4.15.2"
+      },
+      "settings": {
+        "boundary": {
+          "floor": 150,
+          "support": "fixed",
+          "mu": 0.4
+        },
+        "geometry": {
+          "parts": {
+            "Oak": "Oak",
+            "Bottom": "Rubber",
+            "SideL": "Rubber",
+            "SideR": "Rubber",
+            "Foot": "Rubber",
+            "Upper": "Steel",
+            "Lower": "Steel"
+          },
+          "plate": {
+            "t": 3,
+            "b": 30,
+            "L": 35,
+            "angles": [
+              80,
+              100
+            ]
+          },
+          "grain": {
+            "Oak": [
+              1,
+              0,
+              0
+            ],
+            "Bottom": [
+              1,
+              0,
+              0
+            ],
+            "SideL": [
+              -0.173648,
+              0,
+              0.984808
+            ],
+            "SideR": [
+              0.173648,
+              0,
+              0.984808
+            ]
+          },
+          "material_model": {
+            "oak": "orthotropic",
+            "rubber": "orthotropic",
+            "steel": "isotropic"
+          },
+          "modulus_factor": 1.0,
+          "swap_all": false
+        },
+        "loads": {
+          "gravity": 9810,
+          "type": "independent project cases, not standard tests",
+          "surface": "Oak",
+          "cases": {
+            "LC02": {
+              "F": [
+                0,
+                0,
+                -400
+              ]
+            },
+            "LC04": {
+              "F": [
+                0,
+                0,
+                -1000
+              ],
+              "xy": [
+                0,
+                -225
+              ],
+              "diameter": 100
+            },
+            "LC05": {
+              "F": [
+                0,
+                0,
+                -1000
+              ],
+              "xy": [
+                260,
+                -400
+              ],
+              "diameter": 100
+            },
+            "LC06": {
+              "F": [
+                450,
+                0,
+                0
+              ],
+              "xy": [
+                0,
+                -225
+              ],
+              "diameter": 100
+            },
+            "LC07": {
+              "F": [
+                0,
+                450,
+                0
+              ],
+              "xy": [
+                0,
+                -225
+              ],
+              "diameter": 100
+            }
+          }
+        },
+        "materials": {
+          "units": {
+            "E": "MPa",
+            "nu": "dimensionless",
+            "rho": "tonne/mm3",
+            "yield": "MPa"
+          },
+          "source": "User brief section 5, provisional, ungraded dry timber, static small strain; not allowable values",
+          "Oak": {
+            "E": 12150,
+            "nu": 0.3,
+            "rho": 7.55e-10,
+            "confidence": "low",
+            "note": "white oak longitudinal proxy"
+          },
+          "Rubber": {
+            "E": 9070,
+            "nu": 0.3,
+            "rho": 5.95e-10,
+            "confidence": "low",
+            "note": "longitudinal proxy including unknown feet"
+          },
+          "Steel": {
+            "E": 205000,
+            "nu": 0.3,
+            "rho": 7.85e-09,
+            "yield": 245,
+            "confidence": "provisional",
+            "note": "SS400 verify certificate"
+          },
+          "references": {
+            "Oak": "https://www.wood-database.com/white-oak/",
+            "Rubber": "https://www.wood-database.com/rubberwood/",
+            "ratios": "https://www.fpl.fs.usda.gov/documnts/fplgtr/fplgtr282/chapter_05_fpl_gtr282.pdf",
+            "screws": "https://www.sciencedirect.com/science/article/pii/S0950061822020542",
+            "Steel": "project section 5 (SS400, t 3-6 mm, unverified yield)"
+          },
+          "orthotropic_screen": {
+            "order": [
+              "EL",
+              "ER",
+              "ET",
+              "nuLR",
+              "nuLT",
+              "nuRT",
+              "GLR",
+              "GLT",
+              "GRT"
+            ],
+            "source": "USDA FPL GTR 282 Ch5 white oak ER/EL 0.163 ET/EL 0.072 GLR/EL 0.086 at approx 12 percent moisture",
+            "assumptions": "GLT/EL 0.06, GRT/EL 0.015 and all nu assumed. Rubber uses oak ratios for sensitivity only. R axis along depth. Low confidence.",
+            "Oak": [
+              12150,
+              1980.45,
+              874.8,
+              0.3,
+              0.3,
+              0.4,
+              1044.9,
+              729,
+              182.25
+            ],
+            "Rubber": [
+              9070,
+              1478.41,
+              653.04,
+              0.3,
+              0.3,
+              0.4,
+              780.02,
+              544.2,
+              136.05
+            ]
+          },
+          "screw_data": {
+            "source": "hypothetical linear springs, values in study.yaml, not a rated product",
+            "units": {
+              "axial": "N/mm",
+              "shear": "N/mm",
+              "compression_N_mm3": "N/mm3"
+            },
+            "confidence": "uncalibrated"
+          }
+        },
+        "mesh": {
+          "coarse": 49,
+          "medium": 34,
+          "fine": 24,
+          "local_ratio": 0.52
+        },
+        "study": {
+          "base": {
+            "t": 6,
+            "b": 80,
+            "L": 150,
+            "n": 12,
+            "ks": 1,
+            "ew": 1,
+            "gap": 0
+          },
+          "values": {
+            "t": [
+              3.2,
+              4.5,
+              6
+            ],
+            "b": [
+              50,
+              80,
+              100
+            ],
+            "L": [
+              100,
+              150,
+              200
+            ],
+            "n": [
+              6,
+              8,
+              12,
+              16
+            ],
+            "ks": [
+              0.5,
+              1,
+              2
+            ],
+            "ew": [
+              0.7,
+              1,
+              1.3
+            ],
+            "gap": [
+              0,
+              0.2,
+              0.5
+            ]
+          },
+          "targets": {
+            "service_mm": 1,
+            "max_mm": 3,
+            "rotation_deg": 0.1,
+            "steel_factor": 2
+          },
+          "screw": {
+            "diameter": 5,
+            "embed": 16,
+            "axial": 2000.0,
+            "shear": 1000.0,
+            "compression_N_mm3": 20
+          },
+          "cad_screws": {
+            "stations": [
+              9,
+              17.5,
+              26
+            ],
+            "nodes": 2
+          },
+          "gap_mm": 0.0
+        }
+      },
+      "library": "13c1ef82d26a8906835177e14f8686238b714a80a70a6aa18e82f1de4e5766d7",
+      "solver": {
+        "version": "This is Version 2.24",
+        "binary": "20f8700ef70d6072463285beee738156b08c51d480e51016e305e31142b8ee87"
+      },
+      "code": {
+        "jobs": "16b1b10a14b0f58a468566c172b19fc5345999347969fba91a6fca02233c0df9",
+        "deck": "054204eb042c838943e7afcd3af62722e03e533cc02a1bb5f5cc9efbb03ec19c",
+        "connect": "8e4021375a74442154a0dfd4c3de98217f755a9c61e4badd5e835f401475660f",
+        "interfaces": "5c2d4a7beb2c8e1380cb6e371abed04b5dfabef149c3474cf2753c75cc52a565",
+        "solve": "94255fe714158316d11eb7ccd86f61a33f68d71da83c0b9451e0be534b9bddb6",
+        "wood": "db6418730aecaf2c6ed9812956370597988777153a344aa608eecab33ea2b138",
+        "post": "6ee4c4acfeea55a68b8f109821f63b9eceba8ece0dc1fc844868f76e7139df9f"
+      }
+    },
+    "c57a95eaaa8a5026704597a3a3ba5d7a610db36257b64d09ccd4be2740e9c566": {
+      "shape": {
+        "step": "b194b36e4632ad6898b8b4d2c11e3573f3a246fdb92d7e0bb2cc47a8976991a3",
+        "parts": "cefbf4eb09fc5eab604013ce2240cd5a4934788b2bcef6a0d55926bd8e54c79a",
+        "mesh": {
+          "coarse": 49,
+          "medium": 34,
+          "fine": 24,
+          "local_ratio": 0.52
+        },
+        "level": "fine",
+        "groups": {
+          "Oak": "Oak",
+          "Bottom": "Rubber",
+          "SideL": "Rubber",
+          "SideR": "Rubber",
+          "Foot": "Rubber",
+          "Upper": "Steel",
+          "Lower": "Steel"
+        },
+        "generator": "eae82c10f952423cfe668a3c348b98e4bc871d424a00daf46b0f1944ff12e025",
+        "gmsh": "4.15.2"
+      },
+      "settings": {
+        "boundary": {
+          "floor": 150,
+          "support": "fixed",
+          "mu": 0.4
+        },
+        "geometry": {
+          "parts": {
+            "Oak": "Oak",
+            "Bottom": "Rubber",
+            "SideL": "Rubber",
+            "SideR": "Rubber",
+            "Foot": "Rubber",
+            "Upper": "Steel",
+            "Lower": "Steel"
+          },
+          "plate": {
+            "t": 3,
+            "b": 30,
+            "L": 35,
+            "angles": [
+              80,
+              100
+            ]
+          },
+          "grain": {
+            "Oak": [
+              1,
+              0,
+              0
+            ],
+            "Bottom": [
+              1,
+              0,
+              0
+            ],
+            "SideL": [
+              -0.173648,
+              0,
+              0.984808
+            ],
+            "SideR": [
+              0.173648,
+              0,
+              0.984808
+            ]
+          },
+          "tilt_deg": 10,
+          "thickness": {
+            "Oak": 30,
+            "Bottom": 30,
+            "SideL": 30,
+            "SideR": 30
+          },
+          "radius": 30,
+          "material_model": {
+            "oak": "transverse",
+            "rubber": "transverse",
+            "steel": "isotropic"
+          },
+          "swap_rt": {
+            "Oak": false,
+            "Bottom": false,
+            "SideL": false,
+            "SideR": false
+          },
+          "modulus_factor": 1.0,
+          "swap_all": false
+        },
+        "loads": {
+          "gravity": 9810,
+          "type": "independent project cases, not standard tests",
+          "surface": "Oak",
+          "cases": {
+            "LC01": {
+              "F": [
+                0,
+                0,
+                0
+              ]
+            },
+            "LC02": {
+              "F": [
+                0,
+                0,
+                -400
+              ]
+            },
+            "LC03": {
+              "F": [
+                0,
+                0,
+                -500
+              ],
+              "xy": [
+                0,
+                -400
+              ],
+              "diameter": 100
+            },
+            "LC04": {
+              "F": [
+                0,
+                0,
+                -1000
+              ],
+              "xy": [
+                0,
+                -225
+              ],
+              "diameter": 100
+            },
+            "LC05": {
+              "F": [
+                0,
+                0,
+                -1000
+              ],
+              "xy": [
+                260,
+                -400
+              ],
+              "diameter": 100
+            },
+            "LC06": {
+              "F": [
+                450,
+                0,
+                0
+              ],
+              "xy": [
+                0,
+                -225
+              ],
+              "diameter": 100
+            },
+            "LC07": {
+              "F": [
+                0,
+                450,
+                0
+              ],
+              "xy": [
+                0,
+                -225
+              ],
+              "diameter": 100
+            }
+          }
+        },
+        "materials": {
+          "units": {
+            "E": "MPa",
+            "nu": "dimensionless",
+            "rho": "tonne/mm3",
+            "yield": "MPa"
+          },
+          "source": "User brief section 5, provisional, ungraded dry timber, static small strain; not allowable values",
+          "Oak": {
+            "E": 12150,
+            "nu": 0.3,
+            "rho": 7.55e-10,
+            "confidence": "low",
+            "note": "white oak longitudinal proxy"
+          },
+          "Rubber": {
+            "E": 9070,
+            "nu": 0.3,
+            "rho": 5.95e-10,
+            "confidence": "low",
+            "note": "longitudinal proxy including unknown feet"
+          },
+          "Steel": {
+            "E": 205000,
+            "nu": 0.3,
+            "rho": 7.85e-09,
+            "yield": 245,
+            "confidence": "provisional",
+            "note": "SS400 verify certificate"
+          },
+          "references": {
+            "Oak": "https://www.wood-database.com/white-oak/",
+            "Rubber": "https://www.wood-database.com/rubberwood/",
+            "ratios": "https://www.fpl.fs.usda.gov/documnts/fplgtr/fplgtr282/chapter_05_fpl_gtr282.pdf",
+            "screws": "https://www.sciencedirect.com/science/article/pii/S0950061822020542",
+            "Steel": "project section 5 (SS400, t 3-6 mm, unverified yield)"
+          },
+          "orthotropic_screen": {
+            "order": [
+              "EL",
+              "ER",
+              "ET",
+              "nuLR",
+              "nuLT",
+              "nuRT",
+              "GLR",
+              "GLT",
+              "GRT"
+            ],
+            "source": "USDA FPL GTR 282 Ch5 white oak ER/EL 0.163 ET/EL 0.072 GLR/EL 0.086 at approx 12 percent moisture",
+            "assumptions": "GLT/EL 0.06, GRT/EL 0.015 and all nu assumed. Rubber uses oak ratios for sensitivity only. R axis along depth. Low confidence.",
+            "Oak": [
+              12150,
+              1980.45,
+              874.8,
+              0.3,
+              0.3,
+              0.4,
+              1044.9,
+              729,
+              182.25
+            ],
+            "Rubber": [
+              9070,
+              1478.41,
+              653.04,
+              0.3,
+              0.3,
+              0.4,
+              780.02,
+              544.2,
+              136.05
+            ]
+          },
+          "screw_data": {
+            "source": "hypothetical linear springs, values in study.yaml, not a rated product",
+            "units": {
+              "axial": "N/mm",
+              "shear": "N/mm",
+              "compression_N_mm3": "N/mm3"
+            },
+            "confidence": "uncalibrated"
+          }
+        },
+        "mesh": {
+          "coarse": 49,
+          "medium": 34,
+          "fine": 24,
+          "local_ratio": 0.52
+        },
+        "study": {
+          "base": {
+            "t": 6,
+            "b": 80,
+            "L": 150,
+            "n": 12,
+            "ks": 1,
+            "ew": 1,
+            "gap": 0
+          },
+          "values": {
+            "t": [
+              3.2,
+              4.5,
+              6
+            ],
+            "b": [
+              50,
+              80,
+              100
+            ],
+            "L": [
+              100,
+              150,
+              200
+            ],
+            "n": [
+              6,
+              8,
+              12,
+              16
+            ],
+            "ks": [
+              0.5,
+              1,
+              2
+            ],
+            "ew": [
+              0.7,
+              1,
+              1.3
+            ],
+            "gap": [
+              0,
+              0.2,
+              0.5
+            ]
+          },
+          "targets": {
+            "service_mm": 1,
+            "max_mm": 3,
+            "rotation_deg": 0.1,
+            "steel_factor": 2
+          },
+          "screw": {
+            "diameter": 5,
+            "embed": 16,
+            "axial": 2000.0,
+            "shear": 1000.0,
+            "compression_N_mm3": 20
+          },
+          "cad_screws": {
+            "stations": [
+              9,
+              17.5,
+              26
+            ],
+            "nodes": 2
+          },
+          "gap_mm": 0.0
+        }
+      },
+      "library": "13c1ef82d26a8906835177e14f8686238b714a80a70a6aa18e82f1de4e5766d7",
+      "solver": {
+        "version": "This is Version 2.24",
+        "binary": "20f8700ef70d6072463285beee738156b08c51d480e51016e305e31142b8ee87"
+      },
+      "code": {
+        "jobs": "16b1b10a14b0f58a468566c172b19fc5345999347969fba91a6fca02233c0df9",
+        "deck": "054204eb042c838943e7afcd3af62722e03e533cc02a1bb5f5cc9efbb03ec19c",
+        "connect": "8e4021375a74442154a0dfd4c3de98217f755a9c61e4badd5e835f401475660f",
+        "interfaces": "5c2d4a7beb2c8e1380cb6e371abed04b5dfabef149c3474cf2753c75cc52a565",
+        "solve": "94255fe714158316d11eb7ccd86f61a33f68d71da83c0b9451e0be534b9bddb6",
+        "wood": "db6418730aecaf2c6ed9812956370597988777153a344aa608eecab33ea2b138",
+        "post": "6ee4c4acfeea55a68b8f109821f63b9eceba8ece0dc1fc844868f76e7139df9f"
+      }
+    },
+    "d62d5488cb20b5c6600460a9602cb35ff15b8ca2fa762cd20c54d9e67255ffde": {
+      "shape": {
+        "step": "b194b36e4632ad6898b8b4d2c11e3573f3a246fdb92d7e0bb2cc47a8976991a3",
+        "parts": "cefbf4eb09fc5eab604013ce2240cd5a4934788b2bcef6a0d55926bd8e54c79a",
+        "mesh": {
+          "coarse": 49,
+          "medium": 34,
+          "fine": 24,
+          "local_ratio": 0.52
+        },
+        "level": "coarse",
+        "groups": {
+          "Oak": "Oak",
+          "Bottom": "Rubber",
+          "SideL": "Rubber",
+          "SideR": "Rubber",
+          "Foot": "Rubber",
+          "Upper": "Steel",
+          "Lower": "Steel"
+        },
+        "generator": "eae82c10f952423cfe668a3c348b98e4bc871d424a00daf46b0f1944ff12e025",
+        "gmsh": "4.15.2"
+      },
+      "settings": {
+        "boundary": {
+          "floor": 150,
+          "support": "fixed",
+          "mu": 0.4
+        },
+        "geometry": {
+          "parts": {
+            "Oak": "Oak",
+            "Bottom": "Rubber",
+            "SideL": "Rubber",
+            "SideR": "Rubber",
+            "Foot": "Rubber",
+            "Upper": "Steel",
+            "Lower": "Steel"
+          },
+          "plate": {
+            "t": 3,
+            "b": 30,
+            "L": 35,
+            "angles": [
+              80,
+              100
+            ]
+          },
+          "grain": {
+            "Oak": [
+              1,
+              0,
+              0
+            ],
+            "Bottom": [
+              1,
+              0,
+              0
+            ],
+            "SideL": [
+              -0.173648,
+              0,
+              0.984808
+            ],
+            "SideR": [
+              0.173648,
+              0,
+              0.984808
+            ]
+          },
+          "tilt_deg": 10,
+          "thickness": {
+            "Oak": 30,
+            "Bottom": 30,
+            "SideL": 30,
+            "SideR": 30
+          },
+          "radius": 30,
+          "material_model": {
+            "oak": "orthotropic",
+            "rubber": "orthotropic",
+            "steel": "isotropic"
+          },
+          "swap_rt": {
+            "Oak": false,
+            "Bottom": false,
+            "SideL": false,
+            "SideR": false
+          },
+          "modulus_factor": 1.0,
+          "swap_all": false
+        },
+        "loads": {
+          "gravity": 9810,
+          "type": "independent project cases, not standard tests",
+          "surface": "Oak",
+          "cases": {
+            "LC04": {
+              "F": [
+                0,
+                0,
+                -1000
+              ],
+              "xy": [
+                0,
+                -225
+              ],
+              "diameter": 100
+            }
+          }
+        },
+        "materials": {
+          "units": {
+            "E": "MPa",
+            "nu": "dimensionless",
+            "rho": "tonne/mm3",
+            "yield": "MPa"
+          },
+          "source": "User brief section 5, provisional, ungraded dry timber, static small strain; not allowable values",
+          "Oak": {
+            "E": 12150,
+            "nu": 0.3,
+            "rho": 7.55e-10,
+            "confidence": "low",
+            "note": "white oak longitudinal proxy"
+          },
+          "Rubber": {
+            "E": 9070,
+            "nu": 0.3,
+            "rho": 5.95e-10,
+            "confidence": "low",
+            "note": "longitudinal proxy including unknown feet"
+          },
+          "Steel": {
+            "E": 205000,
+            "nu": 0.3,
+            "rho": 7.85e-09,
+            "yield": 245,
+            "confidence": "provisional",
+            "note": "SS400 verify certificate"
+          },
+          "references": {
+            "Oak": "https://www.wood-database.com/white-oak/",
+            "Rubber": "https://www.wood-database.com/rubberwood/",
+            "ratios": "https://www.fpl.fs.usda.gov/documnts/fplgtr/fplgtr282/chapter_05_fpl_gtr282.pdf",
+            "screws": "https://www.sciencedirect.com/science/article/pii/S0950061822020542",
+            "Steel": "project section 5 (SS400, t 3-6 mm, unverified yield)"
+          },
+          "orthotropic_screen": {
+            "order": [
+              "EL",
+              "ER",
+              "ET",
+              "nuLR",
+              "nuLT",
+              "nuRT",
+              "GLR",
+              "GLT",
+              "GRT"
+            ],
+            "source": "USDA FPL GTR 282 Ch5 white oak ER/EL 0.163 ET/EL 0.072 GLR/EL 0.086 at approx 12 percent moisture",
+            "assumptions": "GLT/EL 0.06, GRT/EL 0.015 and all nu assumed. Rubber uses oak ratios for sensitivity only. R axis along depth. Low confidence.",
+            "Oak": [
+              12150,
+              1980.45,
+              874.8,
+              0.3,
+              0.3,
+              0.4,
+              1044.9,
+              729,
+              182.25
+            ],
+            "Rubber": [
+              9070,
+              1478.41,
+              653.04,
+              0.3,
+              0.3,
+              0.4,
+              780.02,
+              544.2,
+              136.05
+            ]
+          },
+          "screw_data": {
+            "source": "hypothetical linear springs, values in study.yaml, not a rated product",
+            "units": {
+              "axial": "N/mm",
+              "shear": "N/mm",
+              "compression_N_mm3": "N/mm3"
+            },
+            "confidence": "uncalibrated"
+          }
+        },
+        "mesh": {
+          "coarse": 49,
+          "medium": 34,
+          "fine": 24,
+          "local_ratio": 0.52
+        },
+        "study": {
+          "base": {
+            "t": 6,
+            "b": 80,
+            "L": 150,
+            "n": 12,
+            "ks": 1,
+            "ew": 1,
+            "gap": 0
+          },
+          "values": {
+            "t": [
+              3.2,
+              4.5,
+              6
+            ],
+            "b": [
+              50,
+              80,
+              100
+            ],
+            "L": [
+              100,
+              150,
+              200
+            ],
+            "n": [
+              6,
+              8,
+              12,
+              16
+            ],
+            "ks": [
+              0.5,
+              1,
+              2
+            ],
+            "ew": [
+              0.7,
+              1,
+              1.3
+            ],
+            "gap": [
+              0,
+              0.2,
+              0.5
+            ]
+          },
+          "targets": {
+            "service_mm": 1,
+            "max_mm": 3,
+            "rotation_deg": 0.1,
+            "steel_factor": 2
+          },
+          "screw": {
+            "diameter": 5,
+            "embed": 16,
+            "axial": 2000.0,
+            "shear": 1000.0,
+            "compression_N_mm3": 20
+          },
+          "cad_screws": {
+            "stations": [
+              9,
+              17.5,
+              26
+            ],
+            "nodes": 2
+          },
+          "gap_mm": 0.0
+        }
+      },
+      "library": "13c1ef82d26a8906835177e14f8686238b714a80a70a6aa18e82f1de4e5766d7",
+      "solver": {
+        "version": "This is Version 2.24",
+        "binary": "20f8700ef70d6072463285beee738156b08c51d480e51016e305e31142b8ee87"
+      },
+      "code": {
+        "jobs": "16b1b10a14b0f58a468566c172b19fc5345999347969fba91a6fca02233c0df9",
+        "deck": "054204eb042c838943e7afcd3af62722e03e533cc02a1bb5f5cc9efbb03ec19c",
+        "connect": "8e4021375a74442154a0dfd4c3de98217f755a9c61e4badd5e835f401475660f",
+        "interfaces": "5c2d4a7beb2c8e1380cb6e371abed04b5dfabef149c3474cf2753c75cc52a565",
+        "solve": "94255fe714158316d11eb7ccd86f61a33f68d71da83c0b9451e0be534b9bddb6",
+        "wood": "db6418730aecaf2c6ed9812956370597988777153a344aa608eecab33ea2b138",
+        "post": "6ee4c4acfeea55a68b8f109821f63b9eceba8ece0dc1fc844868f76e7139df9f"
+      }
+    },
+    "2cba80afca528a69e672a59c248c95d44619b2d68bbf001fb8c623104c2d90f2": {
+      "shape": {
+        "step": "b194b36e4632ad6898b8b4d2c11e3573f3a246fdb92d7e0bb2cc47a8976991a3",
+        "parts": "cefbf4eb09fc5eab604013ce2240cd5a4934788b2bcef6a0d55926bd8e54c79a",
+        "mesh": {
+          "coarse": 49,
+          "medium": 34,
+          "fine": 24,
+          "local_ratio": 0.52
+        },
+        "level": "medium",
+        "groups": {
+          "Oak": "Oak",
+          "Bottom": "Rubber",
+          "SideL": "Rubber",
+          "SideR": "Rubber",
+          "Foot": "Rubber",
+          "Upper": "Steel",
+          "Lower": "Steel"
+        },
+        "generator": "eae82c10f952423cfe668a3c348b98e4bc871d424a00daf46b0f1944ff12e025",
+        "gmsh": "4.15.2"
+      },
+      "settings": {
+        "boundary": {
+          "floor": 150,
+          "support": "fixed",
+          "mu": 0.4
+        },
+        "geometry": {
+          "parts": {
+            "Oak": "Oak",
+            "Bottom": "Rubber",
+            "SideL": "Rubber",
+            "SideR": "Rubber",
+            "Foot": "Rubber",
+            "Upper": "Steel",
+            "Lower": "Steel"
+          },
+          "plate": {
+            "t": 3,
+            "b": 30,
+            "L": 35,
+            "angles": [
+              80,
+              100
+            ]
+          },
+          "grain": {
+            "Oak": [
+              1,
+              0,
+              0
+            ],
+            "Bottom": [
+              1,
+              0,
+              0
+            ],
+            "SideL": [
+              -0.173648,
+              0,
+              0.984808
+            ],
+            "SideR": [
+              0.173648,
+              0,
+              0.984808
+            ]
+          },
+          "tilt_deg": 10,
+          "thickness": {
+            "Oak": 30,
+            "Bottom": 30,
+            "SideL": 30,
+            "SideR": 30
+          },
+          "radius": 30,
+          "material_model": {
+            "oak": "orthotropic",
+            "rubber": "orthotropic",
+            "steel": "isotropic"
+          },
+          "swap_rt": {
+            "Oak": false,
+            "Bottom": false,
+            "SideL": false,
+            "SideR": false
+          },
+          "modulus_factor": 1.0,
+          "swap_all": false
+        },
+        "loads": {
+          "gravity": 9810,
+          "type": "independent project cases, not standard tests",
+          "surface": "Oak",
+          "cases": {
+            "LC04": {
+              "F": [
+                0,
+                0,
+                -1000
+              ],
+              "xy": [
+                0,
+                -225
+              ],
+              "diameter": 100
+            }
+          }
+        },
+        "materials": {
+          "units": {
+            "E": "MPa",
+            "nu": "dimensionless",
+            "rho": "tonne/mm3",
+            "yield": "MPa"
+          },
+          "source": "User brief section 5, provisional, ungraded dry timber, static small strain; not allowable values",
+          "Oak": {
+            "E": 12150,
+            "nu": 0.3,
+            "rho": 7.55e-10,
+            "confidence": "low",
+            "note": "white oak longitudinal proxy"
+          },
+          "Rubber": {
+            "E": 9070,
+            "nu": 0.3,
+            "rho": 5.95e-10,
+            "confidence": "low",
+            "note": "longitudinal proxy including unknown feet"
+          },
+          "Steel": {
+            "E": 205000,
+            "nu": 0.3,
+            "rho": 7.85e-09,
+            "yield": 245,
+            "confidence": "provisional",
+            "note": "SS400 verify certificate"
+          },
+          "references": {
+            "Oak": "https://www.wood-database.com/white-oak/",
+            "Rubber": "https://www.wood-database.com/rubberwood/",
+            "ratios": "https://www.fpl.fs.usda.gov/documnts/fplgtr/fplgtr282/chapter_05_fpl_gtr282.pdf",
+            "screws": "https://www.sciencedirect.com/science/article/pii/S0950061822020542",
+            "Steel": "project section 5 (SS400, t 3-6 mm, unverified yield)"
+          },
+          "orthotropic_screen": {
+            "order": [
+              "EL",
+              "ER",
+              "ET",
+              "nuLR",
+              "nuLT",
+              "nuRT",
+              "GLR",
+              "GLT",
+              "GRT"
+            ],
+            "source": "USDA FPL GTR 282 Ch5 white oak ER/EL 0.163 ET/EL 0.072 GLR/EL 0.086 at approx 12 percent moisture",
+            "assumptions": "GLT/EL 0.06, GRT/EL 0.015 and all nu assumed. Rubber uses oak ratios for sensitivity only. R axis along depth. Low confidence.",
+            "Oak": [
+              12150,
+              1980.45,
+              874.8,
+              0.3,
+              0.3,
+              0.4,
+              1044.9,
+              729,
+              182.25
+            ],
+            "Rubber": [
+              9070,
+              1478.41,
+              653.04,
+              0.3,
+              0.3,
+              0.4,
+              780.02,
+              544.2,
+              136.05
+            ]
+          },
+          "screw_data": {
+            "source": "hypothetical linear springs, values in study.yaml, not a rated product",
+            "units": {
+              "axial": "N/mm",
+              "shear": "N/mm",
+              "compression_N_mm3": "N/mm3"
+            },
+            "confidence": "uncalibrated"
+          }
+        },
+        "mesh": {
+          "coarse": 49,
+          "medium": 34,
+          "fine": 24,
+          "local_ratio": 0.52
+        },
+        "study": {
+          "base": {
+            "t": 6,
+            "b": 80,
+            "L": 150,
+            "n": 12,
+            "ks": 1,
+            "ew": 1,
+            "gap": 0
+          },
+          "values": {
+            "t": [
+              3.2,
+              4.5,
+              6
+            ],
+            "b": [
+              50,
+              80,
+              100
+            ],
+            "L": [
+              100,
+              150,
+              200
+            ],
+            "n": [
+              6,
+              8,
+              12,
+              16
+            ],
+            "ks": [
+              0.5,
+              1,
+              2
+            ],
+            "ew": [
+              0.7,
+              1,
+              1.3
+            ],
+            "gap": [
+              0,
+              0.2,
+              0.5
+            ]
+          },
+          "targets": {
+            "service_mm": 1,
+            "max_mm": 3,
+            "rotation_deg": 0.1,
+            "steel_factor": 2
+          },
+          "screw": {
+            "diameter": 5,
+            "embed": 16,
+            "axial": 2000.0,
+            "shear": 1000.0,
+            "compression_N_mm3": 20
+          },
+          "cad_screws": {
+            "stations": [
+              9,
+              17.5,
+              26
+            ],
+            "nodes": 2
+          },
+          "gap_mm": 0.0
+        }
+      },
+      "library": "13c1ef82d26a8906835177e14f8686238b714a80a70a6aa18e82f1de4e5766d7",
+      "solver": {
+        "version": "This is Version 2.24",
+        "binary": "20f8700ef70d6072463285beee738156b08c51d480e51016e305e31142b8ee87"
+      },
+      "code": {
+        "jobs": "16b1b10a14b0f58a468566c172b19fc5345999347969fba91a6fca02233c0df9",
+        "deck": "054204eb042c838943e7afcd3af62722e03e533cc02a1bb5f5cc9efbb03ec19c",
+        "connect": "8e4021375a74442154a0dfd4c3de98217f755a9c61e4badd5e835f401475660f",
+        "interfaces": "5c2d4a7beb2c8e1380cb6e371abed04b5dfabef149c3474cf2753c75cc52a565",
+        "solve": "94255fe714158316d11eb7ccd86f61a33f68d71da83c0b9451e0be534b9bddb6",
+        "wood": "db6418730aecaf2c6ed9812956370597988777153a344aa608eecab33ea2b138",
+        "post": "6ee4c4acfeea55a68b8f109821f63b9eceba8ece0dc1fc844868f76e7139df9f"
+      }
+    },
+    "a68784960072b9a47441521eddeafd8f83824d131a729aac03ffe9f2e13d7ddf": {
+      "shape": {
+        "step": "b194b36e4632ad6898b8b4d2c11e3573f3a246fdb92d7e0bb2cc47a8976991a3",
+        "parts": "cefbf4eb09fc5eab604013ce2240cd5a4934788b2bcef6a0d55926bd8e54c79a",
+        "mesh": {
+          "coarse": 49,
+          "medium": 34,
+          "fine": 24,
+          "local_ratio": 0.52
+        },
+        "level": "coarse",
+        "groups": {
+          "Oak": "Oak",
+          "Bottom": "Rubber",
+          "SideL": "Rubber",
+          "SideR": "Rubber",
+          "Foot": "Rubber",
+          "Upper": "Steel",
+          "Lower": "Steel"
+        },
+        "generator": "eae82c10f952423cfe668a3c348b98e4bc871d424a00daf46b0f1944ff12e025",
+        "gmsh": "4.15.2"
+      },
+      "settings": {
+        "boundary": {
+          "floor": 150,
+          "support": "fixed",
+          "mu": 0.4
+        },
+        "geometry": {
+          "parts": {
+            "Oak": "Oak",
+            "Bottom": "Rubber",
+            "SideL": "Rubber",
+            "SideR": "Rubber",
+            "Foot": "Rubber",
+            "Upper": "Steel",
+            "Lower": "Steel"
+          },
+          "plate": {
+            "t": 3,
+            "b": 30,
+            "L": 35,
+            "angles": [
+              80,
+              100
+            ]
+          },
+          "grain": {
+            "Oak": [
+              1,
+              0,
+              0
+            ],
+            "Bottom": [
+              1,
+              0,
+              0
+            ],
+            "SideL": [
+              -0.173648,
+              0,
+              0.984808
+            ],
+            "SideR": [
+              0.173648,
+              0,
+              0.984808
+            ]
+          },
+          "tilt_deg": 10,
+          "thickness": {
+            "Oak": 30,
+            "Bottom": 30,
+            "SideL": 30,
+            "SideR": 30
+          },
+          "radius": 30,
+          "material_model": {
+            "oak": "orthotropic",
+            "rubber": "orthotropic",
+            "steel": "isotropic"
+          },
+          "swap_rt": {
+            "Oak": false,
+            "Bottom": false,
+            "SideL": false,
+            "SideR": false
+          },
+          "modulus_factor": 0.7,
+          "swap_all": false
+        },
+        "loads": {
+          "gravity": 9810,
+          "type": "independent project cases, not standard tests",
+          "surface": "Oak",
+          "cases": {
+            "LC04": {
+              "F": [
+                0,
+                0,
+                -1000
+              ],
+              "xy": [
+                0,
+                -225
+              ],
+              "diameter": 100
+            }
+          }
+        },
+        "materials": {
+          "units": {
+            "E": "MPa",
+            "nu": "dimensionless",
+            "rho": "tonne/mm3",
+            "yield": "MPa"
+          },
+          "source": "User brief section 5, provisional, ungraded dry timber, static small strain; not allowable values",
+          "Oak": {
+            "E": 12150,
+            "nu": 0.3,
+            "rho": 7.55e-10,
+            "confidence": "low",
+            "note": "white oak longitudinal proxy"
+          },
+          "Rubber": {
+            "E": 9070,
+            "nu": 0.3,
+            "rho": 5.95e-10,
+            "confidence": "low",
+            "note": "longitudinal proxy including unknown feet"
+          },
+          "Steel": {
+            "E": 205000,
+            "nu": 0.3,
+            "rho": 7.85e-09,
+            "yield": 245,
+            "confidence": "provisional",
+            "note": "SS400 verify certificate"
+          },
+          "references": {
+            "Oak": "https://www.wood-database.com/white-oak/",
+            "Rubber": "https://www.wood-database.com/rubberwood/",
+            "ratios": "https://www.fpl.fs.usda.gov/documnts/fplgtr/fplgtr282/chapter_05_fpl_gtr282.pdf",
+            "screws": "https://www.sciencedirect.com/science/article/pii/S0950061822020542",
+            "Steel": "project section 5 (SS400, t 3-6 mm, unverified yield)"
+          },
+          "orthotropic_screen": {
+            "order": [
+              "EL",
+              "ER",
+              "ET",
+              "nuLR",
+              "nuLT",
+              "nuRT",
+              "GLR",
+              "GLT",
+              "GRT"
+            ],
+            "source": "USDA FPL GTR 282 Ch5 white oak ER/EL 0.163 ET/EL 0.072 GLR/EL 0.086 at approx 12 percent moisture",
+            "assumptions": "GLT/EL 0.06, GRT/EL 0.015 and all nu assumed. Rubber uses oak ratios for sensitivity only. R axis along depth. Low confidence.",
+            "Oak": [
+              12150,
+              1980.45,
+              874.8,
+              0.3,
+              0.3,
+              0.4,
+              1044.9,
+              729,
+              182.25
+            ],
+            "Rubber": [
+              9070,
+              1478.41,
+              653.04,
+              0.3,
+              0.3,
+              0.4,
+              780.02,
+              544.2,
+              136.05
+            ]
+          },
+          "screw_data": {
+            "source": "hypothetical linear springs, values in study.yaml, not a rated product",
+            "units": {
+              "axial": "N/mm",
+              "shear": "N/mm",
+              "compression_N_mm3": "N/mm3"
+            },
+            "confidence": "uncalibrated"
+          }
+        },
+        "mesh": {
+          "coarse": 49,
+          "medium": 34,
+          "fine": 24,
+          "local_ratio": 0.52
+        },
+        "study": {
+          "base": {
+            "t": 6,
+            "b": 80,
+            "L": 150,
+            "n": 12,
+            "ks": 1,
+            "ew": 1,
+            "gap": 0
+          },
+          "values": {
+            "t": [
+              3.2,
+              4.5,
+              6
+            ],
+            "b": [
+              50,
+              80,
+              100
+            ],
+            "L": [
+              100,
+              150,
+              200
+            ],
+            "n": [
+              6,
+              8,
+              12,
+              16
+            ],
+            "ks": [
+              0.5,
+              1,
+              2
+            ],
+            "ew": [
+              0.7,
+              1,
+              1.3
+            ],
+            "gap": [
+              0,
+              0.2,
+              0.5
+            ]
+          },
+          "targets": {
+            "service_mm": 1,
+            "max_mm": 3,
+            "rotation_deg": 0.1,
+            "steel_factor": 2
+          },
+          "screw": {
+            "diameter": 5,
+            "embed": 16,
+            "axial": 2000.0,
+            "shear": 1000.0,
+            "compression_N_mm3": 20
+          },
+          "cad_screws": {
+            "stations": [
+              9,
+              17.5,
+              26
+            ],
+            "nodes": 2
+          },
+          "gap_mm": 0.0
+        }
+      },
+      "library": "13c1ef82d26a8906835177e14f8686238b714a80a70a6aa18e82f1de4e5766d7",
+      "solver": {
+        "version": "This is Version 2.24",
+        "binary": "20f8700ef70d6072463285beee738156b08c51d480e51016e305e31142b8ee87"
+      },
+      "code": {
+        "jobs": "16b1b10a14b0f58a468566c172b19fc5345999347969fba91a6fca02233c0df9",
+        "deck": "054204eb042c838943e7afcd3af62722e03e533cc02a1bb5f5cc9efbb03ec19c",
+        "connect": "8e4021375a74442154a0dfd4c3de98217f755a9c61e4badd5e835f401475660f",
+        "interfaces": "5c2d4a7beb2c8e1380cb6e371abed04b5dfabef149c3474cf2753c75cc52a565",
+        "solve": "94255fe714158316d11eb7ccd86f61a33f68d71da83c0b9451e0be534b9bddb6",
+        "wood": "db6418730aecaf2c6ed9812956370597988777153a344aa608eecab33ea2b138",
+        "post": "6ee4c4acfeea55a68b8f109821f63b9eceba8ece0dc1fc844868f76e7139df9f"
+      }
+    },
+    "e9cee2393c1d9860193870c2ae77e66b00d029bcbe92c57f51ee1ced39e52c72": {
+      "shape": {
+        "step": "b194b36e4632ad6898b8b4d2c11e3573f3a246fdb92d7e0bb2cc47a8976991a3",
+        "parts": "cefbf4eb09fc5eab604013ce2240cd5a4934788b2bcef6a0d55926bd8e54c79a",
+        "mesh": {
+          "coarse": 49,
+          "medium": 34,
+          "fine": 24,
+          "local_ratio": 0.52
+        },
+        "level": "coarse",
+        "groups": {
+          "Oak": "Oak",
+          "Bottom": "Rubber",
+          "SideL": "Rubber",
+          "SideR": "Rubber",
+          "Foot": "Rubber",
+          "Upper": "Steel",
+          "Lower": "Steel"
+        },
+        "generator": "eae82c10f952423cfe668a3c348b98e4bc871d424a00daf46b0f1944ff12e025",
+        "gmsh": "4.15.2"
+      },
+      "settings": {
+        "boundary": {
+          "floor": 150,
+          "support": "fixed",
+          "mu": 0.4
+        },
+        "geometry": {
+          "parts": {
+            "Oak": "Oak",
+            "Bottom": "Rubber",
+            "SideL": "Rubber",
+            "SideR": "Rubber",
+            "Foot": "Rubber",
+            "Upper": "Steel",
+            "Lower": "Steel"
+          },
+          "plate": {
+            "t": 3,
+            "b": 30,
+            "L": 35,
+            "angles": [
+              80,
+              100
+            ]
+          },
+          "grain": {
+            "Oak": [
+              1,
+              0,
+              0
+            ],
+            "Bottom": [
+              1,
+              0,
+              0
+            ],
+            "SideL": [
+              -0.173648,
+              0,
+              0.984808
+            ],
+            "SideR": [
+              0.173648,
+              0,
+              0.984808
+            ]
+          },
+          "tilt_deg": 10,
+          "thickness": {
+            "Oak": 30,
+            "Bottom": 30,
+            "SideL": 30,
+            "SideR": 30
+          },
+          "radius": 30,
+          "material_model": {
+            "oak": "orthotropic",
+            "rubber": "orthotropic",
+            "steel": "isotropic"
+          },
+          "swap_rt": {
+            "Oak": false,
+            "Bottom": false,
+            "SideL": false,
+            "SideR": false
+          },
+          "modulus_factor": 1.3,
+          "swap_all": false
+        },
+        "loads": {
+          "gravity": 9810,
+          "type": "independent project cases, not standard tests",
+          "surface": "Oak",
+          "cases": {
+            "LC04": {
+              "F": [
+                0,
+                0,
+                -1000
+              ],
+              "xy": [
+                0,
+                -225
+              ],
+              "diameter": 100
+            }
+          }
+        },
+        "materials": {
+          "units": {
+            "E": "MPa",
+            "nu": "dimensionless",
+            "rho": "tonne/mm3",
+            "yield": "MPa"
+          },
+          "source": "User brief section 5, provisional, ungraded dry timber, static small strain; not allowable values",
+          "Oak": {
+            "E": 12150,
+            "nu": 0.3,
+            "rho": 7.55e-10,
+            "confidence": "low",
+            "note": "white oak longitudinal proxy"
+          },
+          "Rubber": {
+            "E": 9070,
+            "nu": 0.3,
+            "rho": 5.95e-10,
+            "confidence": "low",
+            "note": "longitudinal proxy including unknown feet"
+          },
+          "Steel": {
+            "E": 205000,
+            "nu": 0.3,
+            "rho": 7.85e-09,
+            "yield": 245,
+            "confidence": "provisional",
+            "note": "SS400 verify certificate"
+          },
+          "references": {
+            "Oak": "https://www.wood-database.com/white-oak/",
+            "Rubber": "https://www.wood-database.com/rubberwood/",
+            "ratios": "https://www.fpl.fs.usda.gov/documnts/fplgtr/fplgtr282/chapter_05_fpl_gtr282.pdf",
+            "screws": "https://www.sciencedirect.com/science/article/pii/S0950061822020542",
+            "Steel": "project section 5 (SS400, t 3-6 mm, unverified yield)"
+          },
+          "orthotropic_screen": {
+            "order": [
+              "EL",
+              "ER",
+              "ET",
+              "nuLR",
+              "nuLT",
+              "nuRT",
+              "GLR",
+              "GLT",
+              "GRT"
+            ],
+            "source": "USDA FPL GTR 282 Ch5 white oak ER/EL 0.163 ET/EL 0.072 GLR/EL 0.086 at approx 12 percent moisture",
+            "assumptions": "GLT/EL 0.06, GRT/EL 0.015 and all nu assumed. Rubber uses oak ratios for sensitivity only. R axis along depth. Low confidence.",
+            "Oak": [
+              12150,
+              1980.45,
+              874.8,
+              0.3,
+              0.3,
+              0.4,
+              1044.9,
+              729,
+              182.25
+            ],
+            "Rubber": [
+              9070,
+              1478.41,
+              653.04,
+              0.3,
+              0.3,
+              0.4,
+              780.02,
+              544.2,
+              136.05
+            ]
+          },
+          "screw_data": {
+            "source": "hypothetical linear springs, values in study.yaml, not a rated product",
+            "units": {
+              "axial": "N/mm",
+              "shear": "N/mm",
+              "compression_N_mm3": "N/mm3"
+            },
+            "confidence": "uncalibrated"
+          }
+        },
+        "mesh": {
+          "coarse": 49,
+          "medium": 34,
+          "fine": 24,
+          "local_ratio": 0.52
+        },
+        "study": {
+          "base": {
+            "t": 6,
+            "b": 80,
+            "L": 150,
+            "n": 12,
+            "ks": 1,
+            "ew": 1,
+            "gap": 0
+          },
+          "values": {
+            "t": [
+              3.2,
+              4.5,
+              6
+            ],
+            "b": [
+              50,
+              80,
+              100
+            ],
+            "L": [
+              100,
+              150,
+              200
+            ],
+            "n": [
+              6,
+              8,
+              12,
+              16
+            ],
+            "ks": [
+              0.5,
+              1,
+              2
+            ],
+            "ew": [
+              0.7,
+              1,
+              1.3
+            ],
+            "gap": [
+              0,
+              0.2,
+              0.5
+            ]
+          },
+          "targets": {
+            "service_mm": 1,
+            "max_mm": 3,
+            "rotation_deg": 0.1,
+            "steel_factor": 2
+          },
+          "screw": {
+            "diameter": 5,
+            "embed": 16,
+            "axial": 2000.0,
+            "shear": 1000.0,
+            "compression_N_mm3": 20
+          },
+          "cad_screws": {
+            "stations": [
+              9,
+              17.5,
+              26
+            ],
+            "nodes": 2
+          },
+          "gap_mm": 0.0
+        }
+      },
+      "library": "13c1ef82d26a8906835177e14f8686238b714a80a70a6aa18e82f1de4e5766d7",
+      "solver": {
+        "version": "This is Version 2.24",
+        "binary": "20f8700ef70d6072463285beee738156b08c51d480e51016e305e31142b8ee87"
+      },
+      "code": {
+        "jobs": "16b1b10a14b0f58a468566c172b19fc5345999347969fba91a6fca02233c0df9",
+        "deck": "054204eb042c838943e7afcd3af62722e03e533cc02a1bb5f5cc9efbb03ec19c",
+        "connect": "8e4021375a74442154a0dfd4c3de98217f755a9c61e4badd5e835f401475660f",
+        "interfaces": "5c2d4a7beb2c8e1380cb6e371abed04b5dfabef149c3474cf2753c75cc52a565",
+        "solve": "94255fe714158316d11eb7ccd86f61a33f68d71da83c0b9451e0be534b9bddb6",
+        "wood": "db6418730aecaf2c6ed9812956370597988777153a344aa608eecab33ea2b138",
+        "post": "6ee4c4acfeea55a68b8f109821f63b9eceba8ece0dc1fc844868f76e7139df9f"
+      }
+    },
+    "cb114a4a3027ed27bd890eb1a5f784d7c58810eea16f18e7f37ffeff2f382318": {
+      "shape": {
+        "step": "b194b36e4632ad6898b8b4d2c11e3573f3a246fdb92d7e0bb2cc47a8976991a3",
+        "parts": "cefbf4eb09fc5eab604013ce2240cd5a4934788b2bcef6a0d55926bd8e54c79a",
+        "mesh": {
+          "coarse": 49,
+          "medium": 34,
+          "fine": 24,
+          "local_ratio": 0.52
+        },
+        "level": "coarse",
+        "groups": {
+          "Oak": "Oak",
+          "Bottom": "Rubber",
+          "SideL": "Rubber",
+          "SideR": "Rubber",
+          "Foot": "Rubber",
+          "Upper": "Steel",
+          "Lower": "Steel"
+        },
+        "generator": "eae82c10f952423cfe668a3c348b98e4bc871d424a00daf46b0f1944ff12e025",
+        "gmsh": "4.15.2"
+      },
+      "settings": {
+        "boundary": {
+          "floor": 150,
+          "support": "fixed",
+          "mu": 0.4
+        },
+        "geometry": {
+          "parts": {
+            "Oak": "Oak",
+            "Bottom": "Rubber",
+            "SideL": "Rubber",
+            "SideR": "Rubber",
+            "Foot": "Rubber",
+            "Upper": "Steel",
+            "Lower": "Steel"
+          },
+          "plate": {
+            "t": 3,
+            "b": 30,
+            "L": 35,
+            "angles": [
+              80,
+              100
+            ]
+          },
+          "grain": {
+            "Oak": [
+              1,
+              0,
+              0
+            ],
+            "Bottom": [
+              1,
+              0,
+              0
+            ],
+            "SideL": [
+              -0.173648,
+              0,
+              0.984808
+            ],
+            "SideR": [
+              0.173648,
+              0,
+              0.984808
+            ]
+          },
+          "tilt_deg": 10,
+          "thickness": {
+            "Oak": 30,
+            "Bottom": 30,
+            "SideL": 30,
+            "SideR": 30
+          },
+          "radius": 30,
+          "material_model": {
+            "oak": "orthotropic",
+            "rubber": "orthotropic",
+            "steel": "isotropic"
+          },
+          "swap_rt": {
+            "Oak": false,
+            "Bottom": false,
+            "SideL": false,
+            "SideR": false
+          },
+          "modulus_factor": 1.0,
+          "swap_all": false
+        },
+        "loads": {
+          "gravity": 9810,
+          "type": "independent project cases, not standard tests",
+          "surface": "Oak",
+          "cases": {
+            "LC04": {
+              "F": [
+                0,
+                0,
+                -1000
+              ],
+              "xy": [
+                0,
+                -225
+              ],
+              "diameter": 100
+            }
+          }
+        },
+        "materials": {
+          "units": {
+            "E": "MPa",
+            "nu": "dimensionless",
+            "rho": "tonne/mm3",
+            "yield": "MPa"
+          },
+          "source": "User brief section 5, provisional, ungraded dry timber, static small strain; not allowable values",
+          "Oak": {
+            "E": 12150,
+            "nu": 0.3,
+            "rho": 7.55e-10,
+            "confidence": "low",
+            "note": "white oak longitudinal proxy"
+          },
+          "Rubber": {
+            "E": 9070,
+            "nu": 0.3,
+            "rho": 5.95e-10,
+            "confidence": "low",
+            "note": "longitudinal proxy including unknown feet"
+          },
+          "Steel": {
+            "E": 205000,
+            "nu": 0.3,
+            "rho": 7.85e-09,
+            "yield": 245,
+            "confidence": "provisional",
+            "note": "SS400 verify certificate"
+          },
+          "references": {
+            "Oak": "https://www.wood-database.com/white-oak/",
+            "Rubber": "https://www.wood-database.com/rubberwood/",
+            "ratios": "https://www.fpl.fs.usda.gov/documnts/fplgtr/fplgtr282/chapter_05_fpl_gtr282.pdf",
+            "screws": "https://www.sciencedirect.com/science/article/pii/S0950061822020542",
+            "Steel": "project section 5 (SS400, t 3-6 mm, unverified yield)"
+          },
+          "orthotropic_screen": {
+            "order": [
+              "EL",
+              "ER",
+              "ET",
+              "nuLR",
+              "nuLT",
+              "nuRT",
+              "GLR",
+              "GLT",
+              "GRT"
+            ],
+            "source": "USDA FPL GTR 282 Ch5 white oak ER/EL 0.163 ET/EL 0.072 GLR/EL 0.086 at approx 12 percent moisture",
+            "assumptions": "GLT/EL 0.06, GRT/EL 0.015 and all nu assumed. Rubber uses oak ratios for sensitivity only. R axis along depth. Low confidence.",
+            "Oak": [
+              12150,
+              1980.45,
+              874.8,
+              0.3,
+              0.3,
+              0.4,
+              1044.9,
+              729,
+              182.25
+            ],
+            "Rubber": [
+              9070,
+              1478.41,
+              653.04,
+              0.3,
+              0.3,
+              0.4,
+              780.02,
+              544.2,
+              136.05
+            ]
+          },
+          "screw_data": {
+            "source": "hypothetical linear springs, values in study.yaml, not a rated product",
+            "units": {
+              "axial": "N/mm",
+              "shear": "N/mm",
+              "compression_N_mm3": "N/mm3"
+            },
+            "confidence": "uncalibrated"
+          }
+        },
+        "mesh": {
+          "coarse": 49,
+          "medium": 34,
+          "fine": 24,
+          "local_ratio": 0.52
+        },
+        "study": {
+          "base": {
+            "t": 6,
+            "b": 80,
+            "L": 150,
+            "n": 12,
+            "ks": 1,
+            "ew": 1,
+            "gap": 0
+          },
+          "values": {
+            "t": [
+              3.2,
+              4.5,
+              6
+            ],
+            "b": [
+              50,
+              80,
+              100
+            ],
+            "L": [
+              100,
+              150,
+              200
+            ],
+            "n": [
+              6,
+              8,
+              12,
+              16
+            ],
+            "ks": [
+              0.5,
+              1,
+              2
+            ],
+            "ew": [
+              0.7,
+              1,
+              1.3
+            ],
+            "gap": [
+              0,
+              0.2,
+              0.5
+            ]
+          },
+          "targets": {
+            "service_mm": 1,
+            "max_mm": 3,
+            "rotation_deg": 0.1,
+            "steel_factor": 2
+          },
+          "screw": {
+            "diameter": 5,
+            "embed": 16,
+            "axial": 1000.0,
+            "shear": 500.0,
+            "compression_N_mm3": 20
+          },
+          "cad_screws": {
+            "stations": [
+              9,
+              17.5,
+              26
+            ],
+            "nodes": 2
+          },
+          "gap_mm": 0.0
+        }
+      },
+      "library": "13c1ef82d26a8906835177e14f8686238b714a80a70a6aa18e82f1de4e5766d7",
+      "solver": {
+        "version": "This is Version 2.24",
+        "binary": "20f8700ef70d6072463285beee738156b08c51d480e51016e305e31142b8ee87"
+      },
+      "code": {
+        "jobs": "16b1b10a14b0f58a468566c172b19fc5345999347969fba91a6fca02233c0df9",
+        "deck": "054204eb042c838943e7afcd3af62722e03e533cc02a1bb5f5cc9efbb03ec19c",
+        "connect": "8e4021375a74442154a0dfd4c3de98217f755a9c61e4badd5e835f401475660f",
+        "interfaces": "5c2d4a7beb2c8e1380cb6e371abed04b5dfabef149c3474cf2753c75cc52a565",
+        "solve": "94255fe714158316d11eb7ccd86f61a33f68d71da83c0b9451e0be534b9bddb6",
+        "wood": "db6418730aecaf2c6ed9812956370597988777153a344aa608eecab33ea2b138",
+        "post": "6ee4c4acfeea55a68b8f109821f63b9eceba8ece0dc1fc844868f76e7139df9f"
+      }
+    },
+    "bfd242357cdeb8de92d0f4a0a0a381b1da9067741de964b45d728ed3eb4a89ae": {
+      "shape": {
+        "step": "b194b36e4632ad6898b8b4d2c11e3573f3a246fdb92d7e0bb2cc47a8976991a3",
+        "parts": "cefbf4eb09fc5eab604013ce2240cd5a4934788b2bcef6a0d55926bd8e54c79a",
+        "mesh": {
+          "coarse": 49,
+          "medium": 34,
+          "fine": 24,
+          "local_ratio": 0.52
+        },
+        "level": "coarse",
+        "groups": {
+          "Oak": "Oak",
+          "Bottom": "Rubber",
+          "SideL": "Rubber",
+          "SideR": "Rubber",
+          "Foot": "Rubber",
+          "Upper": "Steel",
+          "Lower": "Steel"
+        },
+        "generator": "eae82c10f952423cfe668a3c348b98e4bc871d424a00daf46b0f1944ff12e025",
+        "gmsh": "4.15.2"
+      },
+      "settings": {
+        "boundary": {
+          "floor": 150,
+          "support": "fixed",
+          "mu": 0.4
+        },
+        "geometry": {
+          "parts": {
+            "Oak": "Oak",
+            "Bottom": "Rubber",
+            "SideL": "Rubber",
+            "SideR": "Rubber",
+            "Foot": "Rubber",
+            "Upper": "Steel",
+            "Lower": "Steel"
+          },
+          "plate": {
+            "t": 3,
+            "b": 30,
+            "L": 35,
+            "angles": [
+              80,
+              100
+            ]
+          },
+          "grain": {
+            "Oak": [
+              1,
+              0,
+              0
+            ],
+            "Bottom": [
+              1,
+              0,
+              0
+            ],
+            "SideL": [
+              -0.173648,
+              0,
+              0.984808
+            ],
+            "SideR": [
+              0.173648,
+              0,
+              0.984808
+            ]
+          },
+          "tilt_deg": 10,
+          "thickness": {
+            "Oak": 30,
+            "Bottom": 30,
+            "SideL": 30,
+            "SideR": 30
+          },
+          "radius": 30,
+          "material_model": {
+            "oak": "orthotropic",
+            "rubber": "orthotropic",
+            "steel": "isotropic"
+          },
+          "swap_rt": {
+            "Oak": false,
+            "Bottom": false,
+            "SideL": false,
+            "SideR": false
+          },
+          "modulus_factor": 1.0,
+          "swap_all": false
+        },
+        "loads": {
+          "gravity": 9810,
+          "type": "independent project cases, not standard tests",
+          "surface": "Oak",
+          "cases": {
+            "LC04": {
+              "F": [
+                0,
+                0,
+                -1000
+              ],
+              "xy": [
+                0,
+                -225
+              ],
+              "diameter": 100
+            }
+          }
+        },
+        "materials": {
+          "units": {
+            "E": "MPa",
+            "nu": "dimensionless",
+            "rho": "tonne/mm3",
+            "yield": "MPa"
+          },
+          "source": "User brief section 5, provisional, ungraded dry timber, static small strain; not allowable values",
+          "Oak": {
+            "E": 12150,
+            "nu": 0.3,
+            "rho": 7.55e-10,
+            "confidence": "low",
+            "note": "white oak longitudinal proxy"
+          },
+          "Rubber": {
+            "E": 9070,
+            "nu": 0.3,
+            "rho": 5.95e-10,
+            "confidence": "low",
+            "note": "longitudinal proxy including unknown feet"
+          },
+          "Steel": {
+            "E": 205000,
+            "nu": 0.3,
+            "rho": 7.85e-09,
+            "yield": 245,
+            "confidence": "provisional",
+            "note": "SS400 verify certificate"
+          },
+          "references": {
+            "Oak": "https://www.wood-database.com/white-oak/",
+            "Rubber": "https://www.wood-database.com/rubberwood/",
+            "ratios": "https://www.fpl.fs.usda.gov/documnts/fplgtr/fplgtr282/chapter_05_fpl_gtr282.pdf",
+            "screws": "https://www.sciencedirect.com/science/article/pii/S0950061822020542",
+            "Steel": "project section 5 (SS400, t 3-6 mm, unverified yield)"
+          },
+          "orthotropic_screen": {
+            "order": [
+              "EL",
+              "ER",
+              "ET",
+              "nuLR",
+              "nuLT",
+              "nuRT",
+              "GLR",
+              "GLT",
+              "GRT"
+            ],
+            "source": "USDA FPL GTR 282 Ch5 white oak ER/EL 0.163 ET/EL 0.072 GLR/EL 0.086 at approx 12 percent moisture",
+            "assumptions": "GLT/EL 0.06, GRT/EL 0.015 and all nu assumed. Rubber uses oak ratios for sensitivity only. R axis along depth. Low confidence.",
+            "Oak": [
+              12150,
+              1980.45,
+              874.8,
+              0.3,
+              0.3,
+              0.4,
+              1044.9,
+              729,
+              182.25
+            ],
+            "Rubber": [
+              9070,
+              1478.41,
+              653.04,
+              0.3,
+              0.3,
+              0.4,
+              780.02,
+              544.2,
+              136.05
+            ]
+          },
+          "screw_data": {
+            "source": "hypothetical linear springs, values in study.yaml, not a rated product",
+            "units": {
+              "axial": "N/mm",
+              "shear": "N/mm",
+              "compression_N_mm3": "N/mm3"
+            },
+            "confidence": "uncalibrated"
+          }
+        },
+        "mesh": {
+          "coarse": 49,
+          "medium": 34,
+          "fine": 24,
+          "local_ratio": 0.52
+        },
+        "study": {
+          "base": {
+            "t": 6,
+            "b": 80,
+            "L": 150,
+            "n": 12,
+            "ks": 1,
+            "ew": 1,
+            "gap": 0
+          },
+          "values": {
+            "t": [
+              3.2,
+              4.5,
+              6
+            ],
+            "b": [
+              50,
+              80,
+              100
+            ],
+            "L": [
+              100,
+              150,
+              200
+            ],
+            "n": [
+              6,
+              8,
+              12,
+              16
+            ],
+            "ks": [
+              0.5,
+              1,
+              2
+            ],
+            "ew": [
+              0.7,
+              1,
+              1.3
+            ],
+            "gap": [
+              0,
+              0.2,
+              0.5
+            ]
+          },
+          "targets": {
+            "service_mm": 1,
+            "max_mm": 3,
+            "rotation_deg": 0.1,
+            "steel_factor": 2
+          },
+          "screw": {
+            "diameter": 5,
+            "embed": 16,
+            "axial": 4000.0,
+            "shear": 2000.0,
+            "compression_N_mm3": 20
+          },
+          "cad_screws": {
+            "stations": [
+              9,
+              17.5,
+              26
+            ],
+            "nodes": 2
+          },
+          "gap_mm": 0.0
+        }
+      },
+      "library": "13c1ef82d26a8906835177e14f8686238b714a80a70a6aa18e82f1de4e5766d7",
+      "solver": {
+        "version": "This is Version 2.24",
+        "binary": "20f8700ef70d6072463285beee738156b08c51d480e51016e305e31142b8ee87"
+      },
+      "code": {
+        "jobs": "16b1b10a14b0f58a468566c172b19fc5345999347969fba91a6fca02233c0df9",
+        "deck": "054204eb042c838943e7afcd3af62722e03e533cc02a1bb5f5cc9efbb03ec19c",
+        "connect": "8e4021375a74442154a0dfd4c3de98217f755a9c61e4badd5e835f401475660f",
+        "interfaces": "5c2d4a7beb2c8e1380cb6e371abed04b5dfabef149c3474cf2753c75cc52a565",
+        "solve": "94255fe714158316d11eb7ccd86f61a33f68d71da83c0b9451e0be534b9bddb6",
+        "wood": "db6418730aecaf2c6ed9812956370597988777153a344aa608eecab33ea2b138",
+        "post": "6ee4c4acfeea55a68b8f109821f63b9eceba8ece0dc1fc844868f76e7139df9f"
+      }
+    },
+    "fe9f807ff5e7a9053fa1f6fcb50cc9a1ab027a7e68760ffbbb1bed1ff023166a": {
+      "shape": {
+        "step": "b194b36e4632ad6898b8b4d2c11e3573f3a246fdb92d7e0bb2cc47a8976991a3",
+        "parts": "cefbf4eb09fc5eab604013ce2240cd5a4934788b2bcef6a0d55926bd8e54c79a",
+        "mesh": {
+          "coarse": 49,
+          "medium": 34,
+          "fine": 24,
+          "local_ratio": 0.52
+        },
+        "level": "coarse",
+        "groups": {
+          "Oak": "Oak",
+          "Bottom": "Rubber",
+          "SideL": "Rubber",
+          "SideR": "Rubber",
+          "Foot": "Rubber",
+          "Upper": "Steel",
+          "Lower": "Steel"
+        },
+        "generator": "eae82c10f952423cfe668a3c348b98e4bc871d424a00daf46b0f1944ff12e025",
+        "gmsh": "4.15.2"
+      },
+      "settings": {
+        "boundary": {
+          "floor": 150,
+          "support": "fixed",
+          "mu": 0.4
+        },
+        "geometry": {
+          "parts": {
+            "Oak": "Oak",
+            "Bottom": "Rubber",
+            "SideL": "Rubber",
+            "SideR": "Rubber",
+            "Foot": "Rubber",
+            "Upper": "Steel",
+            "Lower": "Steel"
+          },
+          "plate": {
+            "t": 3,
+            "b": 30,
+            "L": 35,
+            "angles": [
+              80,
+              100
+            ]
+          },
+          "grain": {
+            "Oak": [
+              1,
+              0,
+              0
+            ],
+            "Bottom": [
+              1,
+              0,
+              0
+            ],
+            "SideL": [
+              -0.173648,
+              0,
+              0.984808
+            ],
+            "SideR": [
+              0.173648,
+              0,
+              0.984808
+            ]
+          },
+          "tilt_deg": 10,
+          "thickness": {
+            "Oak": 30,
+            "Bottom": 30,
+            "SideL": 30,
+            "SideR": 30
+          },
+          "radius": 30,
+          "material_model": {
+            "oak": "orthotropic",
+            "rubber": "orthotropic",
+            "steel": "isotropic"
+          },
+          "swap_rt": {
+            "Oak": false,
+            "Bottom": false,
+            "SideL": false,
+            "SideR": false
+          },
+          "modulus_factor": 1.0,
+          "swap_all": false
+        },
+        "loads": {
+          "gravity": 9810,
+          "type": "independent project cases, not standard tests",
+          "surface": "Oak",
+          "cases": {
+            "LC04": {
+              "F": [
+                0,
+                0,
+                -1000
+              ],
+              "xy": [
+                0,
+                -225
+              ],
+              "diameter": 100
+            }
+          }
+        },
+        "materials": {
+          "units": {
+            "E": "MPa",
+            "nu": "dimensionless",
+            "rho": "tonne/mm3",
+            "yield": "MPa"
+          },
+          "source": "User brief section 5, provisional, ungraded dry timber, static small strain; not allowable values",
+          "Oak": {
+            "E": 12150,
+            "nu": 0.3,
+            "rho": 7.55e-10,
+            "confidence": "low",
+            "note": "white oak longitudinal proxy"
+          },
+          "Rubber": {
+            "E": 9070,
+            "nu": 0.3,
+            "rho": 5.95e-10,
+            "confidence": "low",
+            "note": "longitudinal proxy including unknown feet"
+          },
+          "Steel": {
+            "E": 205000,
+            "nu": 0.3,
+            "rho": 7.85e-09,
+            "yield": 245,
+            "confidence": "provisional",
+            "note": "SS400 verify certificate"
+          },
+          "references": {
+            "Oak": "https://www.wood-database.com/white-oak/",
+            "Rubber": "https://www.wood-database.com/rubberwood/",
+            "ratios": "https://www.fpl.fs.usda.gov/documnts/fplgtr/fplgtr282/chapter_05_fpl_gtr282.pdf",
+            "screws": "https://www.sciencedirect.com/science/article/pii/S0950061822020542",
+            "Steel": "project section 5 (SS400, t 3-6 mm, unverified yield)"
+          },
+          "orthotropic_screen": {
+            "order": [
+              "EL",
+              "ER",
+              "ET",
+              "nuLR",
+              "nuLT",
+              "nuRT",
+              "GLR",
+              "GLT",
+              "GRT"
+            ],
+            "source": "USDA FPL GTR 282 Ch5 white oak ER/EL 0.163 ET/EL 0.072 GLR/EL 0.086 at approx 12 percent moisture",
+            "assumptions": "GLT/EL 0.06, GRT/EL 0.015 and all nu assumed. Rubber uses oak ratios for sensitivity only. R axis along depth. Low confidence.",
+            "Oak": [
+              12150,
+              1980.45,
+              874.8,
+              0.3,
+              0.3,
+              0.4,
+              1044.9,
+              729,
+              182.25
+            ],
+            "Rubber": [
+              9070,
+              1478.41,
+              653.04,
+              0.3,
+              0.3,
+              0.4,
+              780.02,
+              544.2,
+              136.05
+            ]
+          },
+          "screw_data": {
+            "source": "hypothetical linear springs, values in study.yaml, not a rated product",
+            "units": {
+              "axial": "N/mm",
+              "shear": "N/mm",
+              "compression_N_mm3": "N/mm3"
+            },
+            "confidence": "uncalibrated"
+          }
+        },
+        "mesh": {
+          "coarse": 49,
+          "medium": 34,
+          "fine": 24,
+          "local_ratio": 0.52
+        },
+        "study": {
+          "base": {
+            "t": 6,
+            "b": 80,
+            "L": 150,
+            "n": 12,
+            "ks": 1,
+            "ew": 1,
+            "gap": 0
+          },
+          "values": {
+            "t": [
+              3.2,
+              4.5,
+              6
+            ],
+            "b": [
+              50,
+              80,
+              100
+            ],
+            "L": [
+              100,
+              150,
+              200
+            ],
+            "n": [
+              6,
+              8,
+              12,
+              16
+            ],
+            "ks": [
+              0.5,
+              1,
+              2
+            ],
+            "ew": [
+              0.7,
+              1,
+              1.3
+            ],
+            "gap": [
+              0,
+              0.2,
+              0.5
+            ]
+          },
+          "targets": {
+            "service_mm": 1,
+            "max_mm": 3,
+            "rotation_deg": 0.1,
+            "steel_factor": 2
+          },
+          "screw": {
+            "diameter": 5,
+            "embed": 16,
+            "axial": 2000.0,
+            "shear": 1000.0,
+            "compression_N_mm3": 10
+          },
+          "cad_screws": {
+            "stations": [
+              9,
+              17.5,
+              26
+            ],
+            "nodes": 2
+          },
+          "gap_mm": 0.0
+        }
+      },
+      "library": "13c1ef82d26a8906835177e14f8686238b714a80a70a6aa18e82f1de4e5766d7",
+      "solver": {
+        "version": "This is Version 2.24",
+        "binary": "20f8700ef70d6072463285beee738156b08c51d480e51016e305e31142b8ee87"
+      },
+      "code": {
+        "jobs": "16b1b10a14b0f58a468566c172b19fc5345999347969fba91a6fca02233c0df9",
+        "deck": "054204eb042c838943e7afcd3af62722e03e533cc02a1bb5f5cc9efbb03ec19c",
+        "connect": "8e4021375a74442154a0dfd4c3de98217f755a9c61e4badd5e835f401475660f",
+        "interfaces": "5c2d4a7beb2c8e1380cb6e371abed04b5dfabef149c3474cf2753c75cc52a565",
+        "solve": "94255fe714158316d11eb7ccd86f61a33f68d71da83c0b9451e0be534b9bddb6",
+        "wood": "db6418730aecaf2c6ed9812956370597988777153a344aa608eecab33ea2b138",
+        "post": "6ee4c4acfeea55a68b8f109821f63b9eceba8ece0dc1fc844868f76e7139df9f"
+      }
+    },
+    "a8a143667ca26e8d663bdac788c7664fd30861aaa4cd3851e0c0f971182141aa": {
+      "shape": {
+        "step": "b194b36e4632ad6898b8b4d2c11e3573f3a246fdb92d7e0bb2cc47a8976991a3",
+        "parts": "cefbf4eb09fc5eab604013ce2240cd5a4934788b2bcef6a0d55926bd8e54c79a",
+        "mesh": {
+          "coarse": 49,
+          "medium": 34,
+          "fine": 24,
+          "local_ratio": 0.52
+        },
+        "level": "coarse",
+        "groups": {
+          "Oak": "Oak",
+          "Bottom": "Rubber",
+          "SideL": "Rubber",
+          "SideR": "Rubber",
+          "Foot": "Rubber",
+          "Upper": "Steel",
+          "Lower": "Steel"
+        },
+        "generator": "eae82c10f952423cfe668a3c348b98e4bc871d424a00daf46b0f1944ff12e025",
+        "gmsh": "4.15.2"
+      },
+      "settings": {
+        "boundary": {
+          "floor": 150,
+          "support": "fixed",
+          "mu": 0.4
+        },
+        "geometry": {
+          "parts": {
+            "Oak": "Oak",
+            "Bottom": "Rubber",
+            "SideL": "Rubber",
+            "SideR": "Rubber",
+            "Foot": "Rubber",
+            "Upper": "Steel",
+            "Lower": "Steel"
+          },
+          "plate": {
+            "t": 3,
+            "b": 30,
+            "L": 35,
+            "angles": [
+              80,
+              100
+            ]
+          },
+          "grain": {
+            "Oak": [
+              1,
+              0,
+              0
+            ],
+            "Bottom": [
+              1,
+              0,
+              0
+            ],
+            "SideL": [
+              -0.173648,
+              0,
+              0.984808
+            ],
+            "SideR": [
+              0.173648,
+              0,
+              0.984808
+            ]
+          },
+          "tilt_deg": 10,
+          "thickness": {
+            "Oak": 30,
+            "Bottom": 30,
+            "SideL": 30,
+            "SideR": 30
+          },
+          "radius": 30,
+          "material_model": {
+            "oak": "orthotropic",
+            "rubber": "orthotropic",
+            "steel": "isotropic"
+          },
+          "swap_rt": {
+            "Oak": false,
+            "Bottom": false,
+            "SideL": false,
+            "SideR": false
+          },
+          "modulus_factor": 1.0,
+          "swap_all": false
+        },
+        "loads": {
+          "gravity": 9810,
+          "type": "independent project cases, not standard tests",
+          "surface": "Oak",
+          "cases": {
+            "LC04": {
+              "F": [
+                0,
+                0,
+                -1000
+              ],
+              "xy": [
+                0,
+                -225
+              ],
+              "diameter": 100
+            }
+          }
+        },
+        "materials": {
+          "units": {
+            "E": "MPa",
+            "nu": "dimensionless",
+            "rho": "tonne/mm3",
+            "yield": "MPa"
+          },
+          "source": "User brief section 5, provisional, ungraded dry timber, static small strain; not allowable values",
+          "Oak": {
+            "E": 12150,
+            "nu": 0.3,
+            "rho": 7.55e-10,
+            "confidence": "low",
+            "note": "white oak longitudinal proxy"
+          },
+          "Rubber": {
+            "E": 9070,
+            "nu": 0.3,
+            "rho": 5.95e-10,
+            "confidence": "low",
+            "note": "longitudinal proxy including unknown feet"
+          },
+          "Steel": {
+            "E": 205000,
+            "nu": 0.3,
+            "rho": 7.85e-09,
+            "yield": 245,
+            "confidence": "provisional",
+            "note": "SS400 verify certificate"
+          },
+          "references": {
+            "Oak": "https://www.wood-database.com/white-oak/",
+            "Rubber": "https://www.wood-database.com/rubberwood/",
+            "ratios": "https://www.fpl.fs.usda.gov/documnts/fplgtr/fplgtr282/chapter_05_fpl_gtr282.pdf",
+            "screws": "https://www.sciencedirect.com/science/article/pii/S0950061822020542",
+            "Steel": "project section 5 (SS400, t 3-6 mm, unverified yield)"
+          },
+          "orthotropic_screen": {
+            "order": [
+              "EL",
+              "ER",
+              "ET",
+              "nuLR",
+              "nuLT",
+              "nuRT",
+              "GLR",
+              "GLT",
+              "GRT"
+            ],
+            "source": "USDA FPL GTR 282 Ch5 white oak ER/EL 0.163 ET/EL 0.072 GLR/EL 0.086 at approx 12 percent moisture",
+            "assumptions": "GLT/EL 0.06, GRT/EL 0.015 and all nu assumed. Rubber uses oak ratios for sensitivity only. R axis along depth. Low confidence.",
+            "Oak": [
+              12150,
+              1980.45,
+              874.8,
+              0.3,
+              0.3,
+              0.4,
+              1044.9,
+              729,
+              182.25
+            ],
+            "Rubber": [
+              9070,
+              1478.41,
+              653.04,
+              0.3,
+              0.3,
+              0.4,
+              780.02,
+              544.2,
+              136.05
+            ]
+          },
+          "screw_data": {
+            "source": "hypothetical linear springs, values in study.yaml, not a rated product",
+            "units": {
+              "axial": "N/mm",
+              "shear": "N/mm",
+              "compression_N_mm3": "N/mm3"
+            },
+            "confidence": "uncalibrated"
+          }
+        },
+        "mesh": {
+          "coarse": 49,
+          "medium": 34,
+          "fine": 24,
+          "local_ratio": 0.52
+        },
+        "study": {
+          "base": {
+            "t": 6,
+            "b": 80,
+            "L": 150,
+            "n": 12,
+            "ks": 1,
+            "ew": 1,
+            "gap": 0
+          },
+          "values": {
+            "t": [
+              3.2,
+              4.5,
+              6
+            ],
+            "b": [
+              50,
+              80,
+              100
+            ],
+            "L": [
+              100,
+              150,
+              200
+            ],
+            "n": [
+              6,
+              8,
+              12,
+              16
+            ],
+            "ks": [
+              0.5,
+              1,
+              2
+            ],
+            "ew": [
+              0.7,
+              1,
+              1.3
+            ],
+            "gap": [
+              0,
+              0.2,
+              0.5
+            ]
+          },
+          "targets": {
+            "service_mm": 1,
+            "max_mm": 3,
+            "rotation_deg": 0.1,
+            "steel_factor": 2
+          },
+          "screw": {
+            "diameter": 5,
+            "embed": 16,
+            "axial": 2000.0,
+            "shear": 1000.0,
+            "compression_N_mm3": 50
+          },
+          "cad_screws": {
+            "stations": [
+              9,
+              17.5,
+              26
+            ],
+            "nodes": 2
+          },
+          "gap_mm": 0.0
+        }
+      },
+      "library": "13c1ef82d26a8906835177e14f8686238b714a80a70a6aa18e82f1de4e5766d7",
+      "solver": {
+        "version": "This is Version 2.24",
+        "binary": "20f8700ef70d6072463285beee738156b08c51d480e51016e305e31142b8ee87"
+      },
+      "code": {
+        "jobs": "16b1b10a14b0f58a468566c172b19fc5345999347969fba91a6fca02233c0df9",
+        "deck": "054204eb042c838943e7afcd3af62722e03e533cc02a1bb5f5cc9efbb03ec19c",
+        "connect": "8e4021375a74442154a0dfd4c3de98217f755a9c61e4badd5e835f401475660f",
+        "interfaces": "5c2d4a7beb2c8e1380cb6e371abed04b5dfabef149c3474cf2753c75cc52a565",
+        "solve": "94255fe714158316d11eb7ccd86f61a33f68d71da83c0b9451e0be534b9bddb6",
+        "wood": "db6418730aecaf2c6ed9812956370597988777153a344aa608eecab33ea2b138",
+        "post": "6ee4c4acfeea55a68b8f109821f63b9eceba8ece0dc1fc844868f76e7139df9f"
+      }
+    },
+    "f70ed9bb198538a72dff5fd745bc7e65f3d30c00e8daf1c1d4d89cc66db3f95f": {
+      "shape": {
+        "step": "b194b36e4632ad6898b8b4d2c11e3573f3a246fdb92d7e0bb2cc47a8976991a3",
+        "parts": "cefbf4eb09fc5eab604013ce2240cd5a4934788b2bcef6a0d55926bd8e54c79a",
+        "mesh": {
+          "coarse": 49,
+          "medium": 34,
+          "fine": 24,
+          "local_ratio": 0.52
+        },
+        "level": "coarse",
+        "groups": {
+          "Oak": "Oak",
+          "Bottom": "Rubber",
+          "SideL": "Rubber",
+          "SideR": "Rubber",
+          "Foot": "Rubber",
+          "Upper": "Steel",
+          "Lower": "Steel"
+        },
+        "generator": "eae82c10f952423cfe668a3c348b98e4bc871d424a00daf46b0f1944ff12e025",
+        "gmsh": "4.15.2"
+      },
+      "settings": {
+        "boundary": {
+          "floor": 150,
+          "support": "fixed",
+          "mu": 0.4
+        },
+        "geometry": {
+          "parts": {
+            "Oak": "Oak",
+            "Bottom": "Rubber",
+            "SideL": "Rubber",
+            "SideR": "Rubber",
+            "Foot": "Rubber",
+            "Upper": "Steel",
+            "Lower": "Steel"
+          },
+          "plate": {
+            "t": 3,
+            "b": 30,
+            "L": 35,
+            "angles": [
+              80,
+              100
+            ]
+          },
+          "grain": {
+            "Oak": [
+              1,
+              0,
+              0
+            ],
+            "Bottom": [
+              1,
+              0,
+              0
+            ],
+            "SideL": [
+              -0.173648,
+              0,
+              0.984808
+            ],
+            "SideR": [
+              0.173648,
+              0,
+              0.984808
+            ]
+          },
+          "tilt_deg": 10,
+          "thickness": {
+            "Oak": 30,
+            "Bottom": 30,
+            "SideL": 30,
+            "SideR": 30
+          },
+          "radius": 30,
+          "material_model": {
+            "oak": "orthotropic",
+            "rubber": "orthotropic",
+            "steel": "isotropic"
+          },
+          "swap_rt": {
+            "Oak": false,
+            "Bottom": false,
+            "SideL": false,
+            "SideR": false
+          },
+          "modulus_factor": 1.0,
+          "swap_all": false
+        },
+        "loads": {
+          "gravity": 9810,
+          "type": "independent project cases, not standard tests",
+          "surface": "Oak",
+          "cases": {
+            "LC04": {
+              "F": [
+                0,
+                0,
+                -1000
+              ],
+              "xy": [
+                0,
+                -225
+              ],
+              "diameter": 100
+            }
+          }
+        },
+        "materials": {
+          "units": {
+            "E": "MPa",
+            "nu": "dimensionless",
+            "rho": "tonne/mm3",
+            "yield": "MPa"
+          },
+          "source": "User brief section 5, provisional, ungraded dry timber, static small strain; not allowable values",
+          "Oak": {
+            "E": 12150,
+            "nu": 0.3,
+            "rho": 7.55e-10,
+            "confidence": "low",
+            "note": "white oak longitudinal proxy"
+          },
+          "Rubber": {
+            "E": 9070,
+            "nu": 0.3,
+            "rho": 5.95e-10,
+            "confidence": "low",
+            "note": "longitudinal proxy including unknown feet"
+          },
+          "Steel": {
+            "E": 205000,
+            "nu": 0.3,
+            "rho": 7.85e-09,
+            "yield": 245,
+            "confidence": "provisional",
+            "note": "SS400 verify certificate"
+          },
+          "references": {
+            "Oak": "https://www.wood-database.com/white-oak/",
+            "Rubber": "https://www.wood-database.com/rubberwood/",
+            "ratios": "https://www.fpl.fs.usda.gov/documnts/fplgtr/fplgtr282/chapter_05_fpl_gtr282.pdf",
+            "screws": "https://www.sciencedirect.com/science/article/pii/S0950061822020542",
+            "Steel": "project section 5 (SS400, t 3-6 mm, unverified yield)"
+          },
+          "orthotropic_screen": {
+            "order": [
+              "EL",
+              "ER",
+              "ET",
+              "nuLR",
+              "nuLT",
+              "nuRT",
+              "GLR",
+              "GLT",
+              "GRT"
+            ],
+            "source": "USDA FPL GTR 282 Ch5 white oak ER/EL 0.163 ET/EL 0.072 GLR/EL 0.086 at approx 12 percent moisture",
+            "assumptions": "GLT/EL 0.06, GRT/EL 0.015 and all nu assumed. Rubber uses oak ratios for sensitivity only. R axis along depth. Low confidence.",
+            "Oak": [
+              12150,
+              1980.45,
+              874.8,
+              0.3,
+              0.3,
+              0.4,
+              1044.9,
+              729,
+              182.25
+            ],
+            "Rubber": [
+              9070,
+              1478.41,
+              653.04,
+              0.3,
+              0.3,
+              0.4,
+              780.02,
+              544.2,
+              136.05
+            ]
+          },
+          "screw_data": {
+            "source": "hypothetical linear springs, values in study.yaml, not a rated product",
+            "units": {
+              "axial": "N/mm",
+              "shear": "N/mm",
+              "compression_N_mm3": "N/mm3"
+            },
+            "confidence": "uncalibrated"
+          }
+        },
+        "mesh": {
+          "coarse": 49,
+          "medium": 34,
+          "fine": 24,
+          "local_ratio": 0.52
+        },
+        "study": {
+          "base": {
+            "t": 6,
+            "b": 80,
+            "L": 150,
+            "n": 12,
+            "ks": 1,
+            "ew": 1,
+            "gap": 0
+          },
+          "values": {
+            "t": [
+              3.2,
+              4.5,
+              6
+            ],
+            "b": [
+              50,
+              80,
+              100
+            ],
+            "L": [
+              100,
+              150,
+              200
+            ],
+            "n": [
+              6,
+              8,
+              12,
+              16
+            ],
+            "ks": [
+              0.5,
+              1,
+              2
+            ],
+            "ew": [
+              0.7,
+              1,
+              1.3
+            ],
+            "gap": [
+              0,
+              0.2,
+              0.5
+            ]
+          },
+          "targets": {
+            "service_mm": 1,
+            "max_mm": 3,
+            "rotation_deg": 0.1,
+            "steel_factor": 2
+          },
+          "screw": {
+            "diameter": 5,
+            "embed": 16,
+            "axial": 2000.0,
+            "shear": 1000.0,
+            "compression_N_mm3": 100
+          },
+          "cad_screws": {
+            "stations": [
+              9,
+              17.5,
+              26
+            ],
+            "nodes": 2
+          },
+          "gap_mm": 0.0
+        }
+      },
+      "library": "13c1ef82d26a8906835177e14f8686238b714a80a70a6aa18e82f1de4e5766d7",
+      "solver": {
+        "version": "This is Version 2.24",
+        "binary": "20f8700ef70d6072463285beee738156b08c51d480e51016e305e31142b8ee87"
+      },
+      "code": {
+        "jobs": "16b1b10a14b0f58a468566c172b19fc5345999347969fba91a6fca02233c0df9",
+        "deck": "054204eb042c838943e7afcd3af62722e03e533cc02a1bb5f5cc9efbb03ec19c",
+        "connect": "8e4021375a74442154a0dfd4c3de98217f755a9c61e4badd5e835f401475660f",
+        "interfaces": "5c2d4a7beb2c8e1380cb6e371abed04b5dfabef149c3474cf2753c75cc52a565",
+        "solve": "94255fe714158316d11eb7ccd86f61a33f68d71da83c0b9451e0be534b9bddb6",
+        "wood": "db6418730aecaf2c6ed9812956370597988777153a344aa608eecab33ea2b138",
+        "post": "6ee4c4acfeea55a68b8f109821f63b9eceba8ece0dc1fc844868f76e7139df9f"
+      }
+    },
+    "9b0debc7cf3d667d0bf88738b80f49837be527bf39ae4756e2a8b20cf19b311c": {
+      "shape": {
+        "step": "b194b36e4632ad6898b8b4d2c11e3573f3a246fdb92d7e0bb2cc47a8976991a3",
+        "parts": "cefbf4eb09fc5eab604013ce2240cd5a4934788b2bcef6a0d55926bd8e54c79a",
+        "mesh": {
+          "coarse": 49,
+          "medium": 34,
+          "fine": 24,
+          "local_ratio": 0.52
+        },
+        "level": "coarse",
+        "groups": {
+          "Oak": "Oak",
+          "Bottom": "Rubber",
+          "SideL": "Rubber",
+          "SideR": "Rubber",
+          "Foot": "Rubber",
+          "Upper": "Steel",
+          "Lower": "Steel"
+        },
+        "generator": "eae82c10f952423cfe668a3c348b98e4bc871d424a00daf46b0f1944ff12e025",
+        "gmsh": "4.15.2"
+      },
+      "settings": {
+        "boundary": {
+          "floor": 150,
+          "support": "fixed",
+          "mu": 0.4
+        },
+        "geometry": {
+          "parts": {
+            "Oak": "Oak",
+            "Bottom": "Rubber",
+            "SideL": "Rubber",
+            "SideR": "Rubber",
+            "Foot": "Rubber",
+            "Upper": "Steel",
+            "Lower": "Steel"
+          },
+          "plate": {
+            "t": 3,
+            "b": 30,
+            "L": 35,
+            "angles": [
+              80,
+              100
+            ]
+          },
+          "grain": {
+            "Oak": [
+              1,
+              0,
+              0
+            ],
+            "Bottom": [
+              1,
+              0,
+              0
+            ],
+            "SideL": [
+              -0.173648,
+              0,
+              0.984808
+            ],
+            "SideR": [
+              0.173648,
+              0,
+              0.984808
+            ]
+          },
+          "tilt_deg": 10,
+          "thickness": {
+            "Oak": 30,
+            "Bottom": 30,
+            "SideL": 30,
+            "SideR": 30
+          },
+          "radius": 30,
+          "material_model": {
+            "oak": "orthotropic",
+            "rubber": "orthotropic",
+            "steel": "isotropic"
+          },
+          "swap_rt": {
+            "Oak": false,
+            "Bottom": false,
+            "SideL": false,
+            "SideR": false
+          },
+          "modulus_factor": 1.0,
+          "swap_all": false
+        },
+        "loads": {
+          "gravity": 9810,
+          "type": "independent project cases, not standard tests",
+          "surface": "Oak",
+          "cases": {
+            "LC04": {
+              "F": [
+                0,
+                0,
+                -1000
+              ],
+              "xy": [
+                0,
+                -225
+              ],
+              "diameter": 100
+            }
+          }
+        },
+        "materials": {
+          "units": {
+            "E": "MPa",
+            "nu": "dimensionless",
+            "rho": "tonne/mm3",
+            "yield": "MPa"
+          },
+          "source": "User brief section 5, provisional, ungraded dry timber, static small strain; not allowable values",
+          "Oak": {
+            "E": 12150,
+            "nu": 0.3,
+            "rho": 7.55e-10,
+            "confidence": "low",
+            "note": "white oak longitudinal proxy"
+          },
+          "Rubber": {
+            "E": 9070,
+            "nu": 0.3,
+            "rho": 5.95e-10,
+            "confidence": "low",
+            "note": "longitudinal proxy including unknown feet"
+          },
+          "Steel": {
+            "E": 205000,
+            "nu": 0.3,
+            "rho": 7.85e-09,
+            "yield": 245,
+            "confidence": "provisional",
+            "note": "SS400 verify certificate"
+          },
+          "references": {
+            "Oak": "https://www.wood-database.com/white-oak/",
+            "Rubber": "https://www.wood-database.com/rubberwood/",
+            "ratios": "https://www.fpl.fs.usda.gov/documnts/fplgtr/fplgtr282/chapter_05_fpl_gtr282.pdf",
+            "screws": "https://www.sciencedirect.com/science/article/pii/S0950061822020542",
+            "Steel": "project section 5 (SS400, t 3-6 mm, unverified yield)"
+          },
+          "orthotropic_screen": {
+            "order": [
+              "EL",
+              "ER",
+              "ET",
+              "nuLR",
+              "nuLT",
+              "nuRT",
+              "GLR",
+              "GLT",
+              "GRT"
+            ],
+            "source": "USDA FPL GTR 282 Ch5 white oak ER/EL 0.163 ET/EL 0.072 GLR/EL 0.086 at approx 12 percent moisture",
+            "assumptions": "GLT/EL 0.06, GRT/EL 0.015 and all nu assumed. Rubber uses oak ratios for sensitivity only. R axis along depth. Low confidence.",
+            "Oak": [
+              12150,
+              1980.45,
+              874.8,
+              0.3,
+              0.3,
+              0.4,
+              1044.9,
+              729,
+              182.25
+            ],
+            "Rubber": [
+              9070,
+              1478.41,
+              653.04,
+              0.3,
+              0.3,
+              0.4,
+              780.02,
+              544.2,
+              136.05
+            ]
+          },
+          "screw_data": {
+            "source": "hypothetical linear springs, values in study.yaml, not a rated product",
+            "units": {
+              "axial": "N/mm",
+              "shear": "N/mm",
+              "compression_N_mm3": "N/mm3"
+            },
+            "confidence": "uncalibrated"
+          }
+        },
+        "mesh": {
+          "coarse": 49,
+          "medium": 34,
+          "fine": 24,
+          "local_ratio": 0.52
+        },
+        "study": {
+          "base": {
+            "t": 6,
+            "b": 80,
+            "L": 150,
+            "n": 12,
+            "ks": 1,
+            "ew": 1,
+            "gap": 0
+          },
+          "values": {
+            "t": [
+              3.2,
+              4.5,
+              6
+            ],
+            "b": [
+              50,
+              80,
+              100
+            ],
+            "L": [
+              100,
+              150,
+              200
+            ],
+            "n": [
+              6,
+              8,
+              12,
+              16
+            ],
+            "ks": [
+              0.5,
+              1,
+              2
+            ],
+            "ew": [
+              0.7,
+              1,
+              1.3
+            ],
+            "gap": [
+              0,
+              0.2,
+              0.5
+            ]
+          },
+          "targets": {
+            "service_mm": 1,
+            "max_mm": 3,
+            "rotation_deg": 0.1,
+            "steel_factor": 2
+          },
+          "screw": {
+            "diameter": 5,
+            "embed": 16,
+            "axial": 2000.0,
+            "shear": 1000.0,
+            "compression_N_mm3": 20
+          },
+          "cad_screws": {
+            "stations": [
+              9,
+              17.5,
+              26
+            ],
+            "nodes": 2
+          },
+          "gap_mm": 0.2
+        }
+      },
+      "library": "13c1ef82d26a8906835177e14f8686238b714a80a70a6aa18e82f1de4e5766d7",
+      "solver": {
+        "version": "This is Version 2.24",
+        "binary": "20f8700ef70d6072463285beee738156b08c51d480e51016e305e31142b8ee87"
+      },
+      "code": {
+        "jobs": "16b1b10a14b0f58a468566c172b19fc5345999347969fba91a6fca02233c0df9",
+        "deck": "054204eb042c838943e7afcd3af62722e03e533cc02a1bb5f5cc9efbb03ec19c",
+        "connect": "8e4021375a74442154a0dfd4c3de98217f755a9c61e4badd5e835f401475660f",
+        "interfaces": "5c2d4a7beb2c8e1380cb6e371abed04b5dfabef149c3474cf2753c75cc52a565",
+        "solve": "94255fe714158316d11eb7ccd86f61a33f68d71da83c0b9451e0be534b9bddb6",
+        "wood": "db6418730aecaf2c6ed9812956370597988777153a344aa608eecab33ea2b138",
+        "post": "6ee4c4acfeea55a68b8f109821f63b9eceba8ece0dc1fc844868f76e7139df9f"
+      }
+    },
+    "de8e099a596e78a91c263e5bf8e30b8f77c06580926e06ba3590518f097068a9": {
+      "shape": {
+        "step": "b194b36e4632ad6898b8b4d2c11e3573f3a246fdb92d7e0bb2cc47a8976991a3",
+        "parts": "cefbf4eb09fc5eab604013ce2240cd5a4934788b2bcef6a0d55926bd8e54c79a",
+        "mesh": {
+          "coarse": 49,
+          "medium": 34,
+          "fine": 24,
+          "local_ratio": 0.52
+        },
+        "level": "coarse",
+        "groups": {
+          "Oak": "Oak",
+          "Bottom": "Rubber",
+          "SideL": "Rubber",
+          "SideR": "Rubber",
+          "Foot": "Rubber",
+          "Upper": "Steel",
+          "Lower": "Steel"
+        },
+        "generator": "eae82c10f952423cfe668a3c348b98e4bc871d424a00daf46b0f1944ff12e025",
+        "gmsh": "4.15.2"
+      },
+      "settings": {
+        "boundary": {
+          "floor": 150,
+          "support": "fixed",
+          "mu": 0.4
+        },
+        "geometry": {
+          "parts": {
+            "Oak": "Oak",
+            "Bottom": "Rubber",
+            "SideL": "Rubber",
+            "SideR": "Rubber",
+            "Foot": "Rubber",
+            "Upper": "Steel",
+            "Lower": "Steel"
+          },
+          "plate": {
+            "t": 3,
+            "b": 30,
+            "L": 35,
+            "angles": [
+              80,
+              100
+            ]
+          },
+          "grain": {
+            "Oak": [
+              1,
+              0,
+              0
+            ],
+            "Bottom": [
+              1,
+              0,
+              0
+            ],
+            "SideL": [
+              -0.173648,
+              0,
+              0.984808
+            ],
+            "SideR": [
+              0.173648,
+              0,
+              0.984808
+            ]
+          },
+          "tilt_deg": 10,
+          "thickness": {
+            "Oak": 30,
+            "Bottom": 30,
+            "SideL": 30,
+            "SideR": 30
+          },
+          "radius": 30,
+          "material_model": {
+            "oak": "orthotropic",
+            "rubber": "orthotropic",
+            "steel": "isotropic"
+          },
+          "swap_rt": {
+            "Oak": false,
+            "Bottom": false,
+            "SideL": false,
+            "SideR": false
+          },
+          "modulus_factor": 1.0,
+          "swap_all": false
+        },
+        "loads": {
+          "gravity": 9810,
+          "type": "independent project cases, not standard tests",
+          "surface": "Oak",
+          "cases": {
+            "LC04": {
+              "F": [
+                0,
+                0,
+                -1000
+              ],
+              "xy": [
+                0,
+                -225
+              ],
+              "diameter": 100
+            }
+          }
+        },
+        "materials": {
+          "units": {
+            "E": "MPa",
+            "nu": "dimensionless",
+            "rho": "tonne/mm3",
+            "yield": "MPa"
+          },
+          "source": "User brief section 5, provisional, ungraded dry timber, static small strain; not allowable values",
+          "Oak": {
+            "E": 12150,
+            "nu": 0.3,
+            "rho": 7.55e-10,
+            "confidence": "low",
+            "note": "white oak longitudinal proxy"
+          },
+          "Rubber": {
+            "E": 9070,
+            "nu": 0.3,
+            "rho": 5.95e-10,
+            "confidence": "low",
+            "note": "longitudinal proxy including unknown feet"
+          },
+          "Steel": {
+            "E": 205000,
+            "nu": 0.3,
+            "rho": 7.85e-09,
+            "yield": 245,
+            "confidence": "provisional",
+            "note": "SS400 verify certificate"
+          },
+          "references": {
+            "Oak": "https://www.wood-database.com/white-oak/",
+            "Rubber": "https://www.wood-database.com/rubberwood/",
+            "ratios": "https://www.fpl.fs.usda.gov/documnts/fplgtr/fplgtr282/chapter_05_fpl_gtr282.pdf",
+            "screws": "https://www.sciencedirect.com/science/article/pii/S0950061822020542",
+            "Steel": "project section 5 (SS400, t 3-6 mm, unverified yield)"
+          },
+          "orthotropic_screen": {
+            "order": [
+              "EL",
+              "ER",
+              "ET",
+              "nuLR",
+              "nuLT",
+              "nuRT",
+              "GLR",
+              "GLT",
+              "GRT"
+            ],
+            "source": "USDA FPL GTR 282 Ch5 white oak ER/EL 0.163 ET/EL 0.072 GLR/EL 0.086 at approx 12 percent moisture",
+            "assumptions": "GLT/EL 0.06, GRT/EL 0.015 and all nu assumed. Rubber uses oak ratios for sensitivity only. R axis along depth. Low confidence.",
+            "Oak": [
+              12150,
+              1980.45,
+              874.8,
+              0.3,
+              0.3,
+              0.4,
+              1044.9,
+              729,
+              182.25
+            ],
+            "Rubber": [
+              9070,
+              1478.41,
+              653.04,
+              0.3,
+              0.3,
+              0.4,
+              780.02,
+              544.2,
+              136.05
+            ]
+          },
+          "screw_data": {
+            "source": "hypothetical linear springs, values in study.yaml, not a rated product",
+            "units": {
+              "axial": "N/mm",
+              "shear": "N/mm",
+              "compression_N_mm3": "N/mm3"
+            },
+            "confidence": "uncalibrated"
+          }
+        },
+        "mesh": {
+          "coarse": 49,
+          "medium": 34,
+          "fine": 24,
+          "local_ratio": 0.52
+        },
+        "study": {
+          "base": {
+            "t": 6,
+            "b": 80,
+            "L": 150,
+            "n": 12,
+            "ks": 1,
+            "ew": 1,
+            "gap": 0
+          },
+          "values": {
+            "t": [
+              3.2,
+              4.5,
+              6
+            ],
+            "b": [
+              50,
+              80,
+              100
+            ],
+            "L": [
+              100,
+              150,
+              200
+            ],
+            "n": [
+              6,
+              8,
+              12,
+              16
+            ],
+            "ks": [
+              0.5,
+              1,
+              2
+            ],
+            "ew": [
+              0.7,
+              1,
+              1.3
+            ],
+            "gap": [
+              0,
+              0.2,
+              0.5
+            ]
+          },
+          "targets": {
+            "service_mm": 1,
+            "max_mm": 3,
+            "rotation_deg": 0.1,
+            "steel_factor": 2
+          },
+          "screw": {
+            "diameter": 5,
+            "embed": 16,
+            "axial": 2000.0,
+            "shear": 1000.0,
+            "compression_N_mm3": 20
+          },
+          "cad_screws": {
+            "stations": [
+              9,
+              17.5,
+              26
+            ],
+            "nodes": 2
+          },
+          "gap_mm": 0.5
+        }
+      },
+      "library": "13c1ef82d26a8906835177e14f8686238b714a80a70a6aa18e82f1de4e5766d7",
+      "solver": {
+        "version": "This is Version 2.24",
+        "binary": "20f8700ef70d6072463285beee738156b08c51d480e51016e305e31142b8ee87"
+      },
+      "code": {
+        "jobs": "16b1b10a14b0f58a468566c172b19fc5345999347969fba91a6fca02233c0df9",
+        "deck": "054204eb042c838943e7afcd3af62722e03e533cc02a1bb5f5cc9efbb03ec19c",
+        "connect": "8e4021375a74442154a0dfd4c3de98217f755a9c61e4badd5e835f401475660f",
+        "interfaces": "5c2d4a7beb2c8e1380cb6e371abed04b5dfabef149c3474cf2753c75cc52a565",
+        "solve": "94255fe714158316d11eb7ccd86f61a33f68d71da83c0b9451e0be534b9bddb6",
+        "wood": "db6418730aecaf2c6ed9812956370597988777153a344aa608eecab33ea2b138",
+        "post": "6ee4c4acfeea55a68b8f109821f63b9eceba8ece0dc1fc844868f76e7139df9f"
+      }
+    },
+    "6dfd2919c6dfa93da33059b03264422d3049d04939706c1b87ac0e5486b7ad5a": {
+      "shape": {
+        "step": "b194b36e4632ad6898b8b4d2c11e3573f3a246fdb92d7e0bb2cc47a8976991a3",
+        "parts": "cefbf4eb09fc5eab604013ce2240cd5a4934788b2bcef6a0d55926bd8e54c79a",
+        "mesh": {
+          "coarse": 49,
+          "medium": 34,
+          "fine": 24,
+          "local_ratio": 0.52
+        },
+        "level": "coarse",
+        "groups": {
+          "Oak": "Oak",
+          "Bottom": "Rubber",
+          "SideL": "Rubber",
+          "SideR": "Rubber",
+          "Foot": "Rubber",
+          "Upper": "Steel",
+          "Lower": "Steel"
+        },
+        "generator": "eae82c10f952423cfe668a3c348b98e4bc871d424a00daf46b0f1944ff12e025",
+        "gmsh": "4.15.2"
+      },
+      "settings": {
+        "boundary": {
+          "floor": 150,
+          "support": "fixed",
+          "mu": 0.4
+        },
+        "geometry": {
+          "parts": {
+            "Oak": "Oak",
+            "Bottom": "Rubber",
+            "SideL": "Rubber",
+            "SideR": "Rubber",
+            "Foot": "Rubber",
+            "Upper": "Steel",
+            "Lower": "Steel"
+          },
+          "plate": {
+            "t": 3,
+            "b": 30,
+            "L": 35,
+            "angles": [
+              80,
+              100
+            ]
+          },
+          "grain": {
+            "Oak": [
+              1,
+              0,
+              0
+            ],
+            "Bottom": [
+              1,
+              0,
+              0
+            ],
+            "SideL": [
+              -0.173648,
+              0,
+              0.984808
+            ],
+            "SideR": [
+              0.173648,
+              0,
+              0.984808
+            ]
+          },
+          "tilt_deg": 10,
+          "thickness": {
+            "Oak": 30,
+            "Bottom": 30,
+            "SideL": 30,
+            "SideR": 30
+          },
+          "radius": 30,
+          "material_model": {
+            "oak": "orthotropic",
+            "rubber": "orthotropic",
+            "steel": "isotropic"
+          },
+          "swap_rt": {
+            "Oak": false,
+            "Bottom": false,
+            "SideL": false,
+            "SideR": false
+          },
+          "modulus_factor": 1.0,
+          "swap_all": true
+        },
+        "loads": {
+          "gravity": 9810,
+          "type": "independent project cases, not standard tests",
+          "surface": "Oak",
+          "cases": {
+            "LC04": {
+              "F": [
+                0,
+                0,
+                -1000
+              ],
+              "xy": [
+                0,
+                -225
+              ],
+              "diameter": 100
+            }
+          }
+        },
+        "materials": {
+          "units": {
+            "E": "MPa",
+            "nu": "dimensionless",
+            "rho": "tonne/mm3",
+            "yield": "MPa"
+          },
+          "source": "User brief section 5, provisional, ungraded dry timber, static small strain; not allowable values",
+          "Oak": {
+            "E": 12150,
+            "nu": 0.3,
+            "rho": 7.55e-10,
+            "confidence": "low",
+            "note": "white oak longitudinal proxy"
+          },
+          "Rubber": {
+            "E": 9070,
+            "nu": 0.3,
+            "rho": 5.95e-10,
+            "confidence": "low",
+            "note": "longitudinal proxy including unknown feet"
+          },
+          "Steel": {
+            "E": 205000,
+            "nu": 0.3,
+            "rho": 7.85e-09,
+            "yield": 245,
+            "confidence": "provisional",
+            "note": "SS400 verify certificate"
+          },
+          "references": {
+            "Oak": "https://www.wood-database.com/white-oak/",
+            "Rubber": "https://www.wood-database.com/rubberwood/",
+            "ratios": "https://www.fpl.fs.usda.gov/documnts/fplgtr/fplgtr282/chapter_05_fpl_gtr282.pdf",
+            "screws": "https://www.sciencedirect.com/science/article/pii/S0950061822020542",
+            "Steel": "project section 5 (SS400, t 3-6 mm, unverified yield)"
+          },
+          "orthotropic_screen": {
+            "order": [
+              "EL",
+              "ER",
+              "ET",
+              "nuLR",
+              "nuLT",
+              "nuRT",
+              "GLR",
+              "GLT",
+              "GRT"
+            ],
+            "source": "USDA FPL GTR 282 Ch5 white oak ER/EL 0.163 ET/EL 0.072 GLR/EL 0.086 at approx 12 percent moisture",
+            "assumptions": "GLT/EL 0.06, GRT/EL 0.015 and all nu assumed. Rubber uses oak ratios for sensitivity only. R axis along depth. Low confidence.",
+            "Oak": [
+              12150,
+              1980.45,
+              874.8,
+              0.3,
+              0.3,
+              0.4,
+              1044.9,
+              729,
+              182.25
+            ],
+            "Rubber": [
+              9070,
+              1478.41,
+              653.04,
+              0.3,
+              0.3,
+              0.4,
+              780.02,
+              544.2,
+              136.05
+            ]
+          },
+          "screw_data": {
+            "source": "hypothetical linear springs, values in study.yaml, not a rated product",
+            "units": {
+              "axial": "N/mm",
+              "shear": "N/mm",
+              "compression_N_mm3": "N/mm3"
+            },
+            "confidence": "uncalibrated"
+          }
+        },
+        "mesh": {
+          "coarse": 49,
+          "medium": 34,
+          "fine": 24,
+          "local_ratio": 0.52
+        },
+        "study": {
+          "base": {
+            "t": 6,
+            "b": 80,
+            "L": 150,
+            "n": 12,
+            "ks": 1,
+            "ew": 1,
+            "gap": 0
+          },
+          "values": {
+            "t": [
+              3.2,
+              4.5,
+              6
+            ],
+            "b": [
+              50,
+              80,
+              100
+            ],
+            "L": [
+              100,
+              150,
+              200
+            ],
+            "n": [
+              6,
+              8,
+              12,
+              16
+            ],
+            "ks": [
+              0.5,
+              1,
+              2
+            ],
+            "ew": [
+              0.7,
+              1,
+              1.3
+            ],
+            "gap": [
+              0,
+              0.2,
+              0.5
+            ]
+          },
+          "targets": {
+            "service_mm": 1,
+            "max_mm": 3,
+            "rotation_deg": 0.1,
+            "steel_factor": 2
+          },
+          "screw": {
+            "diameter": 5,
+            "embed": 16,
+            "axial": 2000.0,
+            "shear": 1000.0,
+            "compression_N_mm3": 20
+          },
+          "cad_screws": {
+            "stations": [
+              9,
+              17.5,
+              26
+            ],
+            "nodes": 2
+          },
+          "gap_mm": 0.0
+        }
+      },
+      "library": "13c1ef82d26a8906835177e14f8686238b714a80a70a6aa18e82f1de4e5766d7",
+      "solver": {
+        "version": "This is Version 2.24",
+        "binary": "20f8700ef70d6072463285beee738156b08c51d480e51016e305e31142b8ee87"
+      },
+      "code": {
+        "jobs": "16b1b10a14b0f58a468566c172b19fc5345999347969fba91a6fca02233c0df9",
+        "deck": "054204eb042c838943e7afcd3af62722e03e533cc02a1bb5f5cc9efbb03ec19c",
+        "connect": "8e4021375a74442154a0dfd4c3de98217f755a9c61e4badd5e835f401475660f",
+        "interfaces": "5c2d4a7beb2c8e1380cb6e371abed04b5dfabef149c3474cf2753c75cc52a565",
+        "solve": "94255fe714158316d11eb7ccd86f61a33f68d71da83c0b9451e0be534b9bddb6",
+        "wood": "db6418730aecaf2c6ed9812956370597988777153a344aa608eecab33ea2b138",
+        "post": "6ee4c4acfeea55a68b8f109821f63b9eceba8ece0dc1fc844868f76e7139df9f"
+      }
+    },
+    "e18d0c1ea186af899ea51e0be513cd747ce069babfd610410b5eef806b82566b": {
+      "shape": {
+        "step": "b194b36e4632ad6898b8b4d2c11e3573f3a246fdb92d7e0bb2cc47a8976991a3",
+        "parts": "cefbf4eb09fc5eab604013ce2240cd5a4934788b2bcef6a0d55926bd8e54c79a",
+        "mesh": {
+          "coarse": 49,
+          "medium": 34,
+          "fine": 24,
+          "local_ratio": 0.52
+        },
+        "level": "fine",
+        "groups": {
+          "Oak": "Oak",
+          "Bottom": "Rubber",
+          "SideL": "Rubber",
+          "SideR": "Rubber",
+          "Foot": "Rubber",
+          "Upper": "Steel",
+          "Lower": "Steel"
+        },
+        "generator": "eae82c10f952423cfe668a3c348b98e4bc871d424a00daf46b0f1944ff12e025",
+        "gmsh": "4.15.2"
+      },
+      "settings": {
+        "boundary": {
+          "floor": 150,
+          "support": "fixed",
+          "mu": 0.4
+        },
+        "geometry": {
+          "parts": {
+            "Oak": "Oak",
+            "Bottom": "Rubber",
+            "SideL": "Rubber",
+            "SideR": "Rubber",
+            "Foot": "Rubber",
+            "Upper": "Steel",
+            "Lower": "Steel"
+          },
+          "plate": {
+            "t": 3,
+            "b": 30,
+            "L": 35,
+            "angles": [
+              80,
+              100
+            ]
+          },
+          "grain": {
+            "Oak": [
+              1,
+              0,
+              0
+            ],
+            "Bottom": [
+              1,
+              0,
+              0
+            ],
+            "SideL": [
+              -0.173648,
+              0,
+              0.984808
+            ],
+            "SideR": [
+              0.173648,
+              0,
+              0.984808
+            ]
+          },
+          "tilt_deg": 10,
+          "thickness": {
+            "Oak": 30,
+            "Bottom": 30,
+            "SideL": 30,
+            "SideR": 30
+          },
+          "radius": 30,
+          "material_model": {
+            "oak": "orthotropic",
+            "rubber": "orthotropic",
+            "steel": "isotropic"
+          },
+          "swap_rt": {
+            "Oak": false,
+            "Bottom": false,
+            "SideL": false,
+            "SideR": false
+          },
+          "modulus_factor": 1.0,
+          "swap_all": false
+        },
+        "loads": {
+          "gravity": 9810,
+          "type": "independent project cases, not standard tests",
+          "surface": "Oak",
+          "cases": {
+            "LC08": {
+              "F": [
+                50,
+                0,
+                0
+              ],
+              "xy": [
+                0,
+                -225
+              ],
+              "diameter": 100
+            },
+            "LC09": {
+              "F": [
+                100,
+                0,
+                0
+              ],
+              "xy": [
+                0,
+                -225
+              ],
+              "diameter": 100
+            },
+            "LC10": {
+              "F": [
+                450,
+                0,
+                0
+              ],
+              "xy": [
+                0,
+                -400
+              ],
+              "diameter": 100
+            },
+            "LC11": {
+              "parts": [
+                {
+                  "F": [
+                    0,
+                    0,
+                    -400
+                  ]
+                },
+                {
+                  "F": [
+                    0,
+                    0,
+                    -500
+                  ],
+                  "xy": [
+                    0,
+                    -400
+                  ],
+                  "diameter": 100
+                }
+              ]
+            }
+          }
+        },
+        "materials": {
+          "units": {
+            "E": "MPa",
+            "nu": "dimensionless",
+            "rho": "tonne/mm3",
+            "yield": "MPa"
+          },
+          "source": "User brief section 5, provisional, ungraded dry timber, static small strain; not allowable values",
+          "Oak": {
+            "E": 12150,
+            "nu": 0.3,
+            "rho": 7.55e-10,
+            "confidence": "low",
+            "note": "white oak longitudinal proxy"
+          },
+          "Rubber": {
+            "E": 9070,
+            "nu": 0.3,
+            "rho": 5.95e-10,
+            "confidence": "low",
+            "note": "longitudinal proxy including unknown feet"
+          },
+          "Steel": {
+            "E": 205000,
+            "nu": 0.3,
+            "rho": 7.85e-09,
+            "yield": 245,
+            "confidence": "provisional",
+            "note": "SS400 verify certificate"
+          },
+          "references": {
+            "Oak": "https://www.wood-database.com/white-oak/",
+            "Rubber": "https://www.wood-database.com/rubberwood/",
+            "ratios": "https://www.fpl.fs.usda.gov/documnts/fplgtr/fplgtr282/chapter_05_fpl_gtr282.pdf",
+            "screws": "https://www.sciencedirect.com/science/article/pii/S0950061822020542",
+            "Steel": "project section 5 (SS400, t 3-6 mm, unverified yield)"
+          },
+          "orthotropic_screen": {
+            "order": [
+              "EL",
+              "ER",
+              "ET",
+              "nuLR",
+              "nuLT",
+              "nuRT",
+              "GLR",
+              "GLT",
+              "GRT"
+            ],
+            "source": "USDA FPL GTR 282 Ch5 white oak ER/EL 0.163 ET/EL 0.072 GLR/EL 0.086 at approx 12 percent moisture",
+            "assumptions": "GLT/EL 0.06, GRT/EL 0.015 and all nu assumed. Rubber uses oak ratios for sensitivity only. R axis along depth. Low confidence.",
+            "Oak": [
+              12150,
+              1980.45,
+              874.8,
+              0.3,
+              0.3,
+              0.4,
+              1044.9,
+              729,
+              182.25
+            ],
+            "Rubber": [
+              9070,
+              1478.41,
+              653.04,
+              0.3,
+              0.3,
+              0.4,
+              780.02,
+              544.2,
+              136.05
+            ]
+          },
+          "screw_data": {
+            "source": "hypothetical linear springs, values in study.yaml, not a rated product",
+            "units": {
+              "axial": "N/mm",
+              "shear": "N/mm",
+              "compression_N_mm3": "N/mm3"
+            },
+            "confidence": "uncalibrated"
+          }
+        },
+        "mesh": {
+          "coarse": 49,
+          "medium": 34,
+          "fine": 24,
+          "local_ratio": 0.52
+        },
+        "study": {
+          "base": {
+            "t": 6,
+            "b": 80,
+            "L": 150,
+            "n": 12,
+            "ks": 1,
+            "ew": 1,
+            "gap": 0
+          },
+          "values": {
+            "t": [
+              3.2,
+              4.5,
+              6
+            ],
+            "b": [
+              50,
+              80,
+              100
+            ],
+            "L": [
+              100,
+              150,
+              200
+            ],
+            "n": [
+              6,
+              8,
+              12,
+              16
+            ],
+            "ks": [
+              0.5,
+              1,
+              2
+            ],
+            "ew": [
+              0.7,
+              1,
+              1.3
+            ],
+            "gap": [
+              0,
+              0.2,
+              0.5
+            ]
+          },
+          "targets": {
+            "service_mm": 1,
+            "max_mm": 3,
+            "rotation_deg": 0.1,
+            "steel_factor": 2
+          },
+          "screw": {
+            "diameter": 5,
+            "embed": 16,
+            "axial": 2000.0,
+            "shear": 1000.0,
+            "compression_N_mm3": 20
+          },
+          "cad_screws": {
+            "stations": [
+              9,
+              17.5,
+              26
+            ],
+            "nodes": 2
+          },
+          "gap_mm": 0.0
+        }
+      },
+      "library": "13c1ef82d26a8906835177e14f8686238b714a80a70a6aa18e82f1de4e5766d7",
+      "solver": {
+        "version": "This is Version 2.24",
+        "binary": "20f8700ef70d6072463285beee738156b08c51d480e51016e305e31142b8ee87"
+      },
+      "code": {
+        "jobs": "16b1b10a14b0f58a468566c172b19fc5345999347969fba91a6fca02233c0df9",
+        "deck": "054204eb042c838943e7afcd3af62722e03e533cc02a1bb5f5cc9efbb03ec19c",
+        "connect": "8e4021375a74442154a0dfd4c3de98217f755a9c61e4badd5e835f401475660f",
+        "interfaces": "5c2d4a7beb2c8e1380cb6e371abed04b5dfabef149c3474cf2753c75cc52a565",
+        "solve": "94255fe714158316d11eb7ccd86f61a33f68d71da83c0b9451e0be534b9bddb6",
+        "wood": "db6418730aecaf2c6ed9812956370597988777153a344aa608eecab33ea2b138",
+        "post": "6ee4c4acfeea55a68b8f109821f63b9eceba8ece0dc1fc844868f76e7139df9f"
+      }
+    }
+  },
+  "note": "Local run before commit. SHA identifies source snapshot; see per-job input hashes."
+}

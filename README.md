@@ -1,6 +1,23 @@
 # StandFEM | Fusion と CalculiX で家具を解析する
 
-## 現行版 v02　脚なし・底板下面を全面固定
+## v03　全木板30 mm、脚なし、底面固定
+
+[編集用Fusion](variants/v03/cad/OakStand_v03_30mm.f3d) ・ [STEP](variants/v03/cad/stand.step) ・ [形状](docs/v03_design.md) ・ [解析比較](docs/v02_v03_comparison.md) ・ [78ケース](docs/results/summary.csv) ・ [検証](docs/validation.md)
+
+**現仕様での製作判断は保留。** 接合詳細モデルで左右50 N時に4.34 mm。ねじ耐力と接触剛性は未確認。
+
+Python 3.12、CalculiX、Gmsh用の共有ライブラリが必要。プロジェクト直下から実行する。
+
+```sh
+python -m pip install -r requirements.txt
+python -m pytest -q
+python -m src.matrix --variant v03 --mesh coarse --material orthotropic --connection both --loadcases LC04
+python -m scripts.baseline
+```
+
+単発は out/report.html、比較一式は results/baseline/report.html。次の単発実行で旧結果は .femcache に移動する。[材料](docs/material_properties.md) ・ [出典](docs/material_references.md) ・ [iPhoneで実行](docs/github_actions.md) ・ [CI](docs/cicd.md) ・ [Colab](docs/colab_cli_setup.md) ・ [Fusion連携](docs/fusion.md)
+
+## 比較基準 v02　脚なし・底板下面を全面固定
 
 [解析条件と再現手順](variants/flat/README.md) ・ [編集用Fusionモデル](variants/flat/cad/OakStand_v02_NoFeet.f3d) ・ [STEP](variants/flat/cad/stand.step) ・ [7荷重ケースの結果](variants/flat/summary.csv)
 

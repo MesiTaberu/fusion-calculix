@@ -1,0 +1,653 @@
+[
+  {
+    "case": "LC01",
+    "job": "0d5a7f59b74e0bd3a48ec40607af5db998863ce568f5c171a9e26de8a25758d7",
+    "connection": "fixed",
+    "regression_pct": {
+      "top_norm": 0.0,
+      "steel_ip_vm": 0.0
+    },
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC02",
+    "job": "0d5a7f59b74e0bd3a48ec40607af5db998863ce568f5c171a9e26de8a25758d7",
+    "connection": "fixed",
+    "regression_pct": {
+      "top_norm": 0.0,
+      "steel_ip_vm": 0.0
+    },
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC03",
+    "job": "0d5a7f59b74e0bd3a48ec40607af5db998863ce568f5c171a9e26de8a25758d7",
+    "connection": "fixed",
+    "regression_pct": {
+      "top_norm": 0.0,
+      "steel_ip_vm": 0.0
+    },
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC04",
+    "job": "0d5a7f59b74e0bd3a48ec40607af5db998863ce568f5c171a9e26de8a25758d7",
+    "connection": "fixed",
+    "regression_pct": {
+      "top_norm": 0.0,
+      "steel_ip_vm": 0.0
+    },
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC05",
+    "job": "0d5a7f59b74e0bd3a48ec40607af5db998863ce568f5c171a9e26de8a25758d7",
+    "connection": "fixed",
+    "regression_pct": {
+      "top_norm": 0.0,
+      "steel_ip_vm": 0.0
+    },
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC06",
+    "job": "0d5a7f59b74e0bd3a48ec40607af5db998863ce568f5c171a9e26de8a25758d7",
+    "connection": "fixed",
+    "regression_pct": {
+      "top_norm": 0.0,
+      "steel_ip_vm": 0.0
+    },
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC07",
+    "job": "0d5a7f59b74e0bd3a48ec40607af5db998863ce568f5c171a9e26de8a25758d7",
+    "connection": "fixed",
+    "regression_pct": {
+      "top_norm": 0.0,
+      "steel_ip_vm": 0.0
+    },
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC01",
+    "job": "167d5f1160639ac8a0d1e6985d244646e2529062b528f4f0e819c4e0a88d89e9",
+    "connection": "fixed",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC02",
+    "job": "167d5f1160639ac8a0d1e6985d244646e2529062b528f4f0e819c4e0a88d89e9",
+    "connection": "fixed",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC03",
+    "job": "167d5f1160639ac8a0d1e6985d244646e2529062b528f4f0e819c4e0a88d89e9",
+    "connection": "fixed",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC04",
+    "job": "167d5f1160639ac8a0d1e6985d244646e2529062b528f4f0e819c4e0a88d89e9",
+    "connection": "fixed",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC05",
+    "job": "167d5f1160639ac8a0d1e6985d244646e2529062b528f4f0e819c4e0a88d89e9",
+    "connection": "fixed",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC06",
+    "job": "167d5f1160639ac8a0d1e6985d244646e2529062b528f4f0e819c4e0a88d89e9",
+    "connection": "fixed",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC07",
+    "job": "167d5f1160639ac8a0d1e6985d244646e2529062b528f4f0e819c4e0a88d89e9",
+    "connection": "fixed",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC01",
+    "job": "936e6be95d6f299fbbe4ce7e4cf37f56a6631f820d508b0acdd714b9c9aa181d",
+    "connection": "fixed",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC02",
+    "job": "936e6be95d6f299fbbe4ce7e4cf37f56a6631f820d508b0acdd714b9c9aa181d",
+    "connection": "fixed",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC03",
+    "job": "936e6be95d6f299fbbe4ce7e4cf37f56a6631f820d508b0acdd714b9c9aa181d",
+    "connection": "fixed",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC04",
+    "job": "936e6be95d6f299fbbe4ce7e4cf37f56a6631f820d508b0acdd714b9c9aa181d",
+    "connection": "fixed",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC05",
+    "job": "936e6be95d6f299fbbe4ce7e4cf37f56a6631f820d508b0acdd714b9c9aa181d",
+    "connection": "fixed",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC06",
+    "job": "936e6be95d6f299fbbe4ce7e4cf37f56a6631f820d508b0acdd714b9c9aa181d",
+    "connection": "fixed",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC07",
+    "job": "936e6be95d6f299fbbe4ce7e4cf37f56a6631f820d508b0acdd714b9c9aa181d",
+    "connection": "fixed",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC01",
+    "job": "e0c9f4923a3274d456a611a378ead62e73c0892c7de1268a1a7c9353382545e8",
+    "connection": "fixed",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC02",
+    "job": "e0c9f4923a3274d456a611a378ead62e73c0892c7de1268a1a7c9353382545e8",
+    "connection": "fixed",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC03",
+    "job": "e0c9f4923a3274d456a611a378ead62e73c0892c7de1268a1a7c9353382545e8",
+    "connection": "fixed",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC04",
+    "job": "e0c9f4923a3274d456a611a378ead62e73c0892c7de1268a1a7c9353382545e8",
+    "connection": "fixed",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC05",
+    "job": "e0c9f4923a3274d456a611a378ead62e73c0892c7de1268a1a7c9353382545e8",
+    "connection": "fixed",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC06",
+    "job": "e0c9f4923a3274d456a611a378ead62e73c0892c7de1268a1a7c9353382545e8",
+    "connection": "fixed",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC07",
+    "job": "e0c9f4923a3274d456a611a378ead62e73c0892c7de1268a1a7c9353382545e8",
+    "connection": "fixed",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC01",
+    "job": "e0c9f4923a3274d456a611a378ead62e73c0892c7de1268a1a7c9353382545e8",
+    "connection": "joint",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC02",
+    "job": "e0c9f4923a3274d456a611a378ead62e73c0892c7de1268a1a7c9353382545e8",
+    "connection": "joint",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC03",
+    "job": "e0c9f4923a3274d456a611a378ead62e73c0892c7de1268a1a7c9353382545e8",
+    "connection": "joint",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC04",
+    "job": "e0c9f4923a3274d456a611a378ead62e73c0892c7de1268a1a7c9353382545e8",
+    "connection": "joint",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC05",
+    "job": "e0c9f4923a3274d456a611a378ead62e73c0892c7de1268a1a7c9353382545e8",
+    "connection": "joint",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC06",
+    "job": "e0c9f4923a3274d456a611a378ead62e73c0892c7de1268a1a7c9353382545e8",
+    "connection": "joint",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC07",
+    "job": "e0c9f4923a3274d456a611a378ead62e73c0892c7de1268a1a7c9353382545e8",
+    "connection": "joint",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC02",
+    "job": "bd2d0bc168f397f91086e89f9dc4628a5d8e494955ff10e4351d28d5ec76cb44",
+    "connection": "joint",
+    "regression_pct": {
+      "uz_abs": 0.0
+    },
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC03",
+    "job": "bd2d0bc168f397f91086e89f9dc4628a5d8e494955ff10e4351d28d5ec76cb44",
+    "connection": "joint",
+    "regression_pct": {
+      "uz_abs": 0.0
+    },
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC04",
+    "job": "bd2d0bc168f397f91086e89f9dc4628a5d8e494955ff10e4351d28d5ec76cb44",
+    "connection": "joint",
+    "regression_pct": {
+      "uz_abs": 0.0
+    },
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC02",
+    "job": "63db4d70909f73c920f89d5b84a70b3cc72e1e28da0d2f7761b98cfb3d99934d",
+    "connection": "joint",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC04",
+    "job": "63db4d70909f73c920f89d5b84a70b3cc72e1e28da0d2f7761b98cfb3d99934d",
+    "connection": "joint",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC05",
+    "job": "63db4d70909f73c920f89d5b84a70b3cc72e1e28da0d2f7761b98cfb3d99934d",
+    "connection": "joint",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC06",
+    "job": "63db4d70909f73c920f89d5b84a70b3cc72e1e28da0d2f7761b98cfb3d99934d",
+    "connection": "joint",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC07",
+    "job": "63db4d70909f73c920f89d5b84a70b3cc72e1e28da0d2f7761b98cfb3d99934d",
+    "connection": "joint",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC01",
+    "job": "c57a95eaaa8a5026704597a3a3ba5d7a610db36257b64d09ccd4be2740e9c566",
+    "connection": "fixed",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC02",
+    "job": "c57a95eaaa8a5026704597a3a3ba5d7a610db36257b64d09ccd4be2740e9c566",
+    "connection": "fixed",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC03",
+    "job": "c57a95eaaa8a5026704597a3a3ba5d7a610db36257b64d09ccd4be2740e9c566",
+    "connection": "fixed",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC04",
+    "job": "c57a95eaaa8a5026704597a3a3ba5d7a610db36257b64d09ccd4be2740e9c566",
+    "connection": "fixed",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC05",
+    "job": "c57a95eaaa8a5026704597a3a3ba5d7a610db36257b64d09ccd4be2740e9c566",
+    "connection": "fixed",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC06",
+    "job": "c57a95eaaa8a5026704597a3a3ba5d7a610db36257b64d09ccd4be2740e9c566",
+    "connection": "fixed",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC07",
+    "job": "c57a95eaaa8a5026704597a3a3ba5d7a610db36257b64d09ccd4be2740e9c566",
+    "connection": "fixed",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC04",
+    "job": "d62d5488cb20b5c6600460a9602cb35ff15b8ca2fa762cd20c54d9e67255ffde",
+    "connection": "fixed",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC04",
+    "job": "d62d5488cb20b5c6600460a9602cb35ff15b8ca2fa762cd20c54d9e67255ffde",
+    "connection": "joint",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC04",
+    "job": "2cba80afca528a69e672a59c248c95d44619b2d68bbf001fb8c623104c2d90f2",
+    "connection": "fixed",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC04",
+    "job": "2cba80afca528a69e672a59c248c95d44619b2d68bbf001fb8c623104c2d90f2",
+    "connection": "joint",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC04",
+    "job": "a68784960072b9a47441521eddeafd8f83824d131a729aac03ffe9f2e13d7ddf",
+    "connection": "joint",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC04",
+    "job": "e9cee2393c1d9860193870c2ae77e66b00d029bcbe92c57f51ee1ced39e52c72",
+    "connection": "joint",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC04",
+    "job": "cb114a4a3027ed27bd890eb1a5f784d7c58810eea16f18e7f37ffeff2f382318",
+    "connection": "joint",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC04",
+    "job": "bfd242357cdeb8de92d0f4a0a0a381b1da9067741de964b45d728ed3eb4a89ae",
+    "connection": "joint",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC04",
+    "job": "fe9f807ff5e7a9053fa1f6fcb50cc9a1ab027a7e68760ffbbb1bed1ff023166a",
+    "connection": "joint",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC04",
+    "job": "a8a143667ca26e8d663bdac788c7664fd30861aaa4cd3851e0c0f971182141aa",
+    "connection": "joint",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC04",
+    "job": "f70ed9bb198538a72dff5fd745bc7e65f3d30c00e8daf1c1d4d89cc66db3f95f",
+    "connection": "joint",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC04",
+    "job": "9b0debc7cf3d667d0bf88738b80f49837be527bf39ae4756e2a8b20cf19b311c",
+    "connection": "joint",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC04",
+    "job": "de8e099a596e78a91c263e5bf8e30b8f77c06580926e06ba3590518f097068a9",
+    "connection": "joint",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC04",
+    "job": "6dfd2919c6dfa93da33059b03264422d3049d04939706c1b87ac0e5486b7ad5a",
+    "connection": "joint",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC08",
+    "job": "e18d0c1ea186af899ea51e0be513cd747ce069babfd610410b5eef806b82566b",
+    "connection": "fixed",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC09",
+    "job": "e18d0c1ea186af899ea51e0be513cd747ce069babfd610410b5eef806b82566b",
+    "connection": "fixed",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC10",
+    "job": "e18d0c1ea186af899ea51e0be513cd747ce069babfd610410b5eef806b82566b",
+    "connection": "fixed",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC11",
+    "job": "e18d0c1ea186af899ea51e0be513cd747ce069babfd610410b5eef806b82566b",
+    "connection": "fixed",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC08",
+    "job": "e18d0c1ea186af899ea51e0be513cd747ce069babfd610410b5eef806b82566b",
+    "connection": "joint",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC09",
+    "job": "e18d0c1ea186af899ea51e0be513cd747ce069babfd610410b5eef806b82566b",
+    "connection": "joint",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC10",
+    "job": "e18d0c1ea186af899ea51e0be513cd747ce069babfd610410b5eef806b82566b",
+    "connection": "joint",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC11",
+    "job": "e18d0c1ea186af899ea51e0be513cd747ce069babfd610410b5eef806b82566b",
+    "connection": "joint",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC02",
+    "job": "936e6be95d6f299fbbe4ce7e4cf37f56a6631f820d508b0acdd714b9c9aa181d",
+    "connection": "joint",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC03",
+    "job": "936e6be95d6f299fbbe4ce7e4cf37f56a6631f820d508b0acdd714b9c9aa181d",
+    "connection": "joint",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC04",
+    "job": "936e6be95d6f299fbbe4ce7e4cf37f56a6631f820d508b0acdd714b9c9aa181d",
+    "connection": "joint",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC05",
+    "job": "936e6be95d6f299fbbe4ce7e4cf37f56a6631f820d508b0acdd714b9c9aa181d",
+    "connection": "joint",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC06",
+    "job": "936e6be95d6f299fbbe4ce7e4cf37f56a6631f820d508b0acdd714b9c9aa181d",
+    "connection": "joint",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  },
+  {
+    "case": "LC07",
+    "job": "936e6be95d6f299fbbe4ce7e4cf37f56a6631f820d508b0acdd714b9c9aa181d",
+    "connection": "joint",
+    "regression_pct": {},
+    "failed": [],
+    "status": "PASS"
+  }
+]

@@ -22,3 +22,9 @@ Actionsではsetup-pythonのpipキャッシュに加え、.femcache/meshesとjob
 [GitHubの料金規定](https://docs.github.com/en/billing/concepts/product-billing/github-actions) によると公開リポジトリの標準GitHubホストランナーは計算時間無料。大型ランナー、GPU、高RAM、課金プランはこの設定では選択しない。ArtifactとPackagesには共有のストレージ使用量があり、キャッシュは別にリポジトリごと10 GBの標準枠。圧縮後100 MBを1日保持した場合の月平均は30日換算で約3.3 MB。毎日同量を1日ずつ保存すれば約100 MB。これは見積もりであり、実際の消費はActionsの個別ArtifactとBillingで確認する。確実に追加請求を避けるにはGitHubアカウント側の予算停止設定も確認する。通常のpushは軽量レポートだけを保存する。
 
 課金枠や支払い設定は変更しない。30分や数時間の実行を保証しない。解析ワークフローの上限は180分、CLIの遠隔計算は65分、ローカル側の解析は150分。上限の合算が180分を超えるフォールバックは途中終了し得る。GitHubの実行画面に準備等を含む所要時間、backend.jsonに解析処理区間の秒数を表示する。
+
+## 実行記録
+
+[Push解析](https://github.com/MesiTaberu/fusion-calculix/actions/runs/50218859165) は63秒。[検証](https://github.com/MesiTaberu/fusion-calculix/actions/runs/50263315404) は110秒。[手動実行](https://github.com/MesiTaberu/fusion-calculix/actions/runs/50263329537) は89秒。ColabのADC未設定を検出し、GitHubでv03 coarse LC04を両接合で完了。report 0.39 MB、fusion 1.62 MB、detail 13.81 MB。Fusion実機にこのZIPを直接読み込み、完全結合の最大変位0.41725 mmを確認。保持1日のため期限後は再実行する。
+
+[GitHub料金](https://docs.github.com/en/billing/concepts/product-billing/github-actions)を参照。公開リポジトリの標準ランナーを利用し、詳細保存は通常オフ。容量・キャッシュ・プラン変更と予算設定を確認し、有料ランナーや購入済みColab計算単位を自動利用しない。fullは組合せ数が多く、制限時間内の完走を保証しない。荷重や接合ごとの分割実行を推奨する。
