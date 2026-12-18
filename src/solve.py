@@ -41,6 +41,10 @@ def run(root, job="main"):
             ),
         )
         while proc.poll() is None:
+            if time.monotonic() - start > int(os.getenv("CCX_TIMEOUT", "900")):
+                proc.kill()
+                proc.wait()
+                raise TimeoutError(job)
             try:
                 peak = max(peak, psutil.Process(proc.pid).memory_info().rss)
             except psutil.Error:

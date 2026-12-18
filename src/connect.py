@@ -145,32 +145,10 @@ def build(level="coarse", case="LC04", stiff=False):
                     ]
                 )
 
-    for i in [2, 3]:
-        for j, z, d in [(0, 810, -1), (1, 174, 1)]:
-            interface(i, j, np.array([0, 0, d]), np.array([0, 0, z]))
-    for i in plates:
-        n = names[i]
-        s = 1 if "R" == n[5] else -1
-        up = n.startswith("Upper")
-        a = np.deg2rad(10)
-        d = -1 if up else 1
-        origin = np.array(
-            [
-                s * (326.246826 if up else 214.102866),
-                -360 if n.endswith("Front") else -90,
-                810 if up else 174,
-            ]
-        )
-        N = np.array([0, 0, d])
-        M = np.array([-s * np.cos(a), 0, np.sin(a)])
-        interface(i, 0 if up else 1, N, origin - 3 * N, np.array([-s, 0, 0]))
-        interface(
-            i,
-            2 if s < 0 else 3,
-            M,
-            origin - 3 * M,
-            d * np.array([s * np.sin(a), 0, np.cos(a)]),
-        )
+    from .interfaces import interfaces
+
+    for args in interfaces(x, e, p, names, cfg("geometry")):
+        interface(*args)
     (target / "connections.inp").write_text("\n".join(springs) + "\n")
     (target / "contacts.inp").write_text("\n".join(contact) + "\n")
     pd.DataFrame(
@@ -209,11 +187,12 @@ def read(target):
     group.to_csv(target / "fasteners.csv")
     cp = pd.read_csv(target / "patches.csv")
     v, N, d = disp(cp)
+    d += cfg("study").get("gap_mm", 0.0)
     cp["gap"] = d
     cp["pressure"] = np.maximum(-d, 0) * cfg("study")["screw"]["compression_N_mm3"]
     cp.to_csv(target / "contact.csv", index=False)
     result = dict(
-        top_mm=abs(u[x[:, 2] > 849.999, 2]).max(),
+        top_mm=abs(u[x[:, 2] > x[:, 2].max() - 1e-4, 2]).max(),
         steel_vm=stress,
         pull_N=group.axial.max(),
         shear_N=group.shear.max(),
@@ -233,13 +212,38 @@ def iterate(target):
     assert len(original) == 5 * len(cp)
     active = np.ones(len(cp), bool)
     log = []
-    for step in range(25):
+    gap0 = cfg("study").get("gap_mm", 0.0)
+    # preload term on active compression springs for finite initial clearance
+    if gap0:
+        active[:] = False
+        loads = (target / "loadcases.inp").read_text()
+        bias = (
+            -gap0
+            * cfg("study")["screw"]["compression_N_mm3"]
+            * cp.area.values[:, None]
+            * cp[["nx", "ny", "nz"]].values
+        )
+    for step in range(35):
+        if gap0:
+            forces = np.zeros((int(max(cp.I.max(), cp.J.max())) + 1, 3))
+            np.add.at(forces, cp.I.values[active], bias[active])
+            np.add.at(forces, cp.J.values[active], -bias[active])
+            extra = "".join(
+                f"{i + 1},{k + 1},{forces[i, k]:.10g}\n"
+                for i, k in zip(*np.nonzero(forces))
+            )
+            (target / "loadcases.inp").write_text(
+                loads.replace(
+                    "*INCLUDE,INPUT=outputs", extra + "*INCLUDE,INPUT=outputs"
+                )
+            )
         (target / "contacts.inp").write_text(
             "".join(line + "\n" for i, line in enumerate(original) if active[i // 5])
         )
         run(target)
         U = next(dat(target / "main.dat"))[:, 1:]
         gap = ((U[cp.I] - U[cp.J]) * cp[["nx", "ny", "nz"]].values).sum(1)
+        gap += gap0
         new = np.where(abs(gap) < 1e-7, active, gap < 0)
         violation = np.max(np.where(active, np.maximum(gap, 0), np.maximum(-gap, 0)))
         log.append(

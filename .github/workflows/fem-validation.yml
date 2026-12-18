@@ -1,0 +1,37 @@
+name: FEM validation
+on: [push, pull_request]
+permissions:
+  contents: read
+concurrency:
+  group: validation-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  validation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      MPLBACKEND: Agg
+      PYVISTA_OFF_SCREEN: 'true'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install solver
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq calculix-ccx libglu1-mesa libgl1 libegl1
+          python -m pip install -r requirements.txt
+      - name: YAML and solver smoke test
+        run: |
+          python -c "from pathlib import Path; import yaml; [yaml.safe_load(p.read_text()) for f in ['config','variants'] for p in Path(f).rglob('*.yaml')]"
+          python -m src.beam
+          python -m pytest -q
+      - name: v02 regression
+        run: python -m src.matrix --variant v02 --mesh fine --material isotropic --connection fixed --loadcases all --study standard
+        env:
+          FEM_BACKEND: github
+      - run: cat out/report.md >> "$GITHUB_STEP_SUMMARY"

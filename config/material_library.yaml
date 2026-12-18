@@ -1,0 +1,316 @@
+# Bounds are independent scenario inputs, not statistical confidence intervals.
+Oak:
+  EL:
+    value: 12150
+    unit: MPa
+    species: Quercus alba
+    source_url: https://www.wood-database.com/white-oak/
+    publication: The Wood Database
+    moisture_content: dry, product MC unknown
+    measurement_method: bending MOE proxy for EL
+    measured_or_estimated: estimated
+    confidence: medium
+    lower_bound: 8505
+    upper_bound: 15795
+  ER:
+    value: 1980.45
+    unit: MPa
+    species: Quercus alba
+    source_url: https://www.fpl.fs.usda.gov/documnts/fplgtr/fplgtr282/fpl_gtr282.pdf#page=118
+    publication: USDA FPL-GTR-282 Tables 5-1, 5-2
+    moisture_content: ~12%
+    measurement_method: EL x listed species ratio
+    measured_or_estimated: derived
+    confidence: medium
+    lower_bound: 1386.315
+    upper_bound: 2574.585
+  ET:
+    value: 874.8
+    unit: MPa
+    species: Quercus alba
+    source_url: https://www.fpl.fs.usda.gov/documnts/fplgtr/fplgtr282/fpl_gtr282.pdf#page=118
+    publication: USDA FPL-GTR-282 Tables 5-1, 5-2
+    moisture_content: ~12%
+    measurement_method: EL x listed species ratio
+    measured_or_estimated: derived
+    confidence: medium
+    lower_bound: 612.36
+    upper_bound: 1137.24
+  nuLR:
+    value: 0.369
+    unit: '1'
+    species: Quercus alba
+    source_url: https://www.fpl.fs.usda.gov/documnts/fplgtr/fplgtr282/fpl_gtr282.pdf#page=118
+    publication: USDA FPL-GTR-282 Tables 5-1, 5-2
+    moisture_content: ~12%
+    measurement_method: Poisson ratio tabulation
+    measured_or_estimated: published
+    confidence: medium
+    lower_bound: 0.2583
+    upper_bound: 0.4797
+  nuLT:
+    value: 0.428
+    unit: '1'
+    species: Quercus alba
+    source_url: https://www.fpl.fs.usda.gov/documnts/fplgtr/fplgtr282/fpl_gtr282.pdf#page=118
+    publication: USDA FPL-GTR-282 Tables 5-1, 5-2
+    moisture_content: ~12%
+    measurement_method: Poisson ratio tabulation
+    measured_or_estimated: published
+    confidence: medium
+    lower_bound: 0.2996
+    upper_bound: 0.5564
+  nuRT:
+    value: 0.618
+    unit: '1'
+    species: Quercus alba
+    source_url: https://www.fpl.fs.usda.gov/documnts/fplgtr/fplgtr282/fpl_gtr282.pdf#page=118
+    publication: USDA FPL-GTR-282 Tables 5-1, 5-2
+    moisture_content: ~12%
+    measurement_method: Poisson ratio tabulation
+    measured_or_estimated: published
+    confidence: medium
+    lower_bound: 0.4326
+    upper_bound: 0.8034
+  GLR:
+    value: 1044.9
+    unit: MPa
+    species: Quercus alba
+    source_url: https://www.fpl.fs.usda.gov/documnts/fplgtr/fplgtr282/fpl_gtr282.pdf#page=118
+    publication: USDA FPL-GTR-282 Tables 5-1, 5-2
+    moisture_content: ~12%
+    measurement_method: EL x listed species ratio
+    measured_or_estimated: derived
+    confidence: medium
+    lower_bound: 731.43
+    upper_bound: 1358.37
+  GLT:
+    value: 984.15
+    unit: MPa
+    species: Quercus alba
+    source_url: https://www.fpl.fs.usda.gov/documnts/fplgtr/fplgtr282/fpl_gtr282.pdf#page=118
+    publication: USDA FPL-GTR-282 Tables 5-1, 5-2
+    moisture_content: ~12%
+    measurement_method: red oak GLT/EL 0.081
+    measured_or_estimated: estimated
+    confidence: low
+    lower_bound: 590.49
+    upper_bound: 1377.81
+  GRT:
+    value: 218.7
+    unit: MPa
+    species: Quercus alba
+    source_url: https://www.fpl.fs.usda.gov/documnts/fplgtr/fplgtr282/fpl_gtr282.pdf#page=118
+    publication: USDA FPL-GTR-282 Tables 5-1, 5-2
+    moisture_content: ~12%
+    measurement_method: mean GRT/EL 0.01767 rounded 0.018 (sweetgum, black walnut, yellow-poplar)
+    measured_or_estimated: estimated
+    confidence: low
+    lower_bound: 131.22
+    upper_bound: 306.18
+  rho:
+    value: 7.55e-10
+    unit: tonne/mm3
+    species: Quercus alba
+    source_url: https://www.wood-database.com/white-oak/
+    publication: The Wood Database
+    moisture_content: dry, product MC unknown
+    measurement_method: average dried mass/volume
+    measured_or_estimated: published
+    confidence: medium
+    lower_bound: 6.795e-10
+    upper_bound: 8.305e-10
+  nu_iso:
+    value: 0.3
+    unit: '1'
+    source_url: https://github.com/MesiTaberu/fusion-calculix/blob/7a87bc89101a691972f17b398c5eeff58ceaddb1/variants/flat/config/materials.yaml
+    publication: StandFEM v02 materials.yaml
+    species: Quercus alba
+    moisture_content: unknown
+    measurement_method: baseline approximation
+    measured_or_estimated: assumed
+    confidence: low
+    lower_bound: 0.2
+    upper_bound: 0.4
+Rubber:
+  EL:
+    value: 9070
+    unit: MPa
+    species: Hevea brasiliensis
+    source_url: https://www.wood-database.com/rubberwood/
+    publication: The Wood Database
+    moisture_content: dry, product MC unknown
+    measurement_method: bending MOE proxy for EL
+    measured_or_estimated: estimated
+    confidence: medium
+    lower_bound: 6349
+    upper_bound: 11791
+  ER:
+    value: 2324
+    unit: MPa
+    species: Hevea brasiliensis
+    source_url: https://www.research-collection.ethz.ch/bitstream/handle/20.500.11850/373614/PhDThesis_SamuelOlaniran.pdf#page=28
+    publication: S. Olaniran, ETH Dissertation 25884, Table 2 (ref. 104)
+    moisture_content: not verified
+    measurement_method: reported transverse modulus, secondary table
+    measured_or_estimated: published
+    confidence: low
+    lower_bound: 1626.8
+    upper_bound: 3021.2
+  ET:
+    value: 793
+    unit: MPa
+    species: Hevea brasiliensis
+    source_url: https://www.research-collection.ethz.ch/bitstream/handle/20.500.11850/373614/PhDThesis_SamuelOlaniran.pdf#page=28
+    publication: S. Olaniran, ETH Dissertation 25884, Table 2 (ref. 104)
+    moisture_content: not verified
+    measurement_method: reported transverse modulus, secondary table
+    measured_or_estimated: published
+    confidence: low
+    lower_bound: 555.1
+    upper_bound: 1030.9
+  nuLR:
+    value: 0.325
+    unit: '1'
+    species: Hevea brasiliensis
+    source_url: https://www.fpl.fs.usda.gov/documnts/fplgtr/fplgtr282/fpl_gtr282.pdf#page=118
+    publication: USDA FPL-GTR-282 Tables 5-1, 5-2
+    moisture_content: ~12%
+    measurement_method: sweetgum Poisson ratio proxy
+    measured_or_estimated: estimated
+    confidence: low
+    lower_bound: 0.195
+    upper_bound: 0.455
+  nuLT:
+    value: 0.403
+    unit: '1'
+    species: Hevea brasiliensis
+    source_url: https://www.fpl.fs.usda.gov/documnts/fplgtr/fplgtr282/fpl_gtr282.pdf#page=118
+    publication: USDA FPL-GTR-282 Tables 5-1, 5-2
+    moisture_content: ~12%
+    measurement_method: sweetgum Poisson ratio proxy
+    measured_or_estimated: estimated
+    confidence: low
+    lower_bound: 0.2418
+    upper_bound: 0.5642
+  nuRT:
+    value: 0.682
+    unit: '1'
+    species: Hevea brasiliensis
+    source_url: https://www.fpl.fs.usda.gov/documnts/fplgtr/fplgtr282/fpl_gtr282.pdf#page=118
+    publication: USDA FPL-GTR-282 Tables 5-1, 5-2
+    moisture_content: ~12%
+    measurement_method: sweetgum Poisson ratio proxy
+    measured_or_estimated: estimated
+    confidence: low
+    lower_bound: 0.4092
+    upper_bound: 0.9548
+  GLR:
+    value: 1070
+    unit: MPa
+    species: Hevea brasiliensis
+    source_url: https://www.research-collection.ethz.ch/bitstream/handle/20.500.11850/373614/PhDThesis_SamuelOlaniran.pdf#page=28
+    publication: S. Olaniran, ETH Dissertation 25884, Table 2 (ref. 104)
+    moisture_content: not verified
+    measurement_method: reported shear by plane, secondary table
+    measured_or_estimated: published
+    confidence: low
+    lower_bound: 749
+    upper_bound: 1391
+  GLT:
+    value: 1008
+    unit: MPa
+    species: Hevea brasiliensis
+    source_url: https://www.research-collection.ethz.ch/bitstream/handle/20.500.11850/373614/PhDThesis_SamuelOlaniran.pdf#page=28
+    publication: S. Olaniran, ETH Dissertation 25884, Table 2 (ref. 104)
+    moisture_content: not verified
+    measurement_method: reported shear by plane, secondary table
+    measured_or_estimated: published
+    confidence: low
+    lower_bound: 705.6
+    upper_bound: 1310.4
+  GRT:
+    value: 256
+    unit: MPa
+    species: Hevea brasiliensis
+    source_url: https://www.research-collection.ethz.ch/bitstream/handle/20.500.11850/373614/PhDThesis_SamuelOlaniran.pdf#page=28
+    publication: S. Olaniran, ETH Dissertation 25884, Table 2 (ref. 104)
+    moisture_content: not verified
+    measurement_method: reported shear by plane, secondary table
+    measured_or_estimated: published
+    confidence: low
+    lower_bound: 179.2
+    upper_bound: 332.8
+  rho:
+    value: 5.95e-10
+    unit: tonne/mm3
+    species: Hevea brasiliensis
+    source_url: https://www.wood-database.com/rubberwood/
+    publication: The Wood Database
+    moisture_content: dry, product MC unknown
+    measurement_method: average dried mass/volume
+    measured_or_estimated: published
+    confidence: medium
+    lower_bound: 5.355e-10
+    upper_bound: 6.545e-10
+  nu_iso:
+    value: 0.3
+    unit: '1'
+    source_url: https://github.com/MesiTaberu/fusion-calculix/blob/7a87bc89101a691972f17b398c5eeff58ceaddb1/variants/flat/config/materials.yaml
+    publication: StandFEM v02 materials.yaml
+    species: Hevea brasiliensis
+    moisture_content: unknown
+    measurement_method: baseline approximation
+    measured_or_estimated: assumed
+    confidence: low
+    lower_bound: 0.2
+    upper_bound: 0.4
+Steel:
+  E:
+    value: 205000
+    unit: MPa
+    species: SS400
+    source_url: https://www.jfe-steel.co.jp/products/building/assets/pdf/binran/binran_chapter04.pdf#page=2
+    publication: StandFEM v03 §5.1; JFE Steel handbook (context)
+    moisture_content: n/a
+    measurement_method: specified constant
+    measured_or_estimated: assumed
+    confidence: nominal
+    lower_bound: 205000
+    upper_bound: 205000
+  nu:
+    value: 0.3
+    unit: '1'
+    species: SS400
+    source_url: https://www.jfe-steel.co.jp/products/building/assets/pdf/binran/binran_chapter04.pdf#page=2
+    publication: StandFEM v03 §5.1; JFE Steel handbook (context)
+    moisture_content: n/a
+    measurement_method: specified constant
+    measured_or_estimated: assumed
+    confidence: nominal
+    lower_bound: 0.3
+    upper_bound: 0.3
+  rho:
+    value: 7.85e-09
+    unit: tonne/mm3
+    species: SS400
+    source_url: https://www.jfe-steel.co.jp/products/building/assets/pdf/binran/binran_chapter04.pdf#page=2
+    publication: StandFEM v03 §5.1; JFE Steel handbook (context)
+    moisture_content: n/a
+    measurement_method: specified constant
+    measured_or_estimated: assumed
+    confidence: nominal
+    lower_bound: 7.85e-09
+    upper_bound: 7.85e-09
+  yield:
+    value: 245
+    unit: MPa
+    species: SS400
+    source_url: https://www.chubukohan.co.jp/product/jis/product01/
+    publication: Chubu Steel Plate JIS G3101
+    moisture_content: n/a
+    measurement_method: minimum, plate <=16 mm
+    measured_or_estimated: standard
+    confidence: nominal
+    lower_bound: 245
+    upper_bound: 245

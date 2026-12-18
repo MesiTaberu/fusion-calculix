@@ -1,4 +1,4 @@
-import os
+import os, importlib.util, webbrowser
 import adsk.core as ac, adsk.fusion as af
 import json, subprocess, traceback, time
 from pathlib import Path
@@ -9,6 +9,13 @@ root = (
     if (here / "root.txt").exists()
     else here.parent
 )
+spec = importlib.util.spec_from_file_location("stand_ci", here / "ci_io.py")
+ci_io = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(ci_io)
+records = {}
+selected = None
+reference = None
+limits = None
 project = root
 folder = root / "results/fine/minimal"
 handlers = []
@@ -18,6 +25,12 @@ panel = None
 defs = []
 process = None
 menus = {
+    "Analysis": [
+        "Export Analysis Package",
+        "Open GitHub Actions",
+        "Generate Local Analysis",
+        "Import CI Results",
+    ],
     "Pre": [
         "Material",
         "Mesh",
@@ -35,6 +48,7 @@ menus = {
         "Solver Log",
     ],
     "Post": [
+        "Select CI Result",
         "Contour",
         "Deformation",
         "Probe",
@@ -64,25 +78,84 @@ def design():
     return af.Design.cast(app().activeProduct)
 
 
+def active_parts():
+    parts = {}
+    d = design()
+    if not d:
+        return parts
+    for o in d.rootComponent.allOccurrences:
+        for b in o.bRepBodies:
+            if b.name in parts:
+                raise ValueError("Duplicate body")
+            bb = b.preciseBoundingBox
+
+            def mm(pt):
+                return [q * 10 for q in pt.asArray()]
+
+            parts[b.name] = dict(
+                min=mm(bb.minPoint),
+                max=mm(bb.maxPoint),
+                cog=mm(b.physicalProperties.centerOfMass),
+                volume=b.volume * 1000,
+            )
+    return parts
+
+
 def select_project():
-    global project, folder, cached
+    global project, folder, cached, selected, reference
     d = design()
     if not d:
         return
-    flat = root / "variants/flat"
     new = root
-    if (
-        d.rootComponent.allOccurrences.count == 12
-        and (flat / "cad/parts.json").exists()
-    ):
-        names = {b.name for o in d.rootComponent.allOccurrences for b in o.bRepBodies}
-        if set(json.loads((flat / "cad/parts.json").read_text())) == names:
-            new = flat
+    if d.rootComponent.allOccurrences.count == 12:
+        parts = active_parts()
+        for v in ["v02", "v03"]:
+            directory = ci_io.variant_path(root, v)
+            if (directory / "cad/parts.json").exists() and ci_io.compatible(
+                ci_io.inventory(root, v), parts
+            ):
+                new = directory
+                break
     if project != new:
         project = new
-        folder = new / ("results/fine/fixed" if new == flat else "results/fine/minimal")
-        cached = None
+        folder = new / ("results/fine/fixed" if new != root else "results/fine/minimal")
+        cached = selected = reference = None
         state.update(case="LC04", part="All")
+
+
+def choose(key, ref=None):
+    global selected, reference, cached
+    path, f, m = records[key]
+    expected = ci_io.variant_path(root, m["variant"])
+    if project != expected or not ci_io.compatible(
+        ci_io.inventory(root, m["variant"]), active_parts()
+    ):
+        raise ValueError("Open matching " + m["variant"] + " F3D in Fusion first.")
+    d = ci_io.load(root, records[key])
+    if ref:
+        if records[ref][2]["variant"] != m["variant"]:
+            raise ValueError("Difference requires same CAD")
+        d = ci_io.difference(d, ci_io.load(root, records[ref]))
+    selected = key
+    reference = ref
+    cached = (("CI", key, ref), d)
+    state.update(case=Path(f).name.split(".")[0], part="All")
+
+
+def load_archive(path):
+    global records
+    records = ci_io.index(path)
+    choices = [
+        k
+        for k, t in records.items()
+        if project == ci_io.variant_path(root, t[2]["variant"])
+    ]
+    if not choices:
+        raise ValueError(
+            "No results matching the active CAD. Open the matching F3D, then Select CI Result."
+        )
+    key = next((k for k in choices if "LC04" in k), choices[0])
+    choose(key)
 
 
 def clear():
@@ -94,6 +167,8 @@ def clear():
 
 def data():
     global cached
+    if selected:
+        return cached[1]
     path = folder / (state["case"] + ".surface.json")
     key = (str(path), path.stat().st_mtime_ns)
     if not cached or cached[0] != key:
@@ -105,7 +180,7 @@ def draw(scale=None):
     global graphics
     d = data()
     v = d["fields"][state["field"]]
-    a, b = min(v), max(v)
+    a, b = limits or (min(v), max(v))
     if scale is None:
         scale = state["scale"]
     group = design().rootComponent
@@ -120,7 +195,11 @@ def draw(scale=None):
         ):
             raise ValueError("CAD bounds mismatch. Check mm, origin and active design.")
     xyz = [(x + u * scale) * 0.1 for X, U in zip(d["x"], d["u"]) for x, u in zip(X, U)]
-    colors = [c for z in v for c in d["lut"][round(255 * (z - a) / (b - a or 1))]]
+    colors = [
+        c
+        for z in v
+        for c in d["lut"][max(0, min(255, round(255 * (z - a) / (b - a or 1))))]
+    ]
     coords = af.CustomGraphicsCoordinates.create(xyz)
     coords.colors = colors
     tri = []
@@ -154,18 +233,32 @@ def launch(action):
     global process
     if process and process.poll() is None:
         raise RuntimeError("Analysis busy")
+    (project / "results").mkdir(exist_ok=True)
     log = (project / "results").joinpath("run.log")
     with log.open("w") as f:
         process = subprocess.Popen(
-            [
-                str(root / ".venv/Scripts/python.exe"),
-                "-u",
-                "-m",
-                "src.pipeline",
-                action,
-                "fine",
-            ],
-            cwd=project,
+            [str(root / ".venv/Scripts/python.exe"), "-u", "-m"]
+            + (
+                [
+                    "scripts.fusion_job",
+                    action,
+                    "--variant",
+                    "v03" if project.name == "v03" else "v02",
+                    "--mesh",
+                    "fine",
+                    "--material",
+                    "orthotropic",
+                    "--connection",
+                    "fixed",
+                    "--loadcases",
+                    "all",
+                    "--study",
+                    "standard",
+                ]
+                if action in ("export", "matrix")
+                else ["src.pipeline", action, "fine"]
+            ),
+            cwd=root if action in ("export", "matrix") else project,
             env=dict(os.environ, PYTHONPATH=str(root)),
             stdout=f,
             stderr=subprocess.STDOUT,
@@ -205,7 +298,27 @@ def export():
 
 
 def action(name, inputs):
-    global folder
+    global folder, selected, reference, limits
+    if name == "Open GitHub Actions":
+        return webbrowser.open("https://github.com/MesiTaberu/fusion-calculix/actions")
+    if name in ["Generate Local Analysis", "Export Analysis Package"]:
+        if project == root:
+            raise ValueError("Open a matching v02 or v03 CAD")
+        return launch("matrix" if name == "Generate Local Analysis" else "export")
+    if name == "Import CI Results":
+        dlg = app().userInterface.createFileDialog()
+        dlg.filter = "Fusion Artifact (*.zip)"
+        if dlg.showOpen() == ac.DialogResults.DialogOK:
+            load_archive(Path(dlg.filename))
+            draw()
+            show(selected)
+        return
+    if name == "Select CI Result" or (name == "Load Case" and selected):
+        key = inputs.itemById("result").selectedItem.name
+        ref = inputs.itemById("reference").selectedItem.name
+        choose(key, ref if ref != "None" else None)
+        draw()
+        return
     if name in settings:
         subprocess.Popen(
             ["notepad.exe", str(project / ("config/" + settings[name] + ".yaml"))]
@@ -229,6 +342,7 @@ def action(name, inputs):
         dlg.filter = "Surface (*.surface.json)"
         if dlg.showOpen() == ac.DialogResults.DialogOK:
             f = Path(dlg.filename)
+            selected = reference = None
             folder = f.parent
             state["case"] = f.name.split(".")[0]
             state["part"] = "All"
@@ -243,6 +357,11 @@ def action(name, inputs):
         "Load Case",
         "Animation",
     ]:
+        low, high = [inputs.itemById(k).value.strip() for k in ("low", "high")]
+        limits = (float(low), float(high)) if low or high else None
+        if limits and not limits[0] < limits[1]:
+            limits = None
+            raise ValueError("Set min < max")
         for key in state:
             item = inputs.itemById(key)
             state[key] = float(item.value) if key == "scale" else item.selectedItem.name
@@ -266,7 +385,17 @@ def action(name, inputs):
         else ("strain" if state["field"].startswith("E") else "MPa")
     )
     show(
-        f"{state['case']}  {state['field']} [{unit}]  x{state['scale']}\nBlue {min(v):.6g}  #{d['ids'][v.index(min(v))]}\nRed {max(v):.6g}  #{d['ids'][v.index(max(v))]}\nExterior, all parts"
+        (
+            str(selected)
+            + " minus "
+            + str(reference)
+            + " range "
+            + str(limits or "auto")
+            + "\n"
+            if selected
+            else ""
+        )
+        + f"{state['case']}  {state['field']} [{unit}]  x{state['scale']}\nBlue {min(v):.6g}  #{d['ids'][v.index(min(v))]}\nRed {max(v):.6g}  #{d['ids'][v.index(max(v))]}\nExterior, all parts"
     )
 
 
@@ -292,7 +421,31 @@ class Create(ac.CommandCreatedEventHandler):
             select_project()
             cmd = args.command
             ci = cmd.commandInputs
-            if self.name in [
+            if self.name == "Select CI Result" or (
+                self.name == "Load Case" and selected
+            ):
+                if not records:
+                    raise ValueError("Import CI Results first")
+                for k, title, vals, picked in [
+                    (
+                        "result",
+                        "CAD / Material / Joint / Mesh / Case",
+                        sorted(records),
+                        selected or sorted(records)[0],
+                    ),
+                    (
+                        "reference",
+                        "Subtract (same mesh)",
+                        ["None"] + sorted(records),
+                        reference or "None",
+                    ),
+                ]:
+                    drop = ci.addDropDownCommandInput(
+                        k, title, ac.DropDownStyles.TextListDropDownStyle
+                    )
+                    for v in vals:
+                        drop.listItems.add(v, v == picked)
+            elif self.name in [
                 "Contour",
                 "Deformation",
                 "Component Visibility",
@@ -301,7 +454,9 @@ class Create(ac.CommandCreatedEventHandler):
             ]:
                 d = data()
                 for k, vals in dict(
-                    case=[p.name.split(".")[0] for p in folder.glob("*.surface.json")],
+                    case=[state["case"]]
+                    if selected
+                    else [p.name.split(".")[0] for p in folder.glob("*.surface.json")],
                     field=list(d["fields"]),
                     part=["All"] + d["names"],
                     detail=["Full", "Light"],
@@ -312,6 +467,12 @@ class Create(ac.CommandCreatedEventHandler):
                     for v in sorted(vals):
                         drop.listItems.add(v, v == state[k])
                 ci.addStringValueInput("scale", "Scale", str(state["scale"]))
+                for i, k in enumerate(("low", "high")):
+                    ci.addStringValueInput(
+                        k,
+                        "Range " + k + " (blank auto)",
+                        str(limits[i]) if limits else "",
+                    )
             elif self.name == "Probe":
                 ci.addStringValueInput("nid", "Surface node ID", str(data()["ids"][0]))
             h = Execute(self.name)

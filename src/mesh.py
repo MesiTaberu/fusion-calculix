@@ -49,7 +49,7 @@ def generate(level):
             MeshSizeExtendFromBoundary=0,
             MeshSizeFromCurvature=0,
             MeshSizeMax=h,
-            MeshSizeMin=h * 0.2,
+            MeshSizeMin=min(h * 0.2, cfg("mesh").get("steel_mm", h)),
             ElementOrder=2,
             SecondOrderLinear=1,
             Algorithm3D=1,
@@ -59,7 +59,13 @@ def generate(level):
         if steel:
             field = mesh.field
             s = field.add("MathEval")
-            field.setString(s, "F", str(h * cfg("mesh")["local_ratio"]))
+            field.setString(
+                s,
+                "F",
+                str(
+                    min(h * cfg("mesh")["local_ratio"], cfg("mesh").get("steel_mm", h))
+                ),
+            )
             r = field.add("Restrict")
             field.setNumber(r, "InField", s)
             field.setNumbers(r, "VolumesList", steel)

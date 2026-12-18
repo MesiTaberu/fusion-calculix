@@ -49,9 +49,17 @@ def deck(level, fixed=False, ortho=False):
     geo = cfg("geometry")
     bc = cfg("boundary")
     loads = cfg("loads")
-    if ortho:
-        for key in ["Oak", "Rubber"]:
-            mat[key]["engineering"] = mat["orthotropic_screen"][key]
+    if ortho or "material_model" in geo:
+        from .wood import apply
+
+        modes = (
+            dict(oak="orthotropic", rubber="orthotropic")
+            if ortho
+            else geo["material_model"]
+        )
+        apply(
+            mat, geo, modes, geo.get("modulus_factor", 1.0), geo.get("swap_all", False)
+        )
     t, tp = skin(e, p)
     top = t[(names[tp] == loads["surface"]) & (x[t, 2].min(1) > x[:, 2].max() - 1e-4)]
     floor = np.unique(t[x[t, 2].max(1) < bc["floor"] + 1e-4])
@@ -94,7 +102,7 @@ def deck(level, fixed=False, ortho=False):
         m = mat[key]
         materials += f"*MATERIAL,NAME={key}\n*DENSITY\n{m['rho']}\n"
         if "engineering" in m:
-            v = list(map(str, m["engineering"]))
+            v = [f"{q:.10g}" for q in m["engineering"]]
             assert len(v) == 9
             materials += (
                 "*ELASTIC,TYPE=ENGINEERING CONSTANTS\n"
@@ -109,8 +117,10 @@ def deck(level, fixed=False, ortho=False):
         key = next(val for k, val in geo["parts"].items() if n.startswith(k))
         sections += f"*SOLID SECTION,ELSET={n},MATERIAL={key}"
         if "engineering" in mat[key]:
-            u = geo["grain"].get(n, [0, 0, 1])
-            orient += f"*ORIENTATION,NAME=G{n}\n" + ",".join(map(str, u)) + ",0,1,0\n"
+            u = geo["axes"].get(n, [0, 0, 1, 0, 1, 0])
+            orient += (
+                f"*ORIENTATION,NAME=G{n}\n" + ",".join(f"{v:.11g}" for v in u) + "\n"
+            )
             sections += ",ORIENTATION=G" + n
         sections += "\n"
     save("sections", sections)
@@ -134,9 +144,20 @@ def deck(level, fixed=False, ortho=False):
     cases = ""
     meta = {}
     for name, c in loads["cases"].items():
-        w, A = patch(x, top, c)
-        F = np.array(c["F"])
-        meta[name] = dict(area=A, xyz=w @ x, F=F)
+        items = c.get("parts", [c])
+        F = np.zeros(3)
+        w = np.zeros(len(x))
+        A = 0.0
+        for item in items:
+            q, area = patch(x, top, item)
+            force = np.array(item["F"])
+            if np.linalg.norm(np.cross(F, force)) > 1e-7:
+                raise ValueError("Nonparallel combination")
+            w += q * (np.linalg.norm(force) or 1)
+            F += force
+            A += area
+        w /= w.sum()
+        meta[name] = dict(area=A, xyz=w @ x, F=F, moment=np.cross(w @ x, F))
         cases += f"** {name}\n*STEP\n*STATIC\n*DLOAD,OP=NEW\nALLE,GRAV,{loads['gravity']},0.,0.,-1.\n*CLOAD,OP=NEW\n"
         for j in np.flatnonzero(w):
             for axis in np.flatnonzero(F):
