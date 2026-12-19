@@ -1,0 +1,50 @@
+step: cad/stand.step
+manifest: cad/parts.json
+parts:
+  Oak: Oak
+  Bottom: Rubber
+  SideL: Rubber
+  SideR: Rubber
+  Foot: Rubber
+  Upper: Steel
+  Lower: Steel
+plate:
+  t: 6.0
+  b: 52.0
+  L: 80.0
+  angles:
+  - 80
+  - 100
+grain:
+  Oak:
+  - 1
+  - 0
+  - 0
+  Bottom:
+  - 1
+  - 0
+  - 0
+  SideL:
+  - -0.173648
+  - 0
+  - 0.984808
+  SideR:
+  - 0.173648
+  - 0
+  - 0.984808
+tilt_deg: 10
+thickness:
+  Oak: 30
+  Bottom: 30
+  SideL: 30
+  SideR: 30
+radius: 30
+material_model:
+  oak: orthotropic
+  rubber: orthotropic
+  steel: isotropic
+swap_rt:
+  Oak: false
+  Bottom: false
+  SideL: false
+  SideR: false

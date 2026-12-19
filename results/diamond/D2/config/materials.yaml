@@ -1,0 +1,21 @@
+units: {E: MPa, nu: dimensionless, rho: tonne/mm3, yield: MPa}
+source: User brief section 5, provisional, ungraded dry timber, static small strain; not allowable values
+Oak: {E: 12150, nu: 0.30, rho: 7.55e-10, confidence: low, note: white oak longitudinal proxy}
+Rubber: {E: 9070, nu: 0.30, rho: 5.95e-10, confidence: low, note: longitudinal proxy including unknown feet}
+Steel: {E: 205000, nu: 0.30, rho: 7.85e-9, yield: 245, confidence: provisional, note: SS400 verify certificate}
+references:
+  Oak: https://www.wood-database.com/white-oak/
+  Rubber: https://www.wood-database.com/rubberwood/
+  ratios: https://www.fpl.fs.usda.gov/documnts/fplgtr/fplgtr282/chapter_05_fpl_gtr282.pdf
+  screws: https://www.sciencedirect.com/science/article/pii/S0950061822020542
+  Steel: project section 5 (SS400, t 3-6 mm, unverified yield)
+orthotropic_screen:
+  order: [EL, ER, ET, nuLR, nuLT, nuRT, GLR, GLT, GRT]
+  source: USDA FPL GTR 282 Ch5 white oak ER/EL 0.163 ET/EL 0.072 GLR/EL 0.086 at approx 12 percent moisture
+  assumptions: "GLT/EL 0.06, GRT/EL 0.015 and all nu assumed. Rubber uses oak ratios for sensitivity only. R axis along depth. Low confidence."
+  Oak: [12150,1980.45,874.8,0.30,0.30,0.40,1044.9,729,182.25]
+  Rubber: [9070,1478.41,653.04,0.30,0.30,0.40,780.02,544.2,136.05]
+screw_data:
+  source: hypothetical linear springs, values in study.yaml, not a rated product
+  units: {axial: N/mm, shear: N/mm, compression_N_mm3: N/mm3}
+  confidence: uncalibrated

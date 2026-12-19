@@ -1,0 +1,13 @@
+cases:
+  LC04:
+    F:
+    - 0
+    - 0
+    - -784.8
+    diameter: 100
+    xy:
+    - 0
+    - -400
+gravity: 9810
+surface: Oak
+type: independent project cases, not standard tests

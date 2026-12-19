@@ -1,0 +1,4 @@
+floor: 150
+support: fixed
+mu: 0.4
+# No pads modeled. Fixed solid face = translations 1,2,3 at each node.

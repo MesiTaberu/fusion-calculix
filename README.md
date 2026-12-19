@@ -1,5 +1,7 @@
 # StandFEM | Fusion と CalculiX で家具を解析する
 
+[設計版一覧・復元手順](docs/archive/README.md)
+
 ## 鉛直荷重の高精度化ブランチ
 
 [D425の非線形解析と検証](docs/results/d425/README.md) ・ [108部品STEP](variants/d425/D425_M5.step)
