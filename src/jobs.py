@@ -21,7 +21,9 @@ def key(obj):
 
 
 def variant(v):
-    return ROOT / "variants" / dict(v02="flat", v03="v03", v03_6100="v03_6100")[v]
+    return (
+        ROOT / "variants" / dict(v02="flat", v03="v03", v03_6100="v03_6100", d4="d4", d425="d425")[v]
+    )
 
 
 def solver():
@@ -56,6 +58,9 @@ def inputs(v, mesh, material, ids, params):
     if "contact" in params:
         st["screw"]["compression_N_mm3"] = params["contact"]
     st["gap_mm"] = params.get("gap", 0.0)
+    st["seat_gaps"] = params.get("seat_gaps", {})
+    if "wood_factor" in params:
+        g["wood_factor"] = params["wood_factor"]
     allcases = {
         **cfg["loads"]["cases"],
         **yaml.safe_load((ROOT / "config/extra.yaml").read_text()),

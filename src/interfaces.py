@@ -23,8 +23,13 @@ def interfaces(x, e, p, names, geo):
         z = zs[j]
         y = (X[:, 1].min() + X[:, 1].max()) / 2
         bend = (X[:, 0] * s).min() + L
+        if "vertices" in geo["plate"]:
+            bend = geo["plate"]["vertices"][0 if up else 1]
         origin = np.array([s * bend, y, z])
-        if np.min(np.linalg.norm(X[:, [0, 2]] - origin[[0, 2]], axis=1)) > 1e-4:
+        if (
+            "inner_R" not in geo["plate"]
+            and np.min(np.linalg.norm(X[:, [0, 2]] - origin[[0, 2]], axis=1)) > 1e-4
+        ):
             raise ValueError("Bend vertex absent: " + n)
         N = np.array([0, 0, d])
         M = np.array([-s * np.cos(a), 0, np.sin(a)])

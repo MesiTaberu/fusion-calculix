@@ -83,21 +83,23 @@ def active_parts():
     d = design()
     if not d:
         return parts
-    for o in d.rootComponent.allOccurrences:
+    for o in [d.rootComponent, *d.rootComponent.allOccurrences]:
         for b in o.bRepBodies:
-            if b.name in parts:
-                raise ValueError("Duplicate body")
             bb = b.preciseBoundingBox
 
             def mm(pt):
                 return [q * 10 for q in pt.asArray()]
 
-            parts[b.name] = dict(
+            parts[(b.name if b.name not in parts else str(len(parts))+'#'+b.name)] = dict(
                 min=mm(bb.minPoint),
                 max=mm(bb.maxPoint),
                 cog=mm(b.physicalProperties.centerOfMass),
                 volume=b.volume * 1000,
             )
+    if (root/'variants/d425/cad/parts.json').is_file():
+        mapped=ci_io.map_d425(ci_io.inventory(root,'d425'),list(parts.values()),ci_io.json.loads((root/'variants/d425/assembly.json').read_text()))
+        if mapped:
+            return mapped
     return parts
 
 
@@ -107,9 +109,9 @@ def select_project():
     if not d:
         return
     new = root
-    if d.rootComponent.allOccurrences.count == 12:
+    if d.rootComponent.allOccurrences.count or d.rootComponent.bRepBodies.count:
         parts = active_parts()
-        for v in ["v02", "v03","v03_6100"]:
+        for v in ["v02", "v03","v03_6100","d425"]:
             directory = ci_io.variant_path(root, v)
             if (directory / "cad/parts.json").exists() and ci_io.compatible(
                 ci_io.inventory(root, v), parts
@@ -233,6 +235,13 @@ def launch(action):
     global process
     if process and process.poll() is None:
         raise RuntimeError("Analysis busy")
+    if project.name=="d425":
+        if action!="matrix":
+            raise ValueError("Use the D425 STEP and Import CI Results or Generate Local Analysis")
+        (project/"results").mkdir(exist_ok=True)
+        with (project/"results/run.log").open("w") as log:
+            process=subprocess.Popen([str(root/".venv/Scripts/python.exe"),"-u","-m","scripts.d425_ci","A","LC04"],cwd=root,stdout=log,stderr=subprocess.STDOUT,creationflags=0x08000000)
+        return
     (project / "results").mkdir(exist_ok=True)
     log = (project / "results").joinpath("run.log")
     with log.open("w") as f:
@@ -287,7 +296,7 @@ def export():
         def mm(pt):
             return [10 * q for q in pt.asArray()]
 
-        parts[b.name] = dict(
+        parts[(b.name if b.name not in parts else str(len(parts))+'#'+b.name)] = dict(
             min=mm(bb.minPoint),
             max=mm(bb.maxPoint),
             cog=mm(b.physicalProperties.centerOfMass),

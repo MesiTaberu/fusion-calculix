@@ -2,7 +2,9 @@
 
 ## 鉛直荷重の高精度化ブランチ
 
-最新選定の金具は6×30×100 mm。[検証レポート](docs/high_fidelity_vv.md) ・ [編集用Fusion](variants/v03_6100/cad/OakStand_v03_6100.f3d) ・ [実測準備](docs/vv_measurement.md)。以下は旧金具の比較基準。
+[D425の非線形解析と検証](docs/results/d425/README.md) ・ [108部品STEP](variants/d425/D425_M5.step)
+
+旧比較基準の金具は6×30×100 mm。[検証レポート](docs/high_fidelity_vv.md) ・ [編集用Fusion](variants/v03_6100/cad/OakStand_v03_6100.f3d) ・ [実測準備](docs/vv_measurement.md)。以下は旧金具の比較基準。
 
 ## v03　全木板30 mm、脚なし、底面固定
 

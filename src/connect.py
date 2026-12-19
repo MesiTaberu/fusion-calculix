@@ -64,6 +64,8 @@ def build(level="coarse", case="LC04", stiff=False):
     refs, weights, equations = [], [], []
     slots = []
     patches = []
+    profiles = cfg("study").get("seat_gaps", {})
+    stations = opts["stations"]
     springs = []
     contact = []
     eid = len(e)
@@ -116,13 +118,22 @@ def build(level="coarse", case="LC04", stiff=False):
         for k in ids:
             pair = pairs([k])
             spring(contact, pair, 1, screw["compression_N_mm3"] * w[k], ori, True)
-            patches.append([label, *pair[0], *normal, w[k]])
+            initial = 0.0
+            if along is not None and label in profiles:
+                initial = np.interp((x[k] - anchor) @ along, stations, profiles[label])
+                if not np.isfinite(initial) or initial < 0:
+                    raise ValueError("seat gap")
+            patches.append([label, *pair[0], *normal, w[k], initial])
         if along is None:
             return
         # distributed footprint, one fastener per row. CAD 35 x 30 has no drilled holes.
         used = set()
         for row, q in enumerate(opts["stations"]):
-            center = anchor + q * along
+            center = (
+                anchor
+                + q * along
+                + np.array([0, opts.get("offsets", [0] * len(stations))[row], 0])
+            )
             dist = np.linalg.norm(x[ids] - center, axis=1)
             sel = [ids[v] for v in np.argsort(dist) if ids[v] not in used][
                 : opts["nodes"]
@@ -197,7 +208,9 @@ def build(level="coarse", case="LC04", stiff=False):
     pd.DataFrame(
         slots, columns="label row I J nx ny nz ka kt x y z offset".split()
     ).to_csv(target / "slots.csv", index=False)
-    pd.DataFrame(patches, columns="label I J nx ny nz area".split()).to_csv(
+    if set(profiles) - {s[0] for s in slots}:
+        raise ValueError("Unknown seat")
+    pd.DataFrame(patches, columns="label I J nx ny nz area initial".split()).to_csv(
         target / "patches.csv", index=False
     )
     np.savez(target / "split.npz", x=X, e=es, p=p, names=names)
@@ -241,7 +254,7 @@ def read(target):
     group.to_csv(target / "fasteners.csv")
     cp = pd.read_csv(target / "patches.csv")
     v, N, d = disp(cp)
-    d += cfg("study").get("gap_mm", 0.0)
+    d += cfg("study").get("gap_mm", 0.0) + cp.initial.values
     cp["gap"] = d
     cp["pressure"] = np.maximum(-d, 0) * cfg("study")["screw"]["compression_N_mm3"]
     cp.to_csv(target / "contact.csv", index=False)
@@ -266,19 +279,19 @@ def iterate(target):
     assert len(original) == 5 * len(cp)
     active = np.ones(len(cp), bool)
     log = []
-    gap0 = cfg("study").get("gap_mm", 0.0)
+    gap0 = cfg("study").get("gap_mm", 0.0) + cp.initial.values
     # preload term on active compression springs for finite initial clearance
-    if gap0:
-        active[:] = False
+    if gap0.any():
+        active[:] = gap0 == 0
         loads = (target / "loadcases.inp").read_text()
         bias = (
-            -gap0
+            -gap0[:, None]
             * cfg("study")["screw"]["compression_N_mm3"]
             * cp.area.values[:, None]
             * cp[["nx", "ny", "nz"]].values
         )
     for step in range(35):
-        if gap0:
+        if gap0.any():
             forces = np.zeros((int(max(cp.I.max(), cp.J.max())) + 1, 3))
             np.add.at(forces, cp.I.values[active], bias[active])
             np.add.at(forces, cp.J.values[active], -bias[active])

@@ -1,0 +1,6 @@
+E: 205000
+nu: 0.30
+radius: 8.5
+penalty: 1000000
+preloads: [0, 100, 300]
+levels: [3, 4, 5]

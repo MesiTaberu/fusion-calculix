@@ -49,7 +49,9 @@ def generate(level):
             MeshSizeExtendFromBoundary=0,
             MeshSizeFromCurvature=0,
             MeshSizeMax=h,
-            MeshSizeMin=min(h * 0.2, cfg("mesh").get("steel_mm", h)),
+            MeshSizeMin=min(
+                h * 0.2, cfg("mesh").get("steel_mm", h), cfg("mesh").get("hole_mm", h)
+            ),
             ElementOrder=2,
             SecondOrderLinear=1,
             Algorithm3D=1,
@@ -76,6 +78,43 @@ def generate(level):
                     {abs(f) for t in steel for _, f in m.getBoundary([(3, t)], False)}
                 ),
             )
+            if "hole_mm" in cfg("mesh"):
+                curves = [
+                    tag
+                    for _, tag in m.getEntities(1)
+                    if m.getType(1, tag) == "Circle" and o.getMass(1, tag) < 32
+                ]
+                sf = field.add("MathEval")
+                field.setString(sf, "F", str(cfg("mesh")["hole_mm"]))
+                rr = field.add("Restrict")
+                field.setNumber(rr, "InField", sf)
+                field.setNumbers(rr, "CurvesList", curves)
+                field.setNumbers(
+                    rr,
+                    "SurfacesList",
+                    [
+                        tag
+                        for _, tag in m.getEntities(2)
+                        if m.getType(2, tag) in ("Cone", "Cylinder")
+                        and o.getMass(2, tag) < 250
+                    ],
+                )
+                blend = field.add("Min")
+                field.setNumbers(blend, "FieldsList", [r, rr])
+                r = blend
+            adaptive=cfg("mesh").get("hotspots",[])
+            if adaptive:
+                fields=[r]
+                g.option.setNumber("Mesh.MeshSizeMin",1.25)
+                for xyz in adaptive:
+                    ball=field.add("Ball")
+                    for axis,value in zip("XYZ",xyz):
+                        field.setNumber(ball,axis+"Center",float(value))
+                    for key,value in dict(Radius=6,Thickness=5,VIn=1.25,VOut=h).items():
+                        field.setNumber(ball,key,value)
+                    fields.append(ball)
+                r=field.add("Min")
+                field.setNumbers(r,"FieldsList",fields)
             field.setAsBackgroundMesh(r)
         mesh.generate(3)
         ids, x, _ = mesh.getNodes()

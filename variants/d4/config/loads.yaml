@@ -1,0 +1,11 @@
+gravity: 9810
+type: independent project cases, not standard tests
+surface: Oak
+cases:
+  LC01: {F: [0,0,0]}
+  LC02: {F: [0,0,-400]}
+  LC03: {F: [0,0,-500], xy: [0,-400], diameter: 100}
+  LC04: {F: [0,0,-1000], xy: [0,-225], diameter: 100}
+  LC05: {F: [0,0,-1000], xy: [260,-400], diameter: 100}
+  LC06: {F: [450,0,0], xy: [0,-225], diameter: 100}
+  LC07: {F: [0,450,0], xy: [0,-225], diameter: 100}

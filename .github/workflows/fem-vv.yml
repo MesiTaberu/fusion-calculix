@@ -4,10 +4,10 @@ on:
     inputs:
       analysis_mode:
         type: choice
-        options: [standard, regression, high_fidelity, convergence, contact, fastener, uncertainty, submodel, verification, full_vv]
+        options: [standard, d425, regression, high_fidelity, convergence, contact, fastener, uncertainty, submodel, verification, full_vv]
       mesh:
         type: choice
-        options: [F0, A, B, F1, F2, F3, F4, F5, adaptive]
+        options: [F0, A, B, C, F1, F2, F3, F4, F5, adaptive]
       joint:
         type: choice
         options: [J1, J0, J2, J3, J4]
@@ -18,14 +18,45 @@ on:
         default: LC04
         type: string
   push:
-    branches: [feature/high-fidelity-vv]
+    branches: [feature/high-fidelity-vv, codex/d425-nonlinear-vv]
 permissions:
   contents: read
 concurrency:
   group: vv-${{ github.ref }}
   cancel-in-progress: false
 jobs:
+  d425:
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/codex/d425-nonlinear-vv') || (inputs.analysis_mode == 'd425' && inputs.backend == 'github')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      OPENBLAS_NUM_THREADS: 1
+      CASE: ${{ inputs.cases || 'LC04' }}
+      LEVEL: ${{ inputs.mesh || 'A' }}
+      MODEL: ${{ inputs.joint || 'J1' }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq calculix-ccx libglu1-mesa libgl1 libegl1
+          python -m pip install -r requirements.txt
+          test "$MODEL" = "J1"
+          python -m pytest -q
+          python -m scripts.d425_ci "$LEVEL" "$CASE"
+          cat out/d425/report.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: d425-${{ github.sha }}
+          path: out/d425
+          retention-days: 2
   vertical:
+    if: inputs.analysis_mode != 'd425' && github.ref != 'refs/heads/codex/d425-nonlinear-vv'
     runs-on: ubuntu-24.04
     timeout-minutes: 155
     env:

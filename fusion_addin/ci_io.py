@@ -5,7 +5,7 @@ from pathlib import PurePosixPath
 
 
 def variant_path(root, name):
-    return root / "variants" / dict(v02="flat", v03="v03",v03_6100="v03_6100")[name]
+    return root / "variants" / dict(v02="flat", v03="v03",v03_6100="v03_6100",d425="d425")[name]
 
 
 def fingerprint(root, name):
@@ -38,7 +38,7 @@ def compatible(parts, actual):
 
 def validate(root, m, d):
     v = m["variant"]
-    if v not in ["v02", "v03","v03_6100"] or m["units"] != "mm" or m["origin"] != [0, 0, 0]:
+    if v not in ["v02", "v03","v03_6100","d425"] or m["units"] != "mm" or m["origin"] != [0, 0, 0]:
         raise ValueError("Unexpected variant, origin or unit")
     lf = (variant_path(root, v) / "cad/stand.step").read_bytes().replace(b"\r\n", b"\n")
     if m["step_sha256"] not in {
@@ -112,3 +112,26 @@ def difference(a, b):
             for k in a["fields"]
         },
     )
+
+
+def map_d425(expected, bodies, assembly=None):
+    # STEP imports can have generated names and an arbitrary body order.
+    if len(bodies) not in (12,108) or len(expected)!=12:
+        return {}
+    if len(bodies)==108:
+        if not assembly or len(assembly)!=108:
+            return {}
+        remaining=list(assembly.values())
+        for b in bodies:
+            ids=[i for i,v in enumerate(remaining) if compatible({'p':v},{'p':b})]
+            if len(ids)!=1:
+                return {}
+            remaining.pop(ids[0])
+    result={}
+    for b in bodies:
+        hits=[key for key,val in expected.items() if compatible({key:val},{key:b})]
+        if len(hits)>1 or (hits and hits[0] in result):
+            return {}
+        if hits:
+            result[hits[0]]=b
+    return result if len(result)==12 else {}

@@ -88,6 +88,13 @@ def apply(mat, geo, modes, factor=1.0, swap=False):
                 x * (1 if k.startswith("nu") else factor)
                 for k, x in zip(ORDER, geo["rubber_constants"], strict=True)
             ]
+        scale = geo.get("wood_factor", {}).get(name, 1)
+        if not np.isfinite(scale) or scale <= 0:
+            raise ValueError("wood_factor")
+        v = [
+            x if k.startswith("nu") else x * scale
+            for k, x in zip(ORDER, v, strict=True)
+        ]
         row.update(
             E=v[0], nu=lib[name]["nu_iso"]["value"], rho=lib[name]["rho"]["value"]
         )

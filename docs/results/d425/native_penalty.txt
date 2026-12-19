@@ -1,0 +1,70 @@
+
+                        S T E P       1
+
+
+                                INCREMENT     1
+
+
+ displacements (vx,vy,vz) for set CENTER and time  0.1000000E+01
+
+     11093  2.551781E-04 -2.002787E-06 -5.065701E-03
+
+ total force (fx,fy,fz) for set FLOOR and time  0.1000000E+01
+
+        2.317591E-15  2.906009E-14 -7.070733E-15
+
+                        S T E P       2
+
+
+                                INCREMENT     1
+
+
+ displacements (vx,vy,vz) for set CENTER and time  0.2000000E+01
+
+     11093  2.564221E-04 -2.229225E-06 -5.064929E-03
+
+ total force (fx,fy,fz) for set FLOOR and time  0.2000000E+01
+
+       -8.164303E-14  3.196748E-14 -1.869546E-13
+
+                        S T E P       3
+
+
+                                INCREMENT     1
+
+
+ displacements (vx,vy,vz) for set CENTER and time  0.3000000E+01
+
+     11093  1.893095E-04 -3.212163E-06 -2.445632E-02
+
+ total force (fx,fy,fz) for set FLOOR and time  0.3000000E+01
+
+       -1.069145E-13  1.200429E-14  2.188811E+02
+
+                        S T E P       4
+
+
+                                INCREMENT     1
+
+
+ displacements (vx,vy,vz) for set CENTER and time  0.4000000E+01
+
+     11093  7.721788E-04  2.195313E-03 -5.574618E-01
+
+ total force (fx,fy,fz) for set FLOOR and time  0.4000000E+01
+
+        2.336353E-12  1.005585E-13  1.218881E+03
+
+                        S T E P       5
+
+
+                                INCREMENT     1
+
+
+ displacements (vx,vy,vz) for set CENTER and time  0.5000000E+01
+
+     11093  1.707757E-04 -5.029038E-06 -2.775614E-02
+
+ total force (fx,fy,fz) for set FLOOR and time  0.5000000E+01
+
+       -1.552647E-13  1.017936E-13  2.188811E+02
