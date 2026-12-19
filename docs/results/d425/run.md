@@ -11,6 +11,11 @@ python -m src.d425_nl B LC04
 python -m src.d425_nl C LC04
 python -m scripts.d425_adapt
 python -m scripts.d425_series
+python -m scripts.d425_cap
+python -m scripts.d425_balance
+python -m scripts.d425_tolerance
+python -m scripts.seat425_vv
+python -m scripts.insert425_vv
 python -m scripts.d425_report
 ```
 
@@ -20,7 +25,7 @@ python -m scripts.d425_report
 
 ```sh
 export CCX_TIMEOUT=5400
-for m in penalty penalty3d mortarc4 penaltyc4 mortardry0c4 penaltydry0c4 mortarhardc4 mortarharddry0c4 mortar3d; do
+for m in penalty penalty3d mortarc4 penaltyc4 mortardry0c4 penaltydry0c4 mortarhardc4 mortarharddry0c4 penaltyharddry0c4 mortarreversec4 penaltyreversec4 mortar3d; do
   python -m src.native425 "$m"
 done
 python -m scripts.native425_check

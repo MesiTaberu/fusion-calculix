@@ -18,7 +18,7 @@ def report():
         a['h_eff']=(vol.mean())**(1/3)
         a['p99']=percentile(vm(sol['ip'][p>=4]).ravel(),np.repeat(vol[p>=4],4),99)
         a['solver']=json.loads((CACHE/'jobs'/a['job']/'input.json').read_text())['solver']['version']
-        if a['tag'] in ['A_LC04','A_LC11','A_LC05_slack','C_LC04','D_LC04']:
+        if a['tag'] in ['A_LC04','A_LC11','A_LC05_slack','A_LC05_cap','C_LC04','D_LC04']:
             out=ROOT/'out/d425'
             out.mkdir(exist_ok=True,parents=True)
             export(a,out)

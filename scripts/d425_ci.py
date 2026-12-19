@@ -97,7 +97,7 @@ def execute(level,case):
  prev=None
  rows=[]
  for name in ['tighten','equilibrium','gravity',case,'unload']:
-    prev=solve(b,level,name,case,prev=prev,law='tension' if case=='LC05' else 'force_N')
+    prev=solve(b,level,name,case,prev=prev,seat=case=='LC05',law='tension' if case=='LC05' else 'force_N')
     info=json.loads((prev/'info.json').read_text())
     if name==case:
         export(info,out)
@@ -107,9 +107,11 @@ def execute(level,case):
  df=pd.DataFrame(rows)
  df.to_csv(out/'summary.csv',index=False)
  r=rows[3]
+ note="90°皿面のせん断上限を適用。軸の孔当たりと摩擦は含まない。" if case=="LC05" else "せん断ばね1000 N/mm。"
+
  (out/'report.md').write_text(f"""## D425 {case} / {level}
 
-天板鉛直 {r['uz']:.4f} mm、鋼材 {r['steel']:.2f} MPa、最大軸力 {r['T']:.2f} N。初期締結は仮定値。実測未校正。
+天板鉛直 {r['uz']:.4f} mm、鋼材 {r['steel']:.2f} MPa、最大軸力 {r['T']:.2f} N。{note} 初期締結は仮定値。実測未校正。
 反力残差 {r['residual_N']:.3g} N、モーメント残差 {r['moment_Nmm']:.3g} N mm。
 """,encoding='utf8')
 if __name__=='__main__':execute(*sys.argv[1:])

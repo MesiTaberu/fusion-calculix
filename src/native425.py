@@ -4,7 +4,7 @@ from .solve import run
 from .deck import faces
 import numpy as np,pandas as pd,json,shutil,sys
 
-def surfaces(m,cp,method,K=20.,mu=.3):
+def surfaces(m,cp,method,K=20.,mu=.3,reverse=False):
  e=m['e']
  tri=e[:,faces].reshape(-1,6)
  lines=['*SURFACE INTERACTION,NAME=INT','*SURFACE BEHAVIOR,PRESSURE-OVERCLOSURE=LINEAR',str(K)]
@@ -14,7 +14,7 @@ def surfaces(m,cp,method,K=20.,mu=.3):
         ids=np.flatnonzero(np.isin(tri,g[side].to_numpy()).all(1))
         assert len(ids)
         lines+=['*SURFACE,NAME='+side+str(j)]+[f'{k//4+1},S{k%4+1}' for k in ids]
-    lines+=['*CONTACT PAIR,INTERACTION=INT,TYPE='+method,f'I{j},J{j}']
+    lines+=['*CONTACT PAIR,INTERACTION=INT,TYPE='+method,f'J{j},I{j}' if reverse else f'I{j},J{j}']
  return '\n'.join(lines)+'\n'
 
 def remap(source,f,m,cp):
@@ -52,7 +52,7 @@ def native(method):
  x=m['x']
  cp=pd.read_csv(source/'patches.csv')
  form='MORTAR' if method.startswith('mortar') else 'SURFACE TO SURFACE'
- (f/'contacts.inp').write_text(surfaces(m,cp,form,5000. if 'hard' in method else 20.,0. if 'dry0' in method else .3))
+ (f/'contacts.inp').write_text(surfaces(m,cp,form,5000. if 'hard' in method else 20.,0. if 'dry0' in method else .3,'reverse' in method))
  raw=(source/'loadcases.inp').read_text().split('*CLOAD,OP=NEW')[1].split('*INCLUDE')[0]
  if method.endswith(('3d','c4')):raw=remap(source,f,m,cp)
  loads=(CACHE/'jobs'/info['job']/'results/fine/joint/LC04/loadcases.inp').read_text().split('*CLOAD,OP=NEW')[1].split('*INCLUDE')[0]

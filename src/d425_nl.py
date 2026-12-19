@@ -32,11 +32,11 @@ def spring(displacement,rubber,law):
  if law=="tension":k[displacement<0]=1.e-5
  return k
 
-def solve(b,level,stage,case='LC04',pre=100.,law='force_N',prev=None,large=False,gap=0.):
+def solve(b,level,stage,case='LC04',pre=100.,law='force_N',prev=None,large=False,gap=0.,seat=False):
  start=time.monotonic()
  work=b/'results/fine/joint'/case
  tag=f'{level}_{stage}'
- code=key([sha(__file__),sha(curve),b.name,stage,case,pre,law,large,gap,prev.name if prev else None])
+ code=key([sha(__file__),sha(curve),b.name,stage,case,pre,law,large,gap,seat,prev.name if prev else None])
  f=CACHE/'d425'/code
  f.mkdir(parents=True,exist_ok=True)
  if (f/'info.json').exists():
@@ -75,11 +75,20 @@ def solve(b,level,stage,case='LC04',pre=100.,law='force_N',prev=None,large=False
     return v[::2]-v[1::2]
  def normal(u):return ((u[cp.I]-u[cp.J])*nc).sum(1)
  short=pre/(spring(np.zeros(48),rubber,law) if law else np.full(48,2000.))
+ def seat_k(du,ka):
+    axial=(du*ns).sum(1)
+    slip=np.linalg.norm(du-axial[:,None]*ns,axis=1)
+    force=np.maximum(0.,ka*(axial+short))
+    return np.clip(force/np.maximum(slip,1.e-12),1.e-5,1000.),slip
  history=[]
  outputs=(work/'outputs.inp').read_text()
  for it in range(32):
     ext=(relative(u)*ns).sum(1)+short
     ka=spring(ext,rubber,law) if law else np.full(48,2000.)
+    kt=seat_k(relative(u),ka)[0] if seat else np.full(len(slots),1000.)
+    for i,k in zip(axrows,kt):
+        assert con[i+4]=='2,2' and con[i+9]=='3,3'
+        con[i+5]=con[i+10]=f'{k:.10f}'
     for i,k in zip(axrows,ka):con[i]=f'{k:.10f}'
     (f/'connections.inp').write_text('\n'.join(con)+'\n')
     (f/'contacts.inp').write_text('\n'.join(contacts[active].ravel())+'\n')
@@ -105,6 +114,8 @@ def solve(b,level,stage,case='LC04',pre=100.,law='force_N',prev=None,large=False
     dx=(du*ns).sum(1)
     knew=spring(dx+short,rubber,law) if law else ka
     err=max(abs((knew-ka)*(dx+short)))
+    target,slip=seat_k(du,knew)
+    if seat:err=max(err,max(abs((target-kt)*slip)))
     stats=json.loads((f/'done.json').read_text())
     history.append([it,int(active.sum()),violation,err,stats['peakRSS'],stats['seconds']])
     pd.DataFrame(history,columns='it active violation_mm constitutive_N rss seconds'.split()).to_csv(f/'history.csv',index=False)
@@ -116,7 +127,9 @@ def solve(b,level,stage,case='LC04',pre=100.,law='force_N',prev=None,large=False
  pressure=np.maximum(0,-opening)*20
  slots['ka']=ka
  slots['axial']=ka*(dx+short)
- slots['shear']=1000*np.linalg.norm(du-dx[:,None]*ns,axis=1)
+ slots['kt']=kt
+ slots['slip_mm']=slip
+ slots['shear']=kt*np.linalg.norm(du-dx[:,None]*ns,axis=1)
  slots.to_csv(f/'fasteners.csv',index=False)
  cp['pressure']=pressure
  cp['gap']=opening
@@ -137,10 +150,10 @@ def solve(b,level,stage,case='LC04',pre=100.,law='force_N',prev=None,large=False
  bal[floor]+=reaction[floor]
  energy=vol@H[:,2].reshape(-1,4).mean(1)
  workext=(u*F).sum()+gb@u[:,2]
- internal=2*energy+np.sum(active*kc*normal(u)**2)+np.sum(ka*dx**2+slots.shear**2/1000)
+ internal=2*energy+np.sum(active*kc*normal(u)**2)+np.sum(ka*dx**2+slots.shear**2/kt)
  top=x[:,2]>849.99999
  check=list(frd(f/'main.frd',len(x)))[-1]
- data=dict(tag=tag,job=b.name,hash=code,case=case,preload_setting=pre,law=law,NLGEOM=large,gap=gap,
+ data=dict(tag=tag,job=b.name,hash=code,case=case,preload_setting=pre,law=law,seat_cap=seat,NLGEOM=large,gap=gap,
     nodes=len(x),dof=x.size,elements=len(e),minJ=J.min(),mass_kg=mass.sum()*1000,uz=abs(u[top,2]).max(),center=center(x,e[p==0],u),umax=np.linalg.norm(u,axis=1).max(),
     rotation=rotation(x,e,p,names,u),steel=vm(ip[p>=4]).max(),pressure=pressure.max(),contact_area=cp.area[pressure>0].sum(),opening=opening.max(),T=slots.axial.max(),Tmin=slots.axial.min(),V=slots.shear.max(),
     residual_N=abs(bal.sum(0)).max(),moment_Nmm=abs(np.cross(x+u*large,bal).sum(0)).max(),floor=abs(u[floor]).max(),
