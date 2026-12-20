@@ -167,14 +167,43 @@ def colab(tmp, args, secret, ci, diagnostic=False):
     started = False
     try:
         balance, rate, active = usage(env, "開始前")
-        if diagnostic:
+        blocks = [label for label, value in zip(
+            ("有料CU残高あり", "CU消費中", "既存セッションあり"),
+            (balance, rate, active),
+        ) if value]
+        if blocks:
+            reason = "起動見送り（" + "、".join(blocks) + "）"
+            if diagnostic:
+                report("\n" + reason)
+                return None
+            return reason
+        if diagnostic is True:
+            report("\n無料CPUの事前条件を満たしました。割当可否は未確認です。")
             return None
-        if balance or rate or active:
-            return "Colab skipped: nonzero CU balance, usage or assignments"
-        package(tmp / "job.zip", args)
+        if not diagnostic:
+            package(tmp / "job.zip", args)
         stage = "CPU allocation"
         started = True
         cmd("new", "-s", name, timeout=240)
+        stage = "CPU usage check"
+        for i in range(3):
+            balance, rate, active = usage(env, f"起動後 {i+1}")
+            if balance or rate or active > 1:
+                return "Unexpected CU or concurrent assignment"
+            if active == 1:
+                break
+            time.sleep(3)
+        else:
+            return "CPU assignment not confirmed"
+        if diagnostic:
+            stage = "CPU smoke"
+            smoke = tmp / "smoke.py"
+            smoke.write_text("assert sum(range(101)) == 5050\nprint('FEM_CPU_OK')\n")
+            result = cmd("exec", "-s", name, "--timeout", "60", "-f", str(smoke))
+            if "FEM_CPU_OK" not in result:
+                return "CPU smoke failed"
+            report("\nCPU演算成功。")
+            return None
         stage = "transfer"
         cmd("upload", "-s", name, str(tmp / "job.zip"), "content/fem.zip")
         stage = "solve"
@@ -203,14 +232,22 @@ def colab(tmp, args, secret, ci, diagnostic=False):
             try:
                 cmd("stop", "-s", name)
             except (OSError, subprocess.SubprocessError):
-                print("Check Colab session cleanup:", name)
+                report("\n⚠️ セッション停止を確認できません。Colabのセッション管理を確認してください。")
+            else:
+                try:
+                    report("\n|段階|有料残高 CU|消費 CU/h|稼働セッション数|\n|---|---:|---:|---:|")
+                    if any(usage(env, "停止後")):
+                        report("\n⚠️ 停止後も残高・消費・稼働のいずれかが非ゼロです。")
+                except (subprocess.SubprocessError, OSError, ValueError):
+                    report("\n停止後の使用状況は取得できませんでした。")
 
 
 def main():
     if sys.argv[1:] == ["--diagnose"]:
         with tempfile.TemporaryDirectory() as tmp:
-            error = colab(Path(tmp), [], os.environ.pop("COLAB_ADC_JSON", ""), True, True)
-        report("\n" + (error or "取得成功。ランタイムの起動なし。"))
+            mode = "smoke" if os.getenv("CPU_SMOKE") == "true" else True
+            error = colab(Path(tmp), [], os.environ.pop("COLAB_ADC_JSON", ""), True, mode)
+        report("\n" + (error or "使用状況の診断完了。"))
         raise SystemExit(int(bool(error)))
     cfg = request()
     if not cfg:
