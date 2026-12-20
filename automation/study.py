@@ -1,0 +1,143 @@
+"""Two-file vertical nonlinear study. Executed with pinned StandFEM as cwd."""
+import csv, hashlib, json, math, os, re, shutil, sys
+from pathlib import Path
+import gmsh as g
+import numpy as np
+import yaml
+sys.path.insert(0,str(Path.cwd()))
+from src import jobs, accelerated426 as nl
+from src.connect import build
+
+def require(ok,message):
+    if not ok: raise ValueError(message)
+
+def conditions(p):
+    d=yaml.safe_load(p.read_text(encoding='utf8'))
+    require(isinstance(d,dict) and set(d)==set('mesh material preload_N retained permanent_N diameter_mm loads'.split()),'Unexpected or missing condition')
+    require(d['mesh'] in nl.sizes and d['material'] in ['orthotropic','isotropic'],'mesh/material')
+    def num(v,low,high):
+        return type(v) in [int,float] and low<=v<=high
+    require(num(d['preload_N'],10,500) and num(d['permanent_N'],0,3000) and num(d['diameter_mm'],30,250),'load or diameter')
+    r=d['retained']
+    require(type(r)==list and 1<=len(r)<=5 and all(num(k,.1,1) for k in r) and len(set(r))==len(r),'retained')
+    cases=d['loads']
+    require(type(cases)==list and 1<=len(cases)<=12 and all(type(k)==str and (k=='LC11' or re.fullmatch('(center|uniform|front|offset|corner)[1-9][0-9]{0,3}',k)) for k in cases) and len(set(cases))==len(cases),'vertical loads only')
+    return d
+
+def inspect_step(path):
+    g.initialize([],interruptible=False)
+    g.option.setNumber('General.Terminal',0)
+    try:
+        o=g.model.occ
+        solids=o.importShapes(str(path))
+        o.synchronize()
+        require(len(solids)==12,'Expected 4 boards + 8 brackets, no screw solids')
+        solids.sort(key=lambda t:-o.getMass(*t))
+        center=lambda t: np.array(o.getCenterOfMass(*t))
+        boards=sorted(solids[:4],key=lambda t:center(t)[2])
+        parts=dict(Oak=boards[-1],Bottom=boards[0],SideL=min(boards[1:3],key=lambda t:center(t)[0]),SideR=max(boards[1:3],key=lambda t:center(t)[0]))
+        box=lambda t: np.asarray(o.getBoundingBox(*t)).reshape(2,3)
+        top,bottom=box(parts['Oak']),box(parts['Bottom'])
+        require(np.allclose([top[0,2],top[1,2],bottom[0,2],bottom[1,2]],[820,850,150,180],atol=.001,rtol=0),'D4 family only: board thickness 30 and Z 150..850')
+        require(np.allclose(top[:,:2],[[-350,-450],[350,0]],atol=.001,rtol=0),'Expected 700x450 and original axes')
+        grouped={}
+        for t in solids[4:]:
+            x,y,z=center(t)
+            key=('Upper' if z>500 else 'Lower')+('R' if x>0 else 'L')+('Front' if y< -225 else 'Rear')
+            require(key not in grouped,'Duplicate bracket '+key)
+            grouped[key]=t
+        pattern=[]
+        for side in ['L','R']:
+          for depth in ['Front','Rear']:
+            for end in ['Upper','Lower']:
+                name=end+side+depth
+                t=parts[name]=grouped[name]
+                sign=1 if side=='R' else -1
+                up=end=='Upper'
+                origin=np.array([sign*(320 if up else 207.150732346582),box(t)[:,1].mean(),820 if up else 180])
+                a=np.radians(10)
+                axes=[np.array([-sign,0,0]),(-1 if up else 1)*np.array([sign*np.sin(a),0,np.cos(a)])]
+                holes=[[],[]]
+                for _,face in g.model.getBoundary([t],oriented=False):
+                    if g.model.getType(2,face)!='Cone': continue
+                    rings=sorted([(o.getMass(*e)/np.pi,e) for e in g.model.getBoundary([(2,face)],oriented=False) if g.model.getType(*e)=='Circle'])
+                    require(len(rings)==2,'Countersink circles required')
+                    (hole,_),(sink,rim)=rings
+                    pt=center(rim)-origin
+                    dy=pt[1]
+                    pt[1]=0
+                    idx=int(abs(pt[2])>.01)
+                    station=pt@axes[idx]
+                    require(station>0 and np.linalg.norm(pt-station*axes[idx])<.01,'Bend origin or 10 degree angle mismatch')
+                    holes[idx].append([station,dy,hole,sink])
+                for wing in holes:
+                    require(len(wing)==3,'Expected 3 countersinks per wing')
+                    pattern.append(sorted(np.round(wing,5).tolist(),key=lambda v:(v[0],-v[1])))
+        require(np.allclose(pattern,pattern[0],atol=.01),'Asymmetric screw patterns unsupported')
+        station,dy,bore,sink=np.array(pattern[0]).T
+        require(np.allclose(bore,bore[0]) and np.allclose(sink,sink[0]),'Mixed hole sizes')
+        screw=next((n for n in [5,6] if np.allclose([bore[0],sink[0]],[1.1*n,2*n],atol=.01)),None)
+        require(screw,'Expected M5 or M6')
+        manifest={n:dict(volume=o.getMass(*t),cog=center(t).tolist(),min=box(t)[0].tolist(),max=box(t)[1].tolist()) for n,t in parts.items()}
+        return manifest,dict(stations=station.tolist(),offsets=dy.tolist(),diameter=screw)
+    finally:g.finalize()
+
+def run(folder,out):
+    src=folder/'model.step'
+    cond=folder/'conditions.yaml'
+    cfg=conditions(cond)
+    parts,holes=inspect_step(src)
+    out.mkdir(exist_ok=True,parents=True)
+    meta=dict(model=folder.name,sha=os.getenv('GITHUB_SHA'),engine=os.getenv('ENGINE'),step=jobs.sha(src),conditions=jobs.sha(cond),solver=jobs.solver(),holes=holes,settings=cfg)
+    (out/'manifest.json').write_text(json.dumps(meta,indent=2))
+    v=jobs.CACHE/'study'/jobs.key(meta)
+    v.mkdir(parents=True,exist_ok=True)
+    (v/'cad').mkdir(exist_ok=True)
+    shutil.copyfile(src,v/'cad/stand.step')
+    (v/'cad/parts.json').write_text(json.dumps(parts,indent=2))
+    shutil.copyfile(v/'cad/parts.json',out/'parts.json')
+    tpl='d426' if holes['diameter']==6 else 'd425'
+    shutil.copytree(jobs.ROOT/'variants'/tpl/'config',v/'config',dirs_exist_ok=True)
+    p=v/'config/study.yaml'
+    st=yaml.safe_load(p.read_text())
+    for key in ['stations','offsets']:st['cad_screws'][key]=holes[key]
+    p.write_text(yaml.safe_dump(st,sort_keys=False))
+    jobs.variant=lambda _:v
+    level=cfg['mesh']
+    h,s,d=nl.sizes[level]
+    b=jobs.prepare('study','fine',cfg['material'],['LC04'],dict(distribution=dict(radius=5.5),mesh_override=dict(fine=h,steel_mm=s,hole_mm=d)))
+    with jobs.cwd(b): build('fine','LC04')
+    shutil.copyfile(b/'input.json',out/'resolved.json')
+    rows=[]
+    title=['## '+folder.name+' ｜ 鉛直荷重・底面固定', '', 'STEP '+meta['step'][:12]+' / '+str(meta['sha'])+' / '+cfg['material']+' / '+level,
+        '', 'M%d、穴位置 %s mm。自重と常設 %g N を含む。'%(holes['diameter'],holes['stations'],cfg['permanent_N']),'',
+        '|残存率|追加荷重|平均軸力 N|最大変位 mm|回転 °|鋼板 MPa|軸力 N|せん断 N|','|---|---|---:|---:|---:|---:|---:|---:|']
+    for fraction in dict.fromkeys([1]+cfg['retained']):
+        pre=cfg['preload_N'] if fraction==1 else cfg['preload_N']*fraction
+        prev=None
+        for tag in ['base']+(cfg['loads'] if fraction in cfg['retained'] else []):
+            target=initial*fraction if fraction!=1 and tag=='base' else None
+            opts=dict(permanent_N=cfg['permanent_N'],diameter=cfg['diameter_mm'],tag=tag,
+                      offset_fraction=.5,corner_inset_flat_mm=60,combined_uniform=4/9,clamp=target)
+            dest=nl.solve(b,level,'vertical_'+tag,pre=pre,law='tension',seat=True,prev=prev,durability=opts)
+            info=json.loads((dest/'info.json').read_text())
+            require(info['minJ']>0 and info['residual_N']<.05 and info['moment_Nmm']<1 and info['floor']<1e-7,'Equilibrium or element validation failed')
+            with (dest/'fasteners.csv').open() as f:
+                forces=[float(a['axial']) for a in csv.DictReader(f)]
+            avg=sum(forces)/len(forces)
+            if tag=='base':
+                prev=dest
+                pre=info['preload_setting']
+                if fraction==1:initial=avg
+                require(initial>0 and abs(initial*fraction-avg)<.003,'Clamp target not reached')
+            info.update(retained=fraction,load=tag,case=tag,avg_N=avg)
+            rows.append(info)
+            path=out/str(fraction)/tag
+            path.mkdir(parents=True,exist_ok=True)
+            for file in ['fasteners.csv','history.csv','contact.csv']:shutil.copyfile(dest/file,path/file)
+            with (out/'comparison.csv').open('w',newline='') as f:
+                w=csv.DictWriter(f,fieldnames=list(info));w.writeheader();w.writerows(rows)
+            title.append('|{retained:.1%}|{load}|{avg_N:.2f}|{umax:.4f}|{rotation:.4f}|{steel:.2f}|{T:.2f}|{V:.2f}|'.format(**info))
+            (out/'report.md').write_text('\n'.join(title)+'\n\n等価締結モデル。計算成功は耐力保証を意味しません。\n',encoding='utf8')
+if __name__=='__main__':
+    run(Path(sys.argv[1]).resolve(),Path(sys.argv[2]).resolve())
