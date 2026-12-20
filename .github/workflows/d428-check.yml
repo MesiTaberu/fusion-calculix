@@ -1,0 +1,95 @@
+name: D428 verification
+on:
+  push:
+    branches: [codex/d428-variable, main]
+    paths: ['verification/*.txt']
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      names: ${{ steps.list.outputs.names }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: list
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          python - <<'PY'
+          import json,re,os,subprocess
+          from pathlib import Path
+          diff=subprocess.check_output(['git','diff','--name-only',os.environ['BEFORE'],'HEAD','--','verification/']).decode().splitlines()
+          names=[q for f in diff if f.endswith('.txt') and Path(f).exists() for q in Path(f).read_text().split()]
+          assert all(re.fullmatch('(B|C|native|spectrum|creep)-[A-Za-z0-9_]+',n) for n in names)
+          with open(os.environ['GITHUB_OUTPUT'],'a') as out:print('names='+json.dumps(sorted(set(names))),file=out)
+          PY
+  solve:
+    needs: plan
+    if: needs.plan.outputs.names != '[]'
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        name: ${{ fromJSON(needs.plan.outputs.names) }}
+    concurrency:
+      group: d428-${{ github.ref }}-${{ matrix.name }}
+      cancel-in-progress: true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    env:
+      ENGINE: ea887129ce456007af5edaf59225b005dccf0d0e
+      STUDY: ${{ matrix.name }}
+      OPENBLAS_NUM_THREADS: 1
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ env.ENGINE }}
+          path: engine
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: engine/requirements.txt
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq calculix-ccx libglu1-mesa libgl1 libegl1
+          python -m pip install -r engine/requirements.txt
+      - uses: actions/cache@v5
+        with:
+          path: engine/.femcache/meshes
+          key: d428-mesh-${{ env.ENGINE }}-${{ matrix.name }}-${{ hashFiles('trials/**/conditions.yaml','trials/**/model.step') }}
+          restore-keys: d428-mesh-${{ env.ENGINE }}-${{ matrix.name }}-
+      - uses: actions/cache@v5
+        with:
+          path: |
+            engine/.femcache/d425/*/*.npz
+            engine/.femcache/d425/*/*.csv
+            engine/.femcache/d425/*/info.json
+            engine/.femcache/d425/*/*.inp
+            engine/.femcache/d425/*/weights.json
+          key: d428-check-${{ matrix.name }}-${{ env.ENGINE }}-${{ hashFiles('automation/d428/run.py','automation/d428/engine.patch','trials/**/conditions.yaml','trials/**/model.step') }}
+      - run: |
+          cd engine
+          git apply ../automation/d428/engine.patch
+          export CHECK="${STUDY%%-*}"
+          python -u ../automation/d428/run.py "../trials/${STUDY#*-}" ../output
+          if [ "$CHECK" = native ]; then python -u ../automation/d428/native.py ../output; fi
+      - if: always()
+        run: |
+          if test -f output/report.md; then cat output/report.md >> "$GITHUB_STEP_SUMMARY"; fi
+          echo "Job status = ${{ job.status }}" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: ${{ matrix.name }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: output
+          retention-days: 3

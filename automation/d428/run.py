@@ -87,6 +87,17 @@ def run(folder,out):
     src=folder/'model.step'
     cond=folder/'conditions.yaml'
     cfg=conditions(cond)
+    profile=os.getenv('CHECK','standard')
+    if profile in ('B','C'):
+        cfg.update(mesh=profile,loads=['front1000'],retained=[.30])
+    if profile=='spectrum':
+        cfg.update(loads=['center300','front500','offset300','uniform300','LC11','center1000'],retained=[1])
+    if profile in ('creep','native'):
+        cfg.update(loads=[],retained=[1])
+    if profile=='creep':
+        from src.durcreep import state
+        factor,ratio=state(3650,'indoor')
+        cfg.update(preload_N=float(cfg['preload_N']*ratio),wood=float(factor))
     design=yaml.safe_load(cond.read_text())['design'];parts,holes=inspect_step(src,design)
     out.mkdir(exist_ok=True,parents=True)
     meta=dict(model=folder.name,sha=os.getenv('GITHUB_SHA'),engine=os.getenv('ENGINE'),step=jobs.sha(src),conditions=jobs.sha(cond),solver=jobs.solver(),holes=holes,settings=cfg)
@@ -111,7 +122,7 @@ def run(folder,out):
     jobs.variant=lambda _:v
     level=cfg['mesh']
     h,s,d=nl.sizes[level]
-    b=jobs.prepare('study','fine',cfg['material'],['LC04'],dict(distribution=dict(radius=5.5),mesh_override=dict(fine=h,steel_mm=s,hole_mm=d)))
+    b=jobs.prepare('study','fine',cfg['material'],['LC04'],dict(E=cfg.get('wood',1.),distribution=dict(radius=5.5),mesh_override=dict(fine=h,steel_mm=s,hole_mm=d)))
     with jobs.cwd(b): build('fine','LC04')
     shutil.copyfile(b/'input.json',out/'resolved.json')
     rows=[]
@@ -142,8 +153,9 @@ def run(folder,out):
             path=out/str(fraction)/tag
             path.mkdir(parents=True,exist_ok=True)
             for file in ['fasteners.csv','history.csv','contact.csv']:shutil.copyfile(dest/file,path/file)
-            if tag=='base' and fraction==1:shutil.copyfile(dest/'split.npz',out/'split.npz')
-            shutil.copyfile(dest/'solution.npz',path/'solution.npz')
+            if profile not in ('creep','native','B','C'):
+                if tag=='base' and fraction==1:shutil.copyfile(dest/'split.npz',out/'split.npz')
+                shutil.copyfile(dest/'solution.npz',path/'solution.npz')
             with (out/'comparison.csv').open('w',newline='') as f:
                 w=csv.DictWriter(f,fieldnames=list(info));w.writeheader();w.writerows(rows)
             title.append('|{retained:.1%}|{load}|{avg_N:.2f}|{umax:.4f}|{rotation:.4f}|{steel:.2f}|{T:.2f}|{V:.2f}|'.format(**info))
