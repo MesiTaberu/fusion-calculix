@@ -24,6 +24,14 @@ def run_fem():
             "libglu1-mesa",
             "libgl1",
             "libegl1",
+            "libxcursor1",
+            "libxft2",
+            "libxinerama1",
+            "libxfixes3",
+            "libxrender1",
+            "libxext6",
+            "libfontconfig1",
+            "libgomp1",
         ],
     )
     stage = "pip"
@@ -32,13 +40,14 @@ def run_fem():
     run([sys.executable, "-m", "virtualenv", str(root / ".venv")])
     run([str(python), "-m", "pip", "install", "-q", "-r", "requirements.txt"], cwd=root)
     stage = "gmsh"
-    run([str(python), "-c", "import gmsh; gmsh.initialize([]); gmsh.finalize()"])
+    clean = dict(PATH=os.environ["PATH"], HOME=str(root), LANG="C.UTF-8", OPENBLAS_NUM_THREADS="1")
+    run([str(python), "-c", "import gmsh; gmsh.initialize([]); gmsh.finalize()"], env=clean)
     stage = "matrix"
     run(
         [str(python), "-m", "src.matrix", *args],
         cwd=root,
         env=dict(
-            PATH=os.environ["PATH"], HOME=str(root), LANG="C.UTF-8", OPENBLAS_NUM_THREADS="1",
+            clean,
             FEM_BACKEND="colab",
             GITHUB_SHA=sha,
             MPLBACKEND="Agg",
