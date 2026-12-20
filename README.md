@@ -2,6 +2,8 @@
 
 [設計版一覧・復元手順](docs/archive/README.md)
 
+[10年耐久レポート](docs/results/durability/README.md)
+
 ## 鉛直荷重の高精度化ブランチ
 
 [D425の非線形解析と検証](docs/results/d425/README.md) ・ [108部品STEP](variants/d425/D425_M5.step)
