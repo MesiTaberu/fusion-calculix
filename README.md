@@ -1,5 +1,7 @@
 # StandFEM | Fusion と CalculiX で家具を解析する
 
+[STEPと条件ファイルだけで自動解析](docs/two_file_study.md) ・ [D426の入力](studies/d426) ・ [手動実行](https://github.com/MesiTaberu/fusion-calculix/actions/workflows/standfem.yml)
+
 ## v03　全木板30 mm、脚なし、底面固定
 
 [編集用Fusion](variants/v03/cad/OakStand_v03_30mm.f3d) ・ [STEP](variants/v03/cad/stand.step) ・ [形状](docs/v03_design.md) ・ [解析比較](docs/v02_v03_comparison.md) ・ [78ケース](docs/results/summary.csv) ・ [検証](docs/validation.md)

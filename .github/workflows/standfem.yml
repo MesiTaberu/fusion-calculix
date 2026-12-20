@@ -70,6 +70,7 @@ jobs:
           restore-keys: study-v1-${{ env.ENGINE }}-${{ matrix.name }}-
       - run: |
           cd engine
+          python -m pytest -q ../automation/check_inputs.py
           python -u ../automation/study.py "../studies/$STUDY" ../output
       - if: always()
         run: |
