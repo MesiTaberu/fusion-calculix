@@ -18,7 +18,7 @@ def run():
         p.write_text(yaml.safe_dump(y,sort_keys=False))
  jobs.variant=metrics.variant=lambda name:v
  model=nl.setup('A')
- for pre in [100,30]:
+ for pre in [100]:
     base=None
     for tag in ['base','front1000','LC11']:
         path=nl.solve(model,'A','D426'+tag,pre=pre,law='tension',seat=True,prev=base,durability=dict(cfg,tag=tag))

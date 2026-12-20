@@ -12,7 +12,7 @@ def run(id):
  init=pd.read_csv(basefile/'fasteners.csv').axial.mean()
  base=None
  pre=30.
- for tag in ['base','front1000','LC11']:
+ for tag in ['base','front1000']:
     target=init*.3 if tag=='base' else None
     path=nl.solve(model,'A',id+'aged'+tag,pre=pre,law='tension',seat=True,prev=base,durability=dict(cfg,tag=tag,clamp=target))
     if tag=='base':
@@ -21,4 +21,7 @@ def run(id):
     dest=directory/(id+'aged')/tag
     dest.mkdir(parents=True,exist_ok=True)
     for name in ['info.json','fasteners.csv','history.csv']:shutil.copyfile(path/name,dest/name)
-if __name__=='__main__':run(sys.argv[1])
+if __name__=='__main__':
+ import subprocess
+ run(sys.argv[1])
+ subprocess.run([sys.executable,'-m','scripts.finish426',sys.argv[1]],check=True)
