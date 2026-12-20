@@ -162,7 +162,8 @@ def colab(tmp, args, secret, ci, diagnostic=False):
             text=True,
         ).stdout
 
-    report("### Colab CPU\n\n|段階|有料残高 CU|消費 CU/h|稼働セッション数|\n|---|---:|---:|")
+    gpu = diagnostic == "gpu"
+    report("### Colab " + ("T4" if gpu else "CPU") + "\n\n|段階|有料残高 CU|消費 CU/h|稼働セッション数|\n|---|---:|---:|")
     stage = "ADC/usage"
     started = False
     try:
@@ -173,6 +174,8 @@ def colab(tmp, args, secret, ci, diagnostic=False):
             ("有料CU残高あり", "CU消費中", "既存セッションあり"),
             (balance and not prepaid, rate, active),
         ) if value]
+        if gpu and (not prepaid or balance < 2):
+            return "GPU requires at least 2 prepaid CU"
         if blocks:
             reason = "起動見送り（" + "、".join(blocks) + "）"
             if diagnostic:
@@ -186,17 +189,35 @@ def colab(tmp, args, secret, ci, diagnostic=False):
             package(tmp / "job.zip", args)
         stage = "CPU allocation"
         started = True
-        cmd("new", "-s", name, timeout=240)
+        cmd("new", "-s", name, *(["--gpu","T4"] if gpu else []), timeout=240)
         stage = "CPU usage check"
         for i in range(3):
             balance, rate, active = usage(env, f"起動後 {i+1}")
             if active > 1 or (not prepaid and (balance or rate)) or (rate and not balance):
                 return "Unexpected CU or concurrent assignment"
-            if active == 1:
+            if active == 1 and (not gpu or rate>0):
                 break
             time.sleep(3)
         else:
             return "CPU assignment not confirmed"
+        if gpu:
+            if rate<=0 or rate>5 or active!=1:
+                return "GPU usage not confirmed or above 5 CU/h"
+            stage = "GPU transfer"
+            cmd("upload", "-s", name, "scripts/d425_gpu.py", "content/d425_gpu.py")
+            cmd("upload", "-s", name, "D425-IP.npz", "content/D425-IP.npz")
+            stage = "GPU verification"
+            probe = tmp/"gpu.py"
+            probe.write_text("import os,sys\nos.chdir('/content')\nsys.path.insert(0,'/content')\nfrom d425_gpu import benchmark\nimport json\nprint('D425JSON'+json.dumps(benchmark('D425-IP.npz'))+'END425')\n")
+            output = cmd("exec","-s",name,"--timeout","150","-f",str(probe),timeout=180)
+            match = re.search(r"D425JSON(\{[^\n]+\})END425",output)
+            if not match:
+                return "GPU result missing"
+            data = json.loads(match.group(1))
+            data['revision'] = os.environ.get('GITHUB_SHA')
+            Path('gpu-result.json').write_text(json.dumps(data,indent=2))
+            report("\n### D425 GPU\n\n```json\n"+json.dumps(data,indent=2)+"\n```")
+            return None
         if diagnostic:
             stage = "CPU smoke"
             smoke = tmp / "smoke.py"
@@ -258,6 +279,13 @@ def colab(tmp, args, secret, ci, diagnostic=False):
 
 
 def main():
+    if sys.argv[1:] == ["--gpu425"]:
+        with tempfile.TemporaryDirectory() as tmp:
+            error = colab(Path(tmp), [], os.environ.pop("COLAB_ADC_JSON", ""), True, "gpu")
+        if error:
+            report(error)
+            raise SystemExit(1)
+        return
     if sys.argv[1:] == ["--diagnose"]:
         with tempfile.TemporaryDirectory() as tmp:
             mode = "smoke" if os.getenv("CPU_SMOKE") == "true" else True

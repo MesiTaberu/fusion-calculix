@@ -1,0 +1,38 @@
+name: D425 GPU fatigue
+on: workflow_dispatch
+permissions:
+  contents: read
+concurrency:
+  group: durability-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  benchmark:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment: colab-fem
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: |
+          curl -fsSL --retry 2 https://github.com/MesiTaberu/fusion-calculix/releases/download/d425-durability-01/D425-IP.npz -o D425-IP.npz
+          python -m pip install numpy pyyaml
+          python scripts/d425_gpu.py D425-IP.npz --cpu
+          python -m venv "$RUNNER_TEMP/cli"
+          "$RUNNER_TEMP/cli/bin/python" -m pip install google-colab-cli==0.8.1
+          mkdir -p "$RUNNER_TEMP/colab-only"
+          ln -s "$RUNNER_TEMP/cli/bin/colab" "$RUNNER_TEMP/colab-only/colab"
+          echo "$RUNNER_TEMP/colab-only" >> "$GITHUB_PATH"
+      - run: python -m scripts.dispatch --gpu425
+        env:
+          COLAB_ADC_JSON: ${{ secrets.COLAB_FREE_ADC_JSON || secrets.COLAB_ADC_JSON }}
+          COLAB_USE_PREPAID: ${{ vars.COLAB_USE_PREPAID }}
+      - uses: actions/upload-artifact@v6
+        with:
+          name: d425-gpu-${{ github.sha }}
+          path: gpu-result.json
+          if-no-files-found: error
