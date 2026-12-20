@@ -6,7 +6,7 @@ Actions の Colab diagnostic を main で手動実行する。通常は利用状
 
 colab-fem 環境に無料利用専用の既存の正規ADCを COLAB_FREE_ADC_JSON として登録できる。未設定時は COLAB_ADC_JSON を使用。選択した認証先の失敗時に別アカウントへ自動切替しない。利用制限回避に使わない。認証情報をチャットやリポジトリに貼り付けない。公開リポジトリのSummaryとログには残高、消費速度、稼働件数が表示される。
 
-[CLI 0.8.1](https://pypi.org/project/google-colab-cli/0.8.1/) のusageと同じADCクライアントで表示丸め前に判定する。有料CU残高・CU/h・稼働数が全てゼロの場合だけ起動。CPUと標準RAMの指定だけでCUの不消費は保証できない。起動後も残高と速度がゼロで稼働数が1のときだけ処理する。取得失敗時は安全側に停止する。残高は無料枠の残時間ではない。CLI内部APIのため更新時には診断を再実行する。
+[CLI 0.8.1](https://pypi.org/project/google-colab-cli/0.8.1/) のusageと同じADCクライアントで表示丸め前に判定する。既定は残高・消費速度・稼働数が全てゼロの場合だけ起動。colab-fem の環境変数 COLAB_USE_PREPAID が true の場合は保有済みCUを標準CPUで使用可能。追加購入、プラン変更、Cloud課金への切替を行わない。既存セッションまたは消費中のアカウントでは起動しない。CPUと標準RAMの指定だけでCUの不消費は保証できない。起動後は稼働1件を確認し、開始残高ゼロなら消費もゼロを要求する。取得失敗時は安全側に停止する。残高は無料枠の残時間ではない。CLI内部APIのため更新時には診断を再実行する。
 
 ## 事前確認
 
@@ -36,4 +36,4 @@ CLI既定のoauth2とADCは別の認証方式。自動経路には明示的にAD
 3. Actions の手動実行で backend=colab を選ぶ。CLI出力は資格情報漏れを避け表示しない。認証情報は一時ディレクトリに置き、権限600にして最後に削除する。送信ファイルはSTEP、parts.json、設定、基準集計、Pythonソースとrequirementsの許可リスト。Colabへの秘密情報転送はない。
 4. 出力のbackend.jsonで実行先を見る。ADCの期限切れ、失効、API拒否はusage段階の失敗として表示する。再ログインしてSecretを更新する。不要になった認証は `gcloud auth application-default revoke` とSecret削除で取り消す。
 
-`usage` で有料残高・使用率・稼働数がすべて丸め前にゼロの場合だけ `new -s` で標準CPU・標準RAMを要求し、upload → exec -f → download → stop の順で進む。無料割当の確定は実際の割当時だけ。実行中の例外ではfinallyで解放を試みる。ランナーの強制停止や接続断では、Google側のセッション管理画面で残存VMを終了する。既存の [対話型Notebook](../notebooks/colab_analysis.ipynb) は従来モデル用に保持する。
+`usage` で上記の起動条件を満たす場合だけ `new -s` で標準CPU・標準RAMを要求し、upload → exec -f → download → stop の順で進む。無料割当の確定は実際の割当時だけ。実行中の例外ではfinallyで解放を試みる。ランナーの強制停止や接続断では、Google側のセッション管理画面で残存VMを終了する。既存の [対話型Notebook](../notebooks/colab_analysis.ipynb) は従来モデル用に保持する。

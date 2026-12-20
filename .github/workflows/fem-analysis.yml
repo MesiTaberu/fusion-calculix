@@ -106,6 +106,7 @@ jobs:
             fem-v3-${{ runner.os }}-
       - name: Run solver
         env:
+          COLAB_USE_PREPAID: ${{ vars.COLAB_USE_PREPAID }}
           COLAB_ADC_JSON: ${{ steps.plan.outputs.backend == 'colab' && (secrets.COLAB_FREE_ADC_JSON || secrets.COLAB_ADC_JSON) || '' }}
         run: python -m scripts.dispatch --ci
       - name: Limit runner cache

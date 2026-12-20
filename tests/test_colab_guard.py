@@ -17,6 +17,8 @@ def test_invalid_usage(value):
 
 
 @pytest.mark.parametrize("initial,after,expected", [
+    ([400.27,0,0], [400.26,0.1,1], ["new","exec","stop"]),
+    ([400.27,0,0], [400.26,0.1,2], ["new","stop"]),
     ([400.27,0,0], None, []), ([0.0001,0,0], None, []),
     ([0,0.0001,0], None, []), ([0,0,1], None, []),
     ([0,0,0], [0,0.01,1], ["new","stop"]),
@@ -29,9 +31,10 @@ def test_cpu_gate(tmp_path, monkeypatch, capsys, initial, after, expected):
     summary = tmp_path / "summary"
     monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(summary))
     calls = []
+    monkeypatch.setenv("COLAB_USE_PREPAID", "true" if after else "false")
 
     def cli(args, **kw):
-        assert not {"--gpu","--tpu","--high-mem"}.intersection(args)
+        assert not {"--gpu","--tpu","--high-mem","pay"}.intersection(args)
         if "scripts/colab_usage.py" in args:
             value = initial if not calls else ([0,0,0] if calls[-1]=="stop" else after)
             output = json.dumps(value)

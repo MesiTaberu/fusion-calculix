@@ -167,9 +167,11 @@ def colab(tmp, args, secret, ci, diagnostic=False):
     started = False
     try:
         balance, rate, active = usage(env, "開始前")
+        initial = balance
+        prepaid = env.get("COLAB_USE_PREPAID") == "true" and initial > 0
         blocks = [label for label, value in zip(
             ("有料CU残高あり", "CU消費中", "既存セッションあり"),
-            (balance, rate, active),
+            (balance and not prepaid, rate, active),
         ) if value]
         if blocks:
             reason = "起動見送り（" + "、".join(blocks) + "）"
@@ -178,7 +180,7 @@ def colab(tmp, args, secret, ci, diagnostic=False):
                 return None
             return reason
         if diagnostic is True:
-            report("\n無料CPUの事前条件を満たしました。割当可否は未確認です。")
+            report("\n標準CPUの事前条件を満たしました。割当可否は未確認です。")
             return None
         if not diagnostic:
             package(tmp / "job.zip", args)
@@ -188,7 +190,7 @@ def colab(tmp, args, secret, ci, diagnostic=False):
         stage = "CPU usage check"
         for i in range(3):
             balance, rate, active = usage(env, f"起動後 {i+1}")
-            if balance or rate or active > 1:
+            if active > 1 or (not prepaid and (balance or rate)) or (rate and not balance):
                 return "Unexpected CU or concurrent assignment"
             if active == 1:
                 break
@@ -236,8 +238,14 @@ def colab(tmp, args, secret, ci, diagnostic=False):
             else:
                 try:
                     report("\n|段階|有料残高 CU|消費 CU/h|稼働セッション数|\n|---|---:|---:|---:|")
-                    if any(usage(env, "停止後")):
-                        report("\n⚠️ 停止後も残高・消費・稼働のいずれかが非ゼロです。")
+                    for i in range(4):
+                        final, rate, active = usage(env, f"停止後 {i+1}")
+                        if not rate and not active:
+                            break
+                        time.sleep(3)
+                    if rate or active:
+                        report("\n⚠️ 停止後も消費または稼働が残っています。")
+                    report(f"\nアカウント残高差（開始前−停止後） {initial-final:.6f} CU。反映遅延の可能性あり。")
                 except (subprocess.SubprocessError, OSError, ValueError):
                     report("\n停止後の使用状況は取得できませんでした。")
 
