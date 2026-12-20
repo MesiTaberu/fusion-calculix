@@ -162,7 +162,7 @@ def colab(tmp, args, secret, ci, diagnostic=False):
             text=True,
         ).stdout
 
-    gpu = diagnostic == "gpu"
+    gpu = diagnostic in ("gpu","d426")
     report("### Colab " + ("T4" if gpu else "CPU") + "\n\n|段階|有料残高 CU|消費 CU/h|稼働セッション数|\n|---|---:|---:|")
     stage = "ADC/usage"
     started = False
@@ -204,11 +204,17 @@ def colab(tmp, args, secret, ci, diagnostic=False):
             if rate<=0 or rate>5 or active!=1:
                 return "GPU usage not confirmed or above 5 CU/h"
             stage = "GPU transfer"
-            cmd("upload", "-s", name, "scripts/d425_gpu.py", "content/d425_gpu.py")
-            cmd("upload", "-s", name, "D425-IP.npz", "content/D425-IP.npz")
-            stage = "GPU verification"
-            probe = tmp/"gpu.py"
-            probe.write_text("import os,sys\nos.chdir('/content')\nsys.path.insert(0,'/content')\nfrom d425_gpu import benchmark\nimport json\nprint('D425JSON'+json.dumps(benchmark('D425-IP.npz'))+'END425')\n")
+            if diagnostic == "d426":
+                cmd("upload","-s",name,"scripts/d426.py","content/d426.py")
+                probe=tmp/"run426.py"
+                probe.write_text("import sys,json\nsys.path.insert(0,'/content')\nfrom d426 import study\nprint('D425JSON'+json.dumps(study())+'END425')\n")
+                stage="GPU solver"
+            else:
+                cmd("upload", "-s", name, "scripts/d425_gpu.py", "content/d425_gpu.py")
+                cmd("upload", "-s", name, "D425-IP.npz", "content/D425-IP.npz")
+                stage = "GPU verification"
+                probe = tmp/"gpu.py"
+                probe.write_text("import os,sys\nos.chdir('/content')\nsys.path.insert(0,'/content')\nfrom d425_gpu import benchmark\nimport json\nprint('D425JSON'+json.dumps(benchmark('D425-IP.npz'))+'END425')\n")
             output = cmd("exec","-s",name,"--timeout","150","-f",str(probe),timeout=180)
             match = re.search(r"D425JSON(\{[^\n]+\})END425",output)
             if not match:
@@ -279,9 +285,9 @@ def colab(tmp, args, secret, ci, diagnostic=False):
 
 
 def main():
-    if sys.argv[1:] == ["--gpu425"]:
+    if sys.argv[1:] in (["--gpu425"],["--gpu426"]):
         with tempfile.TemporaryDirectory() as tmp:
-            error = colab(Path(tmp), [], os.environ.pop("COLAB_ADC_JSON", ""), True, "gpu")
+            error = colab(Path(tmp), [], os.environ.pop("COLAB_ADC_JSON", ""), True, "d426" if sys.argv[1]=="--gpu426" else "gpu")
         if error:
             report(error)
             raise SystemExit(1)
