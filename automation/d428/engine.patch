@@ -1,0 +1,80 @@
+diff --git a/src/accelerated426.py b/src/accelerated426.py
+index 5e17587..6e4bc93 100644
+--- a/src/accelerated426.py
++++ b/src/accelerated426.py
+@@ -47,7 +47,7 @@ def solve(b,level,stage,case='LC04',pre=100.,law='force_N',prev=None,large=False
+  m=np.load(f/'split.npz')
+  x,e,p,names=[m[k] for k in ['x','e','p','names']]
+  slots=pd.read_csv(f/'slots.csv')
+- assert len(slots)==48 and slots.offset.max()<1.e-6
++ assert 32<=len(slots)<=96 and slots.offset.max()<1.e-6
+  cp=pd.read_csv(f/'patches.csv')
+  ns=slots[['nx','ny','nz']].values
+  nc=cp[['nx','ny','nz']].values
+@@ -56,7 +56,7 @@ def solve(b,level,stage,case='LC04',pre=100.,law='force_N',prev=None,large=False
+  contacts=np.array((f/'contacts.inp').read_text().splitlines()).reshape(-1,5)
+  con=(f/'connections.inp').read_text().splitlines()
+  axrows=[i+1 for i,l in enumerate(con) if l=='1,1' and con[i-1].startswith('*SPRING')]
+- assert len(axrows)==48
++ assert len(axrows)==len(slots)
+  loads=(f/'loadcases.inp').read_text().split('*CLOAD,OP=NEW')[1].split('*INCLUDE')[0]
+  applied=np.zeros_like(x)
+  if stage.startswith('LC'):
+@@ -78,7 +78,7 @@ def solve(b,level,stage,case='LC04',pre=100.,law='force_N',prev=None,large=False
+     v=np.array([np.array(w)@u[ids] for ids,w in refs])
+     return v[::2]-v[1::2]
+  def normal(u):return ((u[cp.I]-u[cp.J])*nc).sum(1)
+- short=pre/(spring(np.zeros(48),rubber,law) if law else np.full(48,2000.))
++ short=pre/(spring(np.zeros(len(slots)),rubber,law) if law else np.full(len(slots),2000.))
+  def seat_k(du,ka):
+     axial=(du*ns).sum(1)
+     slip=np.linalg.norm(du-axial[:,None]*ns,axis=1)
+@@ -91,7 +91,7 @@ def solve(b,level,stage,case='LC04',pre=100.,law='force_N',prev=None,large=False
+  prev_delta=None
+  for it in range(100):
+     ext=(relative(u)*ns).sum(1)+short
+-    ka=spring(ext,rubber,law) if law else np.full(48,2000.)
++    ka=spring(ext,rubber,law) if law else np.full(len(slots),2000.)
+     kt=seat_k(relative(u),ka)[0] if seat else np.full(len(slots),1000.)
+     if old is not None and relax<1:kt=relax*kt+(1-relax)*old
+     if it>=5 and it%3==2 and prev_delta is not None:
+@@ -140,7 +140,7 @@ def solve(b,level,stage,case='LC04',pre=100.,law='force_N',prev=None,large=False
+         diff=clamp-(ka*(dx+short)).mean()
+         if abs(diff)>.002:
+             pre+=diff*1.48
+-            short=pre/spring(np.zeros(48),rubber,law)
++            short=pre/spring(np.zeros(len(slots)),rubber,law)
+     if violation<1.e-6 and err<.01 and it%3!=2 and (not clamp or abs(diff)<=.002):break
+     active=np.where(abs(opening)<1e-7,active,opening<0)
+  else:raise RuntimeError('contact iteration limit')
+diff --git a/src/connect.py b/src/connect.py
+index e22d23d..46c132d 100644
+--- a/src/connect.py
++++ b/src/connect.py
+@@ -128,11 +128,12 @@ def build(level="coarse", case="LC04", stiff=False):
+             return
+         # distributed footprint, one fastener per row. CAD 35 x 30 has no drilled holes.
+         used = set()
+-        for row, q in enumerate(opts["stations"]):
++        pattern = opts.get("patterns", {}).get(names[i], opts)
++        for row, q in enumerate(pattern["stations"]):
+             center = (
+                 anchor
+                 + q * along
+-                + np.array([0, opts.get("offsets", [0] * len(stations))[row], 0])
++                + np.array([0, pattern.get("offsets", [0] * len(stations))[row], 0])
+             )
+             dist = np.linalg.norm(x[ids] - center, axis=1)
+             sel = [ids[v] for v in np.argsort(dist) if ids[v] not in used][
+diff --git a/src/interfaces.py b/src/interfaces.py
+index 9dec47e..a741372 100644
+--- a/src/interfaces.py
++++ b/src/interfaces.py
+@@ -19,6 +19,7 @@ def interfaces(x, e, p, names, geo):
+         d = -1 if up else 1
+         j = 0 if up else 1
+         a = np.deg2rad(geo.get("tilt_deg", 10))
++        t = geo["plate"].get("thicknesses",{}).get(n,geo["plate"]["t"])
+         X = coords[n]
+         z = zs[j]
+         y = (X[:, 1].min() + X[:, 1].max()) / 2
