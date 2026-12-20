@@ -1,0 +1,42 @@
+name: D428 compact results
+on:
+  push:
+    branches: [codex/d428-variable]
+    paths: ['verification/collect.ids']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  summarize:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          ref: ea887129ce456007af5edaf59225b005dccf0d0e
+          path: .femcache/engine
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libglu1-mesa libgl1 libegl1
+          pip install -q -r .femcache/engine/requirements.txt ezdxf pymoo
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p .femcache/artifacts
+          for id in $(cat verification/collect.ids); do
+            [[ "$id" =~ ^[0-9]+$ ]] || exit 1
+            gh run download "$id" -D .femcache/artifacts || echo "No available artifacts for $id"
+          done
+          for d in .femcache/artifacts/*; do touch "$d/retrieved"; done
+          python -m automation.d428.compact
+      - uses: actions/upload-artifact@v6
+        with:
+          name: compact
+          path: compact
+          retention-days: 5
