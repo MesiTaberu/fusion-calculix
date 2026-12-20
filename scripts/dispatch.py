@@ -1,5 +1,6 @@
 """Select local, standard Actions or ephemeral Colab CPU without exposing auth to jobs."""
 
+from scripts.colab_guard import report, usage
 import argparse, json, os, platform, re, shutil, subprocess, sys, tempfile, time, uuid, zipfile
 from pathlib import Path
 
@@ -123,7 +124,7 @@ def package(dest, args):
         )
 
 
-def colab(tmp, args, secret, ci):
+def colab(tmp, args, secret, ci, diagnostic=False):
     if not shutil.which("colab") or platform.system() not in ("Linux", "Darwin"):
         return "CLI unavailable on this host"
     env = os.environ.copy()
@@ -161,15 +162,16 @@ def colab(tmp, args, secret, ci):
             text=True,
         ).stdout
 
-    package(tmp / "job.zip", args)
+    report("### Colab CPU\n\n|段階|有料残高 CU|消費 CU/h|稼働セッション数|\n|---|---:|---:|")
     stage = "ADC/usage"
     started = False
     try:
-        usage = cmd("usage")
-        if not re.search(
-            r"Current balance: 0\.00 compute units", usage
-        ) or not re.search(r"Usage rate: 0\.00/hr", usage):
-            return "zero paid balance and usage could not be confirmed"
+        balance, rate, active = usage(env, "開始前")
+        if diagnostic:
+            return None
+        if balance or rate or active:
+            return "Colab skipped: nonzero CU balance, usage or assignments"
+        package(tmp / "job.zip", args)
         stage = "CPU allocation"
         started = True
         cmd("new", "-s", name, timeout=240)
@@ -205,6 +207,11 @@ def colab(tmp, args, secret, ci):
 
 
 def main():
+    if sys.argv[1:] == ["--diagnose"]:
+        with tempfile.TemporaryDirectory() as tmp:
+            error = colab(Path(tmp), [], os.environ.pop("COLAB_ADC_JSON", ""), True, True)
+        report("\n" + (error or "取得成功。ランタイムの起動なし。"))
+        raise SystemExit(int(bool(error)))
     cfg = request()
     if not cfg:
         return

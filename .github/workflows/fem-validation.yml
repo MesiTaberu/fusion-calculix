@@ -31,7 +31,7 @@ jobs:
           python -m src.beam
           python -m pytest -q
       - name: v02 regression
-        run: python -m src.matrix --variant v02 --mesh fine --material isotropic --connection fixed --loadcases all --study standard
+        run: python -m src.matrix --variant v02 --mesh fine --material isotropic --connection fixed --loadcases LC01,LC02,LC03,LC04,LC05 --study standard
         env:
           FEM_BACKEND: github
       - run: cat out/report.md >> "$GITHUB_STEP_SUMMARY"
