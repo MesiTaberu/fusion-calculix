@@ -1,0 +1,54 @@
+mesh: A
+material: orthotropic
+preload_N: 100
+retained:
+- 1
+- 0.3
+permanent_N: 100
+diameter_mm: 100
+loads:
+- front1000
+- LC11
+design:
+  Upper:
+    profile:
+    - 105
+    - 31
+    - 26.9
+    - 22.9
+    - 12.6
+    t: 6.0
+    ri: 6.5
+    front: 78
+    rear: 75
+    diameter: 6
+    xy:
+    - - 20.0
+      - 13.5
+    - - 20.0
+      - -13.0
+    - - 53.5
+      - 14.5
+    - - 55.5
+      - -13.5
+  Lower:
+    profile:
+    - 77
+    - 30
+    - 29.2
+    - 23.2
+    - 8.5
+    t: 4.5
+    ri: 6.0
+    front: 87
+    rear: 90
+    diameter: 6
+    xy:
+    - - 26.5
+      - 12.5
+    - - 31.5
+      - -13.0
+    - - 50.5
+      - 12.0
+    - - 59.0
+      - -8.5
