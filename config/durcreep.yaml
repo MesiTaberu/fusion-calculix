@@ -1,0 +1,15 @@
+permanent_N: 100
+test_N: 1000
+preload_N: 100
+days: [0,1,7,30,365,1825,3650,7300]
+tau_days: [14,365,3650]
+weights: [0.15,0.35,0.5]
+scenarios:
+  dry: {visco: 0.55, ms: 0.05, delta_MC_pp: 1, shortening_10y: 0.7}
+  indoor: {visco: 0.75, ms: 0.25, delta_MC_pp: 3, shortening_10y: 0.30}
+  humid: {visco: 1.00, ms: 0.6, delta_MC_pp: 5, shortening_10y: 0.15}
+references:
+  wood: https://research.fs.usda.gov/download/treesearch/37427.pdf
+  bolt: https://doi.org/10.1007/s10086-008-0985-1
+confidence: low
+source_type: assumed_scenarios

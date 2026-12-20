@@ -47,17 +47,16 @@ def test_release_on_failure(monkeypatch, tmp_path):
 
     def cli(args, **kw):
         calls.append(args)
-        if "usage" in args:
-            return subprocess.CompletedProcess(
-                args, 0, "Current balance: 0.00 compute units\nUsage rate: 0.00/hr"
-            )
+        if "scripts/colab_usage.py" in args:
+            active = int(any("new" in a for a in calls) and not any("stop" in a for a in calls))
+            return subprocess.CompletedProcess(args, 0, json.dumps([0, 0, active]))
         if "exec" in args:
             raise subprocess.TimeoutExpired(args, 1)
         return subprocess.CompletedProcess(args, 0, "")
 
     monkeypatch.setattr(d.subprocess, "run", cli)
     assert "solve" in d.colab(tmp_path, [], "", False)
-    assert "stop" in calls[-1]
+    assert "stop" in calls[-2]
     assert all("--gpu" not in args and "--high-mem" not in args for args in calls)
     with zipfile.ZipFile(tmp_path / "job.zip") as z:
         assert "src/mesh.py" in z.namelist()

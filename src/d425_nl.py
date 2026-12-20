@@ -32,11 +32,12 @@ def spring(displacement,rubber,law):
  if law=="tension":k[displacement<0]=1.e-5
  return k
 
-def solve(b,level,stage,case='LC04',pre=100.,law='force_N',prev=None,large=False,gap=0.,seat=False):
+def solve(b,level,stage,case='LC04',pre=100.,law='force_N',prev=None,large=False,gap=0.,seat=False,durability=None):
  start=time.monotonic()
  work=b/'results/fine/joint'/case
  tag=f'{level}_{stage}'
  code=key([sha(__file__),sha(curve),b.name,stage,case,pre,law,large,gap,seat,prev.name if prev else None])
+ if durability is not None:code=key([code,durability,sha(ROOT/'src/durability.py'),level])
  f=CACHE/'d425'/code
  f.mkdir(parents=True,exist_ok=True)
  if (f/'info.json').exists():
@@ -62,6 +63,9 @@ def solve(b,level,stage,case='LC04',pre=100.,law='force_N',prev=None,large=False
     for line in loads.strip().splitlines():
         j,k,v=line.split(',')
         applied[int(j)-1,int(k)-1]+=float(v)
+ if durability is not None:
+    from .durability import vertical
+    applied=vertical(m,durability)
  grav=stage not in ['tighten','equilibrium']
  initgap=np.where(cp.label.str.startswith(('Lower','Upper')),gap,0.)
  kc=cp.area.values*20.
@@ -82,10 +86,14 @@ def solve(b,level,stage,case='LC04',pre=100.,law='force_N',prev=None,large=False
     return np.clip(force/np.maximum(slip,1.e-12),1.e-5,1000.),slip
  history=[]
  outputs=(work/'outputs.inp').read_text()
- for it in range(32):
+ relax=0.45 if pre<10 and seat else 1.
+ old=None
+ for it in range(90 if relax<1 else 32):
     ext=(relative(u)*ns).sum(1)+short
     ka=spring(ext,rubber,law) if law else np.full(48,2000.)
     kt=seat_k(relative(u),ka)[0] if seat else np.full(len(slots),1000.)
+    if old is not None and relax<1:kt=relax*kt+(1-relax)*old
+    old=kt.copy()
     for i,k in zip(axrows,kt):
         assert con[i+4]=='2,2' and con[i+9]=='3,3'
         con[i+5]=con[i+10]=f'{k:.10f}'
@@ -130,6 +138,8 @@ def solve(b,level,stage,case='LC04',pre=100.,law='force_N',prev=None,large=False
  slots['kt']=kt
  slots['slip_mm']=slip
  slots['shear']=kt*np.linalg.norm(du-dx[:,None]*ns,axis=1)
+ if durability is not None:
+    slots[['tx','ty','tz']]=kt[:,None]*(du-dx[:,None]*ns)
  slots.to_csv(f/'fasteners.csv',index=False)
  cp['pressure']=pressure
  cp['gap']=opening
@@ -142,7 +152,7 @@ def solve(b,level,stage,case='LC04',pre=100.,law='force_N',prev=None,large=False
  rho=library()
  mass=vol*np.array([rho[a]['rho']['value'] for a in ['Oak','Rubber','Rubber','Rubber']+['Steel']*8])[p]
  gb=-9810*grav*np.bincount(e.ravel(),weights=(mass[:,None]*np.array([-.05]*4+[.2]*6)).ravel(),minlength=len(x))
- floor=np.where(x[:,2]<150.00001)[0]
+ floor=np.where(x[:,2]<x[:,2].min()+1.e-5)[0]
  reaction=RF[:,1:].copy()
  reaction[:,2]-=gb
  bal=applied.copy()
@@ -151,7 +161,7 @@ def solve(b,level,stage,case='LC04',pre=100.,law='force_N',prev=None,large=False
  energy=vol@H[:,2].reshape(-1,4).mean(1)
  workext=(u*F).sum()+gb@u[:,2]
  internal=2*energy+np.sum(active*kc*normal(u)**2)+np.sum(ka*dx**2+slots.shear**2/kt)
- top=x[:,2]>849.99999
+ top=x[:,2]>x[:,2].max()-1.e-5
  check=list(frd(f/'main.frd',len(x)))[-1]
  data=dict(tag=tag,job=b.name,hash=code,case=case,preload_setting=pre,law=law,seat_cap=seat,NLGEOM=large,gap=gap,
     nodes=len(x),dof=x.size,elements=len(e),minJ=J.min(),mass_kg=mass.sum()*1000,uz=abs(u[top,2]).max(),center=center(x,e[p==0],u),umax=np.linalg.norm(u,axis=1).max(),

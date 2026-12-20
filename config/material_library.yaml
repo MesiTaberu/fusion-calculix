@@ -314,3 +314,9 @@ Steel:
     confidence: nominal
     lower_bound: 245
     upper_bound: 245
+
+durability_sources:
+  Steel: dursteel.yaml
+  wood: durwood.yaml
+  creep: durcreep.yaml
+  joint: durjoint.yaml

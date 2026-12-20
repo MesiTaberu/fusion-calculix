@@ -1,5 +1,13 @@
 # Google Colab CLI の初期設定
 
+## Actions での診断
+
+Actions の Colab diagnostic を main で手動実行する。通常は利用状況の取得のみ。cpu_smoke を選ぶと事前判定を通った場合だけ標準RAMのCPUを作り、短い加算テスト後に停止する。診断成功は割当成功を意味しない。Job Summary の起動見送り、CPU演算成功、停止後の行を確認する。
+
+colab-fem 環境に無料利用専用の既存の正規ADCを COLAB_FREE_ADC_JSON として登録できる。未設定時は COLAB_ADC_JSON を使用。選択した認証先の失敗時に別アカウントへ自動切替しない。利用制限回避に使わない。認証情報をチャットやリポジトリに貼り付けない。公開リポジトリのSummaryとログには残高、消費速度、稼働件数が表示される。
+
+[CLI 0.8.1](https://pypi.org/project/google-colab-cli/0.8.1/) のusageと同じADCクライアントで表示丸め前に判定する。既定は残高・消費速度・稼働数が全てゼロの場合だけ起動。colab-fem の環境変数 COLAB_USE_PREPAID が true の場合は保有済みCUを標準CPUで使用可能。追加購入、プラン変更、Cloud課金への切替を行わない。既存セッションまたは消費中のアカウントでは起動しない。CPUと標準RAMの指定だけでCUの不消費は保証できない。起動後は稼働1件を確認し、開始残高ゼロなら消費もゼロを要求する。取得失敗時は安全側に停止する。残高は無料枠の残時間ではない。CLI内部APIのため更新時には診断を再実行する。
+
 ## 事前確認
 
 [公式CLI](https://github.com/googlecolab/google-colab-cli) と [Googleの導入記事](https://developers.googleblog.com/introducing-the-google-colab-cli/) を確認した。公式対応OSはLinuxとmacOS。WindowsではWSL2 Ubuntu等のLinux環境を使う。このPCの隔離環境でPyPI版 google-colab-cli 0.8.1を導入し、`colab version` とヘルプを確認した。`colab --auth adc usage` は有効なADCを確認できず、CLIでの実VM割当、課金有無、遠隔の実計算と回収は未検証。以前のブラウザ版ColabのCPU試験はCLIの認証を保証しない。
@@ -28,4 +36,4 @@ CLI既定のoauth2とADCは別の認証方式。自動経路には明示的にAD
 3. Actions の手動実行で backend=colab を選ぶ。CLI出力は資格情報漏れを避け表示しない。認証情報は一時ディレクトリに置き、権限600にして最後に削除する。送信ファイルはSTEP、parts.json、設定、基準集計、Pythonソースとrequirementsの許可リスト。Colabへの秘密情報転送はない。
 4. 出力のbackend.jsonで実行先を見る。ADCの期限切れ、失効、API拒否はusage段階の失敗として表示する。再ログインしてSecretを更新する。不要になった認証は `gcloud auth application-default revoke` とSecret削除で取り消す。
 
-`usage` で有料残高と使用率がともに表示上ゼロの場合だけ `new -s` で標準CPU・標準RAMを要求し、upload → exec -f → download → stop の順で進む。無料割当の確定は実際の割当時だけ。実行中の例外ではfinallyで解放を試みる。ランナーの強制停止や接続断では、Google側のセッション管理画面で残存VMを終了する。既存の [対話型Notebook](../notebooks/colab_analysis.ipynb) は従来モデル用に保持する。
+`usage` で上記の起動条件を満たす場合だけ `new -s` で標準CPU・標準RAMを要求し、upload → exec -f → download → stop の順で進む。無料割当の確定は実際の割当時だけ。実行中の例外ではfinallyで解放を試みる。ランナーの強制停止や接続断では、Google側のセッション管理画面で残存VMを終了する。既存の [対話型Notebook](../notebooks/colab_analysis.ipynb) は従来モデル用に保持する。

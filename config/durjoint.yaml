@@ -1,0 +1,23 @@
+metal:
+  d_mm: 5
+  pitch_mm: 0.8
+  delta_sigma_MPa: 50
+  N_ref: 2000000
+  m: 3
+  scope: "EN 1993-1-9:2005 §7, table 8.1 detail 14; bolt nominal tensile stress including bending. Extended slope for sensitivity only."
+  url: https://www.phd.eng.br/wp-content/uploads/2015/12/en.1993.1.9.2005-1.pdf#page=22
+  confidence: low
+  measured_on_product: false
+  lever_mm: [0, 3, 6]
+insert:
+  url: https://link.springer.com/article/10.1007/s00107-026-02444-y
+  scope: "Cyclic timber screw withdrawal experiments, not threaded inserts. No transfer of S-N coefficients."
+  measured_on_product: false
+  stiffness_fraction: [1, 0.8, 0.5]
+  friction: [0.10, 0.25, 0.45]
+  confidence: scenario only
+independent:
+  300: [10000,100000]
+  500: [50000]
+  1000: [10000]
+daily: {center300: 10, front500: 2, uniform300: 1, offset300: 1, LC11: 1, center1000: 0.1}

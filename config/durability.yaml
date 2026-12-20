@@ -1,0 +1,11 @@
+permanent_N: 100
+preload_N: 100
+trials: [[300,10000],[300,100000],[500,50000],[1000,10000]]
+daily: {center300: 10, front500: 2, uniform300: 1, offset300: 1, LC11: 1, center1000: 0.1}
+years: 10
+days: 365
+offset_fraction: 0.5
+diameter: 100
+combined_uniform: 0.4444444444444444
+
+corner_inset_flat_mm: 60

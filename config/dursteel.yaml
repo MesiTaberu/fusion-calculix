@@ -1,0 +1,24 @@
+species: SS400
+units: MPa
+ultimate: 400
+yield: 245
+strength_source: https://webdesk.jsa.or.jp/pdf/errata/jis_b_08201_000_000_2013_cor_1_201611_j_ch.pdf
+strength_basis: specified minimum for 6 mm, not a mill certificate
+sn:
+  reference: D.N. Tien et al., Journal of Machine Engineering 25(4), 134-143, 2025
+  url: https://jmacheng.not.pl/pdf-214078-133125?filename=Investigation-of-the-Fati.pdf
+  method: fully reversed bending, CNC machined ground cylindrical specimens
+  R: -1
+  log10_C: 26.05
+  exponent: 8.43
+  confidence: low for formed sheet
+  amplitude_range: [181.3,249.9]
+  cycles_range: [657000,10000000]
+  check_points: [[249.9,657000],[215.7,2090000],[197.6,4620000],[181.3,10000000]]
+component:
+  nominal: 0.55
+  sensitivity: [0.35,0.55,0.8,1.0]
+  basis: assumed net fatigue strength retention for forming, finish and size; no extra geometric Kt
+  confidence: uncalibrated
+  mean_rule: modified Goodman with positive maximum principal mean stress
+  beyond_data: mathematical continuation only, no claim of infinite life

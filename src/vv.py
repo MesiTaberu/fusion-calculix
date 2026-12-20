@@ -36,10 +36,11 @@ FACTORS = {
 
 def center(x, e, u):
     t, _ = skin(e, np.zeros(len(e)))
-    t = t[x[t, 2].min(1) > 849.9999]
+    t = t[x[t, 2].min(1) > x[:, 2].max()-1e-4]
+    mid=(x[t,:2].min((0,1))+x[t,:2].max((0,1)))/2
     a = x[t[:, :3], :2]
     q = np.linalg.solve(
-        (a[:, 1:] - a[:, :1]).transpose(0, 2, 1), ([0, -225] - a[:, 0])[..., None]
+        (a[:, 1:] - a[:, :1]).transpose(0, 2, 1), (mid - a[:, 0])[..., None]
     )[:, :, 0]
     l = np.c_[1 - q.sum(1), q]
     i = l.min(1).argmax()

@@ -1,0 +1,28 @@
+unit: MPa
+modes: [L_t, R_t, T_t, L_c, R_c, T_c, LR, LT, RT]
+# Perpendicular and longitudinal shear results do not distinguish R from T.
+Oak:
+  species: Quercus alba
+  moisture_pct: 12
+  source: https://research.fs.usda.gov/download/treesearch/7149.pdf#page=6
+  type: USDA clear wood average, transverse compression proportional limit
+  confidence: low for finished panel
+  strengths: [null, 5.5, 5.5, 51.3, 7.4, 7.4, 13.8, 13.8, null]
+Rubber:
+  species: Hevea brasiliensis
+  source: https://repositorio.unesp.br/server/api/core/bitstreams/f33ca13f-2bec-49e6-af44-931e315c12ed/content
+  type: Table 5 clone characteristic strengths, componentwise lower of two clones
+  confidence: low for actual bondlines, clone unknown
+  GT1: [48.28, 2.98, 2.98, 49.63, 10.14, 10.14, 7.89, 7.89, null]
+  RRIM600: [49.64, 3.22, 3.22, 41.90, 8.18, 8.18, 7.72, 7.72, null]
+  strengths: [48.28, 2.98, 2.98, 41.90, 8.18, 8.18, 7.72, 7.72, null]
+cyclic:
+  source: https://research.fs.usda.gov/treesearch/download/37427.pdf
+  type: USDA Table 5-17, not species-specific
+  moisture_pct: [12, 15]
+  columns: [R, Hz, peak_fraction, approximate_cycles]
+  parallel_tension_clear: [0.1, 15, 0.5, 30000000]
+  parallel_compression_clear: [0.1, 40, 0.75, 3500000]
+  parallel_shear_glulam: [0.1, 15, 0.45, 30000000]
+  assumed_peak_fractions: [0.30, 0.45, 0.60]
+  assumed_strength_scales: [0.7, 1.0, 1.3]
