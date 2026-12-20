@@ -1,3 +1,4 @@
+# D428 vertical comparison, same external load for each design
 mesh: A
 material: orthotropic
 preload_N: 100

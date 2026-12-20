@@ -1,6 +1,7 @@
 import json,os,re,subprocess
 from pathlib import Path
 if os.environ['GITHUB_EVENT_NAME']=='push':
+    if not os.environ['BEFORE'].strip('0'):os.environ['BEFORE']=subprocess.check_output(['git','hash-object','-t','tree','--stdin'],input=b'').decode().strip()
     raw=subprocess.check_output(['git','diff','--name-only','-z',os.environ['BEFORE'],'HEAD','--','trials/']).decode()
     names=sorted({p.split('/')[1] for p in raw.split('\0') if p and Path(*p.split('/')[:2]).exists()})
 else:names=[os.environ['NAME']]
