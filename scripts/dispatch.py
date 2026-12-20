@@ -209,7 +209,7 @@ def colab(tmp, args, secret, ci, diagnostic=False):
         stage = "transfer"
         cmd("upload", "-s", name, str(tmp / "job.zip"), "content/fem.zip")
         stage = "solve"
-        cmd(
+        response = cmd(
             "exec",
             "-s",
             name,
@@ -219,6 +219,10 @@ def colab(tmp, args, secret, ci, diagnostic=False):
             "scripts/colab_job.py",
             timeout=3900,
         )
+        for step in ("extract", "apt_update", "apt_install", "pip", "matrix", "archive"):
+            if "FEM_ERROR_" + step in response:
+                kind = re.search(r"FEM_KIND_(ModuleNotFound|Import|FileNotFound|Runtime|Type|Attribute|Key|Value|Permission|OS|Assertion)Error", response)
+                return "Colab failed at " + step + (" / " + kind[1] + "Error" if kind else "")
         stage = "retrieve"
         output = tmp / "report.zip"
         cmd("download", "-s", name, "content/report.zip", str(output), timeout=300)
