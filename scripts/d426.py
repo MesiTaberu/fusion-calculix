@@ -131,10 +131,14 @@ def simulate(xp,rows,ref=3,scale=1.):
     ans=xp.stack(out,1)
     return ans if xp is np else xp.asnumpy(ans)
 
+def xp_safe(v):
+    # Zero baseline for unscored opening or edge reaction is permissible.
+    return np.where(v==0,1.,v)
+
 def rank(x):
     # equal importance of two clamp states; compare worst response over four loads
     v=x.reshape(len(x),2,5,9)[:,:,1:,:].max(2)
-    return ((v/v[:1])@np.array([.2,.1,.1,.2,.1,0,.1,.2,0])).mean(1)
+    return ((v/xp_safe(v[:1]))@np.array([.2,.1,.1,.2,.1,0,.1,.2,0])).mean(1)
 
 def study():
     import cupy as cp
@@ -163,4 +167,14 @@ def study():
         result=simulate(cp,pair,level)
         np.testing.assert_allclose(result,simulate(np,pair,level),rtol=2e-5,atol=1e-6)
         results[str(level)]=result[:,[3,8],:].round(7).tolist()
+    for gap in [0.02,0.05,0.10]:
+        search=rows[(rows[:,5]==gap)].copy()
+        comp=np.vstack((rows[:1],search))
+        comp[0,5]=gap
+        values=simulate(cp,comp,10)
+        test=simulate(np,comp,10)
+        np.testing.assert_allclose(values,test,rtol=2e-5,atol=1e-6)
+        sc=rank(values)
+        idx=int(sc.argmin())
+        results['gap'+str(gap)]=dict(geometry=comp[idx].tolist(),score=sc[idx],shear=values[[0,idx],8,1].tolist())
     return results
