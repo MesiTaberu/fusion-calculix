@@ -1,0 +1,21 @@
+{
+  "input_sha256": "9c753ea899d307ee8c87fb7fd07df8b256d69187e046b9c8aebabef441f6d445",
+  "points": 404112,
+  "numpy": "2.4.6",
+  "cpu": {
+    "first": 0.08669062699999586,
+    "seconds": 0.08536136199998623,
+    "max_damage": 2.411401875605804e-10,
+    "max_error_MPa": 1.2434497875801753e-14
+  },
+  "device": "Tesla T4",
+  "cupy": "14.0.1",
+  "cuda": 13000,
+  "gpu": {
+    "first": 4.015888932999999,
+    "seconds": 0.01819090200000062,
+    "max_damage": 2.411401875605807e-10,
+    "max_error_MPa": 1.2434497875801753e-14
+  },
+  "revision": "29edf8af2bfbc6d88470f418b31aa4b42bfd9e5d"
+}
