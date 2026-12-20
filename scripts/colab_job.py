@@ -1,6 +1,6 @@
 """Uploaded via colab exec to a fresh CPU runtime. No client authentication forwarded."""
 
-import json, os, shutil, subprocess, sys, zipfile
+import json, re, os, shutil, subprocess, sys, zipfile
 from pathlib import Path
 
 
@@ -27,18 +27,18 @@ def run_fem():
         ],
     )
     stage = "pip"
-    deps = root / "packages"
-    run(
-        [sys.executable, "-m", "pip", "install", "-q", "--target", str(deps), "-r", "requirements.txt"],
-        cwd=root,
-    )
+    python = root / ".venv/bin/python"
+    run([sys.executable, "-m", "pip", "install", "-q", "virtualenv"])
+    run([sys.executable, "-m", "virtualenv", str(root / ".venv")])
+    run([str(python), "-m", "pip", "install", "-q", "-r", "requirements.txt"], cwd=root)
+    stage = "gmsh"
+    run([str(python), "-c", "import gmsh; gmsh.initialize([]); gmsh.finalize()"])
     stage = "matrix"
     run(
-        [sys.executable, "-m", "src.matrix", *args],
+        [str(python), "-m", "src.matrix", *args],
         cwd=root,
         env=dict(
-            os.environ,
-            PYTHONPATH=str(deps), OPENBLAS_NUM_THREADS="1",
+            PATH=os.environ["PATH"], HOME=str(root), LANG="C.UTF-8", OPENBLAS_NUM_THREADS="1",
             FEM_BACKEND="colab",
             GITHUB_SHA=sha,
             MPLBACKEND="Agg",
@@ -54,6 +54,9 @@ def run(argv, **kwargs):
     if result.returncode:
         # Only emit predetermined categories, never raw subprocess output.
         data = result.stderr + result.stdout
+        frames = re.findall(rb'File "[^"]*/(matrix|mesh|jobs|deck|solve|report|figures|gmsh|view|post|metrics|wood|connect)\.py", line (\d{1,6})', data)
+        if frames:
+            print("FEM_FRAME_" + frames[-1][0].decode() + "_" + frames[-1][1].decode())
         for key in ("ModuleNotFoundError", "ImportError", "FileNotFoundError",
                     "RuntimeError", "TypeError", "AttributeError", "KeyError",
                     "ValueError", "PermissionError", "OSError", "AssertionError"):

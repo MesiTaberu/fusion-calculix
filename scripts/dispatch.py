@@ -219,9 +219,12 @@ def colab(tmp, args, secret, ci, diagnostic=False):
             "scripts/colab_job.py",
             timeout=3900,
         )
-        for step in ("extract", "apt_update", "apt_install", "pip", "matrix", "archive"):
+        for step in ("extract", "apt_update", "apt_install", "pip", "gmsh", "matrix", "archive"):
             if "FEM_ERROR_" + step in response:
                 kind = re.search(r"FEM_KIND_(ModuleNotFound|Import|FileNotFound|Runtime|Type|Attribute|Key|Value|Permission|OS|Assertion)Error", response)
+                frame = re.search(r"FEM_FRAME_(matrix|mesh|jobs|deck|solve|report|figures|gmsh|view|post|metrics|wood|connect)_(\d{1,6})", response)
+                if frame:
+                    report(f"\nDiagnostic location {frame[1]}.py L{frame[2]}")
                 return "Colab failed at " + step + (" / " + kind[1] + "Error" if kind else "")
         stage = "retrieve"
         output = tmp / "report.zip"
