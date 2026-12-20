@@ -37,7 +37,11 @@ def inspect_step(path):
         boards=sorted(solids[:4],key=lambda t:center(t)[2])
         parts=dict(Oak=boards[-1],Bottom=boards[0],SideL=min(boards[1:3],key=lambda t:center(t)[0]),SideR=max(boards[1:3],key=lambda t:center(t)[0]))
         box=lambda t: np.asarray(o.getBoundingBox(*t)).reshape(2,3)
-        top,bottom=box(parts['Oak']),box(parts['Bottom'])
+        # OCC may expand bounds using Bezier control polygons at the recess.
+        def board_limits(t):
+            xyz=np.array([o.getCenterOfMass(*e) if e[0] else g.model.getValue(*e,[]) for e in g.model.getBoundary([t],oriented=False,recursive=True)])
+            return np.vstack((xyz.min(0),xyz.max(0)))
+        top,bottom=board_limits(parts['Oak']),board_limits(parts['Bottom'])
         require(np.allclose([top[0,2],top[1,2],bottom[0,2],bottom[1,2]],[820,850,150,180],atol=.001,rtol=0),'D4 family only: board thickness 30 and Z 150..850')
         require(np.allclose(top[:,:2],[[-350,-450],[350,0]],atol=.001,rtol=0),'Expected 700x450 and original axes')
         grouped={}

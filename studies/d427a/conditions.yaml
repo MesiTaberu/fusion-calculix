@@ -1,0 +1,7 @@
+mesh: A
+material: orthotropic
+preload_N: 100
+retained: [1, 0.30]
+permanent_N: 100
+diameter_mm: 100
+loads: [front1000, LC11]
