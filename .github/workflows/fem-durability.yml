@@ -1,0 +1,79 @@
+name: D425 durability
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        type: choice
+        options: [verify, pilot, full]
+        default: verify
+      backend:
+        type: choice
+        options: [github, colab]
+        default: github
+permissions:
+  contents: read
+concurrency:
+  group: durability-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  study:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    environment: ${{ inputs.backend == 'colab' && 'colab-fem' || 'fem-public' }}
+    env:
+      DURABILITY_SHA: d0ec064290164e6528cbc0ca120ec08ca5e03e85
+      PROFILE: ${{ inputs.profile || 'verify' }}
+      BACKEND: ${{ inputs.backend || 'github' }}
+      OPENBLAS_NUM_THREADS: 1
+      MPLBACKEND: Agg
+      CCX_TIMEOUT: 6200
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          ref: d0ec064290164e6528cbc0ca120ec08ca5e03e85
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq calculix-ccx libglu1-mesa libgl1 libegl1
+          python -m pip install -r requirements.txt
+          python -m pytest -q -k dur
+      - if: env.BACKEND == 'colab' && env.PROFILE != 'verify'
+        run: |
+          python -m venv "$RUNNER_TEMP/cli"
+          "$RUNNER_TEMP/cli/bin/python" -m pip install google-colab-cli==0.8.1
+          mkdir -p "$RUNNER_TEMP/colab-only"
+          ln -s "$RUNNER_TEMP/cli/bin/colab" "$RUNNER_TEMP/colab-only/colab"
+          echo "$RUNNER_TEMP/colab-only" >> "$GITHUB_PATH"
+      - uses: actions/cache@v5
+        if: env.PROFILE != 'verify'
+        with:
+          path: |
+            .femcache/meshes
+            .femcache/d425/*/info.json
+            .femcache/d425/*/*.npz
+            .femcache/d425/*/*.csv
+            .femcache/d425/*/*.inp
+          key: dur-${{ env.PROFILE }}-${{ hashFiles('src/**','scripts/**','config/**','variants/d425/**','docs/results/thread_vv/curve.csv') }}
+      - if: env.PROFILE != 'verify'
+        env:
+          COLAB_ADC_JSON: ${{ inputs.backend == 'colab' && (secrets.COLAB_FREE_ADC_JSON || secrets.COLAB_ADC_JSON) || '' }}
+          COLAB_USE_PREPAID: ${{ vars.COLAB_USE_PREPAID }}
+        run: |
+          export GITHUB_SHA="$DURABILITY_SHA"
+          python -m scripts.durability_ci "$PROFILE" "$BACKEND"
+          cat out/report.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v6
+        if: always() && env.PROFILE != 'verify'
+        with:
+          name: durability-${{ github.run_id }}
+          path: |
+            out
+            .femcache/durability/A/*/info.json
+            .femcache/durability/*/main.sta
+          include-hidden-files: true
+          retention-days: 3
