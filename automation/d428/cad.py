@@ -106,13 +106,17 @@ def cad(dest, design, holes=True, depth=14):
                 p = lambda l, w: O + u * l + Y * w
                 Xs = 8 + (L - 8) * np.array([0, 0.4, 0.7, 0.9, 1, 1])
                 Ys = [R, R, b, waist, r, 0]
+                if "boundary" in spec:
+                    from automation.d429.search import poles
+                    Xs,Ys=poles(spec)
+                curve=o.addBSpline if "boundary" in spec else o.addBezier
                 upper = [o.addPoint(*p(i, j)) for i, j in zip(Xs, Ys)]
                 lower = [o.addPoint(*p(i, -j)) for i, j in zip(Xs[:-1], Ys[:-1])] + [
                     upper[-1]
                 ]
                 edges = [
-                    o.addBezier(upper),
-                    o.addBezier(lower[::-1]),
+                    curve(upper),
+                    curve(lower[::-1]),
                     o.addLine(lower[0], upper[0]),
                 ]
                 surface = o.addPlaneSurface([o.addCurveLoop(edges)])
@@ -120,7 +124,7 @@ def cad(dest, design, holes=True, depth=14):
                 plate = o.fuse(plate, wing)[0]
                 if holes:
                     for l, w in spec["xy"]:
-                        q = p(l, w)
+                        q = p(l, -w if "Rear" in n and spec.get("mirror_rear") else w)
                         cuts.append(
                             [
                                 o.addCylinder(*(q + vv), *(-(t + 2) * vv), 0.55 * D),
@@ -186,6 +190,9 @@ def drawing(spec, path):
             for i, y in enumerate([R, R, b, w, r, 0])
         )
         points.append((X, Y))
+    if "boundary" in spec:
+        from automation.d429.search import outline
+        points=list(zip(*outline(spec)))
     m.add_lwpolyline(
         [(0, R)] + points + [(x, -y) for x, y in points[-2::-1]] + [(0, -R)], close=True
     )

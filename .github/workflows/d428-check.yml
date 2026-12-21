@@ -1,7 +1,7 @@
 name: D428 verification
 on:
   push:
-    branches: [codex/d428-variable, main]
+    branches: [codex/d428-variable, codex/d429-free, main]
     paths: ['verification/*.txt']
 permissions:
   contents: read

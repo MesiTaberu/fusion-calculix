@@ -81,6 +81,13 @@ jobs:
           cd engine
           git apply ../automation/d428/engine.patch
           python -u ../automation/d428/run.py "../trials/$STUDY" ../output
+          cd ..
+          if [[ "$GITHUB_REF_NAME" == codex/d429-free ]]; then
+            python -m pip install -q ezdxf
+            mkdir -p .femcache
+            ln -s ../engine .femcache/engine
+            python -m automation.d429.reduce
+          fi
       - if: always()
         run: |
           if test -f output/report.md; then cat output/report.md >> "$GITHUB_STEP_SUMMARY"; fi
@@ -98,6 +105,8 @@ jobs:
         with:
           name: ${{ matrix.name }}-${{ github.sha }}-${{ github.run_attempt }}
           path: |
+            output/metrics.csv
+            output/fields.png
             output/comparison.csv
             output/manifest.json
             output/*/*/fasteners.csv
