@@ -23,7 +23,11 @@ def test_cad(model):
     assert len(parts) == 12 and len(holes) == 8
     assert all(p["volume"] > 0 for p in parts.values())
     for name, g in holes.items():
-        assert np.allclose(np.c_[g["stations"], g["offsets"]], s[name[:5]]["xy"])
+        tier = s[name[:5]]
+        expected = np.array(tier["xy"], float)
+        if "Rear" in name and tier.get("mirror_rear"):
+            expected[:, 1] *= -1
+        assert np.allclose(np.c_[g["stations"], g["offsets"]], expected)
 
 
 def test_reject_wrong_pattern():

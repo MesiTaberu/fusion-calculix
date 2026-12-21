@@ -1,4 +1,4 @@
-from .search import out, np, Path, json, pd
+from .search import out, np, Path, json
 from automation.d428 import cad
 import gzip
 from concurrent.futures import ProcessPoolExecutor

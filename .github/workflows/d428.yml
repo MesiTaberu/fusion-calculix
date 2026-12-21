@@ -101,7 +101,13 @@ jobs:
             engine/.femcache/d425/*/info.json
           key: ${{ steps.resume.outputs.cache-primary-key }}
       - uses: actions/upload-artifact@v6
-        if: always()
+        if: always() && github.ref_name != 'codex/d429-free'
+        with:
+          name: ${{ matrix.name }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: output
+          retention-days: 3
+      - uses: actions/upload-artifact@v6
+        if: always() && github.ref_name == 'codex/d429-free'
         with:
           name: ${{ matrix.name }}-${{ github.sha }}-${{ github.run_attempt }}
           path: |

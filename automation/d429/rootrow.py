@@ -1,6 +1,6 @@
 """Follow-up DOE. Force three seats into the dominant load-transfer region."""
 
-from .search import np, out, pd, Path, yaml, bs, t, evaluate, cfg, copy
+from .search import np, Path, yaml, evaluate, cfg, copy
 from .select import make
 from concurrent.futures import ProcessPoolExecutor
 

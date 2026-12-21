@@ -3,7 +3,7 @@
 from pathlib import Path
 import yaml, numpy as np, pandas as pd, json, copy
 from scipy.interpolate import BSpline
-from automation.d428.doe import response, edges, margin
+from automation.d428.doe import response, margin
 
 out = Path("docs/results/d429")
 out.mkdir(exist_ok=True, parents=True)
@@ -144,6 +144,7 @@ def search(up, lean=False):
             ]
         )
         label += "Lean"
+    elite = []
     for gen in range(51):
         for n in range(2, 7):
             for _ in range(115 if not gen else 4):

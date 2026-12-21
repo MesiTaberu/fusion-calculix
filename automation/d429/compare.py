@@ -55,7 +55,12 @@ def summarize():
         spec = yaml.safe_load((Path("trials") / name / "conditions.yaml").read_text())[
             "design"
         ]
-        parts = json.loads((Path("trials") / name / "parts.json").read_text())
+        parts_path = (
+            out / "revB-parts.json"
+            if name == "revB"
+            else Path("trials") / name / "parts.json"
+        )
+        parts = json.loads(parts_path.read_text())
         mass[name] = (
             sum(
                 v["volume"]
@@ -150,6 +155,8 @@ def summarize():
             )
         )
     rank = pd.DataFrame(scores).sort_values("score")
+    radii = pd.read_csv(out / "inspection.csv").groupby("id").min_radius.min()
+    rank["radius_ok"] = rank.id.map(radii).ge(5) | ~rank.id.str.startswith("D429")
     rank.to_csv(out / "ranking.csv", index=False)
     print(rank[["id", "score", "initial", "retained"]].round(4).to_string(index=False))
     print(
