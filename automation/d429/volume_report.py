@@ -1,4 +1,4 @@
-from .visual import design, panel, plt, Path, pd, np
+from .visual import design, panel, plt, Path, pd
 from .equal import volume
 from hashlib import sha256
 import json

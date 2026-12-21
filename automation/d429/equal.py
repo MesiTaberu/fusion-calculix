@@ -1,7 +1,7 @@
 """D430 net plate volume experiment."""
 
 from .visual import design, Path
-from automation.d428.cad import export, g, np, json
+from automation.d428.cad import export, g, np
 from scipy.optimize import brentq
 
 
