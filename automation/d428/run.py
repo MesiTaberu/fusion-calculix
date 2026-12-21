@@ -171,6 +171,8 @@ def inspect_step(path, design):
                         )
                         holes[idx].append([station, dy, hole, sink])
                     spec = design[end]
+                    if depth=="Rear" and spec.get("mirror_rear",False):
+                        spec=dict(spec,xy=[[a,-b] for a,b in spec["xy"]])
                     for wing in holes:
                         ref = sorted(
                             [

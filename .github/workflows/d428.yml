@@ -1,7 +1,7 @@
 name: D428 variable joint
 on:
   push:
-    branches: [codex/d428-variable, main]
+    branches: [codex/d428-variable, codex/d429-free, main]
     paths: ['trials/**']
   workflow_dispatch:
     inputs:
@@ -32,7 +32,7 @@ jobs:
     if: needs.plan.outputs.names != '[]'
     strategy:
       fail-fast: false
-      max-parallel: 6
+      max-parallel: 12
       matrix:
         name: ${{ fromJSON(needs.plan.outputs.names) }}
     concurrency:
@@ -97,5 +97,10 @@ jobs:
         if: always()
         with:
           name: ${{ matrix.name }}-${{ github.sha }}-${{ github.run_attempt }}
-          path: output
+          path: |
+            output/comparison.csv
+            output/manifest.json
+            output/*/*/fasteners.csv
+            output/*/*/history.csv
+            output/report.md
           retention-days: 3
