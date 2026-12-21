@@ -25,18 +25,32 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq libglu1-mesa libgl1 libegl1
           pip install -q -r .femcache/engine/requirements.txt ezdxf pymoo
+      - run: python -m pytest --import-mode=importlib -q automation/d428/test_d428.py
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p .femcache/artifacts
           for id in $(cat verification/collect.ids); do
             [[ "$id" =~ ^[0-9]+$ ]] || exit 1
-            gh run download "$id" -D .femcache/artifacts || echo "No available artifacts for $id"
+            gh run download "$id" -D .femcache/artifacts
           done
           for d in .femcache/artifacts/*; do touch "$d/retrieved"; done
-          python -m automation.d428.compact
+      - run: python -m automation.d428.compact
       - uses: actions/upload-artifact@v6
         with:
           name: compact
           path: compact
+          retention-days: 5
+      - run: |
+          ln -s ../compact .femcache/full
+          python -m automation.d428.aggregate
+          python -m automation.d428.check
+          python -m automation.d428.verify
+          python -m automation.d428.plots
+          python -m automation.d428.report
+          head -n 19 docs/results/d428/README.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: analysis-report
+          path: docs/results/d428
           retention-days: 5

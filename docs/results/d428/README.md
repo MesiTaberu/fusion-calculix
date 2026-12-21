@@ -1,29 +1,32 @@
 # D428 ｜ 締結本数と金具輪郭の比較
 
-**総合候補は margin**。D427Eを reference と表記。16案を同一の全体モデル条件で比較した。設計順位はAメッシュで統一。細分化による変化は後段に併記。安全性と実寿命は判定保留。
+**総合候補は trim**。D427Eを reference と表記。17案を同一の全体モデル条件で比較した。設計順位はAメッシュで統一。細分化による変化は後段に併記。安全性と実寿命は判定保留。
 [設計変数・制約・出典・評価式・再現方法](method.md)　[全結果](performance.csv)　[対基準の改善率](improvement.csv)　[全順位](ranking.csv)
-![総合候補の寸法](margin-plan.png)
+![総合候補の寸法](trim-plan.png)
+
+上側の長さを112から106 mmに短縮し、輪郭の中間制御量を22.6から18.6 mmにした trim を選定。上部単体は385.0 → 355.7 g。2.5 mm単体治具で変位+0.18%、99百分位応力+1.36%。全体で margin との総合差は0.3ポイント未満。性能差の実証はできておらず、重量差を主な選定理由とした。上下2本ずつの cost は工数優先の別候補。
 
 ## 部門別候補
 指標はD427Eを1とし小さいほど有利。耐久性は相対指標。コストは仮想指標。締結本数が同じ場合は総合点を優先。
 
 |部門|案|上/下|指標|改善率|
 |---|---|---|---|---|
-|総合|[margin](margin-plan.png)|5/3|0.9516|+4.84%|
+|総合|[trim](trim-plan.png)|5/3|0.9489|+5.11%|
 |剛性|[rotation](rotation-plan.png)|6/6|0.9734|+2.66%|
-|耐久指標|[margin](margin-plan.png)|5/3|0.9181|+8.19%|
+|耐久指標|[trim](trim-plan.png)|5/3|0.9167|+8.33%|
 |軽量|[mass](mass-plan.png)|2/2|0.5851|+41.49%|
 |コスト|[cost](cost-plan.png)|2/2|0.6753|+32.47%|
 |最少本数|[cost](cost-plan.png)|2/2|0.6667|+33.33%|
 |加工誤差|[n6](n6-plan.png)|6/6|0.6990|+30.10%|
 
-重みを±25%変えた2万通りでの首位割合は margin 61.7%、cost 34.0%、mass 4.4%。[重み感度](preferences.csv)。信頼確率ではない。
+重みを±25%変えた2万通りでの首位割合は trim 71.7%、cost 25.8%、mass 2.5%。[重み感度](preferences.csv)。信頼確率ではない。
 
 ## 前縁1000 N・平均締結力30%
 全ケースに自重と常設100 N。Tは最大軸力、Vは最大せん断力。最大変位は全体の合成値。各列の極値は同じ締結点とは限らない。
 
 |案|本数計|T N|V N|鋼 MPa|変位 mm|鋼 kg|
 |---|---|---|---|---|---|---|
+|[trim](trim-plan.png)|64|103.8|50.1|53.2|1.413|2.640|
 |[margin](margin-plan.png)|64|103.0|49.8|53.4|1.414|2.757|
 |[cost](cost-plan.png)|32|94.7|52.1|59.4|1.515|1.679|
 |[mass](mass-plan.png)|32|99.7|62.0|67.1|1.488|1.651|
@@ -63,13 +66,26 @@ n2〜n6は上下同本数で形状も調整した案。minus は先端穴を削�
 |reference|30%|LC11|0.832|0.133|0.323|0.727|
 |reference|100%|front1000|1.350|0.197|0.507|1.190|
 |reference|100%|LC11|0.824|0.130|0.375|0.713|
-|margin|30%|front1000|1.414|0.216|0.434|1.249|
-|margin|30%|LC11|0.849|0.139|0.312|0.739|
-|margin|100%|front1000|1.381|0.206|0.454|1.218|
-|margin|100%|LC11|0.843|0.137|0.327|0.730|
+|trim|30%|front1000|1.413|0.215|0.432|1.248|
+|trim|30%|LC11|0.848|0.138|0.310|0.739|
+|trim|100%|front1000|1.380|0.206|0.450|1.217|
+|trim|100%|LC11|0.842|0.137|0.325|0.729|
 
-![荷重分担](margin-forces.png)
-![変位・応力・寿命外挿](margin-fields.png)
+### 右前上部・側板側の分担
+前縁1000 N、残存30%。この翼の引張力合計に対する負担割合。全ねじの変動係数で採点した場合と同じ傾向になるとは限らない。
+
+|案|最大1本|穴1＋2|翼内変動係数|滑り mm|
+|---|---|---|---|---|
+|reference|55.2%|100.0%|0.719|0.072|
+|margin|47.9%|91.3%|1.051|0.055|
+|trim|48.4%|92.2%|1.068|0.055|
+|cost|52.5%|100.0%|0.050|0.052|
+|rotation|45.0%|86.3%|1.140|0.078|
+
+trim は根元2本に引張力が集中し、最大1本の負担割合が下がっても翼内変動係数が増えた。根元穴周辺を実測の優先箇所とする。[各翼と荷重の集計](sharing.csv)
+
+![荷重分担](trim-forces.png)
+![変位・応力・寿命外挿](trim-fields.png)
 寿命図は実験の応力範囲外での外挿。実寿命として使用不可。
 
 ## 細分化と接触モデル
@@ -77,6 +93,9 @@ Cメッシュ、低下後前縁1000 N。未達はA→B、B→Cの少なくとも
 
 |案|千自由度|T N|V N|鋼 MPa|変位 mm|未達|
 |---|---|---|---|---|---|---|
+|cost|404|93.9|52.3|57.0|1.525|pressure, center|
+|margin|579|102.9|49.7|52.9|1.424|pressure|
+|mass|404|98.3|62.4|67.6|1.502|center|
 |plus|554|122.9|57.5|55.8|1.376|なし|
 |reference|513|120.3|62.0|57.9|1.405|なし|
 |score|583|121.6|76.9|57.5|1.393|rotation, center|
@@ -89,7 +108,9 @@ Cメッシュ、低下後前縁1000 N。未達はA→B、B→Cの少なくとも
 
 |案|中央 mm|圧 MPa|振幅 MPa|
 |---|---|---|---|
-|plus|0.4154 / —|1.1146 / —|28.2040 / —|
+|mass|0.4299 / —|1.1044 / —|25.5974 / —|
+|reference|0.4152 / —|1.1179 / —|27.8209 / —|
+|plus|0.4154 / 0.4153|1.1146 / 1.1283|28.2040 / 27.7953|
 |score|0.4101 / —|0.8725 / —|29.5044 / —|
 
 [接触履歴](cycles.csv)　[長期仮定の損傷指標](spectrum.csv)
@@ -98,6 +119,7 @@ Cメッシュ、低下後前縁1000 N。未達はA→B、B→Cの少なくとも
 
 |案|10年中央 mm|鋼 D|ボルト D|
 |---|---|---|---|
+|margin|0.0969|1.8e-10|4.1e-05|
 |plus|0.0937|3.5e-10|7.8e-05|
 |reference|0.0937|3.4e-10|0.00011|
 |score|0.0933|2.9e-10|0.0001|
@@ -111,6 +133,7 @@ DXFは上・下各金具の片翼平面。折り曲げ加工前の展開図で�
 
 |案|3D|DXF|条件|図|局所|
 |---|---|---|---|---|---|
+|[trim](trim-plan.png)|[STEP](../../../trials/trim/model.step)|[上](../../../trials/trim/Upper.dxf) [下](../../../trials/trim/Lower.dxf)|[YAML](../../../trials/trim/conditions.yaml)|[分担](trim-forces.png) [分布](trim-fields.png)|[単体](trim-local.csv)|
 |[margin](margin-plan.png)|[STEP](../../../trials/margin/model.step)|[上](../../../trials/margin/Upper.dxf) [下](../../../trials/margin/Lower.dxf)|[YAML](../../../trials/margin/conditions.yaml)|[分担](margin-forces.png) [分布](margin-fields.png)|[単体](margin-local.csv)|
 |[cost](cost-plan.png)|[STEP](../../../trials/cost/model.step)|[上](../../../trials/cost/Upper.dxf) [下](../../../trials/cost/Lower.dxf)|[YAML](../../../trials/cost/conditions.yaml)|[分担](cost-forces.png) [分布](cost-fields.png)|[単体](cost-local.csv)|
 |[mass](mass-plan.png)|[STEP](../../../trials/mass/model.step)|[上](../../../trials/mass/Upper.dxf) [下](../../../trials/mass/Lower.dxf)|[YAML](../../../trials/mass/conditions.yaml)|[分担](mass-forces.png) [分布](mass-fields.png)|[単体](mass-local.csv)|
@@ -128,5 +151,7 @@ DXFは上・下各金具の片翼平面。折り曲げ加工前の展開図で�
 |[rotation](rotation-plan.png)|[STEP](../../../trials/rotation/model.step)|[上](../../../trials/rotation/Upper.dxf) [下](../../../trials/rotation/Lower.dxf)|[YAML](../../../trials/rotation/conditions.yaml)|[分担](rotation-forces.png) [分布](rotation-fields.png)|[単体](rotation-local.csv)|
 |[fatigue](fatigue-plan.png)|[STEP](../../../trials/fatigue/model.step)|[上](../../../trials/fatigue/Upper.dxf) [下](../../../trials/fatigue/Lower.dxf)|[YAML](../../../trials/fatigue/conditions.yaml)|[分担](fatigue-forces.png) [分布](fatigue-fields.png)|[単体](fatigue-local.csv)|
 
+[解析元とハッシュ](sources.csv)　[反復履歴](iterations.csv)
+
 ## Actions
-[50632822454](https://github.com/MesiTaberu/fusion-calculix/actions/runs/50632822454)　[50633233114](https://github.com/MesiTaberu/fusion-calculix/actions/runs/50633233114)　[50633592960](https://github.com/MesiTaberu/fusion-calculix/actions/runs/50633592960)　[50633990352](https://github.com/MesiTaberu/fusion-calculix/actions/runs/50633990352)
+[50632822454](https://github.com/MesiTaberu/fusion-calculix/actions/runs/50632822454)　[50633233114](https://github.com/MesiTaberu/fusion-calculix/actions/runs/50633233114)　[50633592960](https://github.com/MesiTaberu/fusion-calculix/actions/runs/50633592960)　[50633990352](https://github.com/MesiTaberu/fusion-calculix/actions/runs/50633990352)　[50735572123](https://github.com/MesiTaberu/fusion-calculix/actions/runs/50735572123)　[50735572127](https://github.com/MesiTaberu/fusion-calculix/actions/runs/50735572127)　[50735252865](https://github.com/MesiTaberu/fusion-calculix/actions/runs/50735252865)　[50735325935](https://github.com/MesiTaberu/fusion-calculix/actions/runs/50735325935)　[50735596926](https://github.com/MesiTaberu/fusion-calculix/actions/runs/50735596926)

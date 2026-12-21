@@ -1,7 +1,10 @@
 from pathlib import Path
-import numpy as np, pandas as pd, gmsh as g, json, yaml, shutil, sys
+import numpy as np, gmsh as g, json, yaml, shutil
 import ezdxf
-SRC=Path('.femcache/engine/variants/v03_6100')
+
+SRC = Path(".femcache/engine/variants/v03_6100")
+
+
 def cad(dest, design, holes=True, depth=14):
     g.initialize([], interruptible=False)
     g.option.setNumber("General.Terminal", 0)
@@ -41,22 +44,22 @@ def cad(dest, design, holes=True, depth=14):
             face = o.addPlaneSurface([o.addCurveLoop(edges)])
             return [f for f in o.extrude([(2, face)], *vec) if f[0] == 3]
 
-        counts=[]
+        counts = []
         for n in names[4:]:
-            spec=design[n[:5]]
-            L,R,b,waist,r=spec['profile']
-            t=spec['t']
-            W=2*R
-            D=spec['diameter']
-            bore=7.8 if D==5 else 8.8
-            counts.append(2*len(spec['xy']))
+            spec = design[n[:5]]
+            L, R, b, waist, r = spec["profile"]
+            t = spec["t"]
+            W = 2 * R
+            D = spec["diameter"]
+            bore = 7.8 if D == 5 else 8.8
+            counts.append(2 * len(spec["xy"]))
             up = n.startswith("Upper")
             sign = 1 if n[5] == "R" else -1
             d = -1 if up else 1
             O = np.array(
                 [
                     sign * (320 if up else 207.150732346582),
-                    -450+spec["front"] if "Front" in n else -spec["rear"],
+                    -450 + spec["front"] if "Front" in n else -spec["rear"],
                     820 if up else 180,
                 ]
             )
@@ -101,25 +104,31 @@ def cad(dest, design, holes=True, depth=14):
                 )
             for u, vv in [(A, N), (B, M)]:
                 p = lambda l, w: O + u * l + Y * w
-                Xs=8+(L-8)*np.array([0,.4,.7,.9,1,1])
-                Ys=[R,R,b,waist,r,0]
-                upper=[o.addPoint(*p(i,j)) for i,j in zip(Xs,Ys)]
-                lower=[o.addPoint(*p(i,-j)) for i,j in zip(Xs[:-1],Ys[:-1])]+[upper[-1]]
-                edges=[o.addBezier(upper),o.addBezier(lower[::-1]),o.addLine(lower[0],upper[0])]
-                surface=o.addPlaneSurface([o.addCurveLoop(edges)])
-                wing=[k for k in o.extrude([(2,surface)],*(-t*vv)) if k[0]==3]
+                Xs = 8 + (L - 8) * np.array([0, 0.4, 0.7, 0.9, 1, 1])
+                Ys = [R, R, b, waist, r, 0]
+                upper = [o.addPoint(*p(i, j)) for i, j in zip(Xs, Ys)]
+                lower = [o.addPoint(*p(i, -j)) for i, j in zip(Xs[:-1], Ys[:-1])] + [
+                    upper[-1]
+                ]
+                edges = [
+                    o.addBezier(upper),
+                    o.addBezier(lower[::-1]),
+                    o.addLine(lower[0], upper[0]),
+                ]
+                surface = o.addPlaneSurface([o.addCurveLoop(edges)])
+                wing = [k for k in o.extrude([(2, surface)], *(-t * vv)) if k[0] == 3]
                 plate = o.fuse(plate, wing)[0]
                 if holes:
                     for l, w in spec["xy"]:
                         q = p(l, w)
                         cuts.append(
                             [
-                                o.addCylinder(*(q + vv), *(-(t + 2) * vv), .55*D),
-                                o.addCone(*q, *(-.45*D * vv), D, .55*D),
+                                o.addCylinder(*(q + vv), *(-(t + 2) * vv), 0.55 * D),
+                                o.addCone(*q, *(-0.45 * D * vv), D, 0.55 * D),
                             ]
                         )
                         pilots.append(
-                            (3, o.addCylinder(*(q - t * vv), *(-depth * vv), bore/2))
+                            (3, o.addCylinder(*(q - t * vv), *(-depth * vv), bore / 2))
                         )
             assert len(plate) == 1
             steel += plate
@@ -127,7 +136,7 @@ def cad(dest, design, holes=True, depth=14):
         if holes:
             wood = o.cut(wood, pilots)[0]
             for i in range(8):
-                for bore, cone in cuts[sum(counts[:i]):sum(counts[:i+1])]:
+                for bore, cone in cuts[sum(counts[:i]) : sum(counts[: i + 1])]:
                     for tool in [bore, cone]:
                         (piece,) = o.cut([steel[i]], [(3, tool)])[0]
                         steel[i] = piece
@@ -162,42 +171,69 @@ def cad(dest, design, holes=True, depth=14):
         g.finalize()
 
 
+def drawing(spec, path):
+    L, R, b, w, r = spec["profile"]
+    doc = ezdxf.new("R2010")
+    doc.units = 4
+    m = doc.modelspace()
+    from math import comb
 
-import numpy as np
-def drawing(spec,path):
- L,R,b,w,r=spec['profile']
- doc=ezdxf.new('R2010');doc.units=4
- m=doc.modelspace()
- from math import comb
- points=[]
- for t in np.linspace(0,1,151):
-    X=8+(L-8)*(2*t-t*t)
-    Y=sum(y*comb(5,i)*(1-t)**(5-i)*t**i for i,y in enumerate([R,R,b,w,r,0]))
-    points.append((X,Y))
- m.add_lwpolyline([(0,R)]+points+[(x,-y) for x,y in points[-2::-1]]+[(0,-R)],close=True)
- for xy in spec['xy']:
-    for factor,layer in [(.55,'DRILL'),(1,'CSK')]:m.add_circle(xy,spec['diameter']*factor,dxfattribs={'layer':layer})
- m.add_text('mm / single leg reference / not flat blank',height=2).set_placement((0,-R-5))
- doc.saveas(path)
-def export(dest,design):
- dest=Path(dest);dest.mkdir(parents=True,exist_ok=True)
- cfg=yaml.safe_load(Path('studies/d427e/conditions.yaml').read_text())
- cfg['design']=design
- (dest/'conditions.yaml').write_text(yaml.safe_dump(cfg,sort_keys=False))
- if not (dest/'model.step').exists():
-    cad(dest,design)
-    (dest/'stand.step').rename(dest/'model.step')
- for name in design:drawing(design[name],dest/(name+'.dxf'))
+    points = []
+    for t in np.linspace(0, 1, 151):
+        X = 8 + (L - 8) * (2 * t - t * t)
+        Y = sum(
+            y * comb(5, i) * (1 - t) ** (5 - i) * t**i
+            for i, y in enumerate([R, R, b, w, r, 0])
+        )
+        points.append((X, Y))
+    m.add_lwpolyline(
+        [(0, R)] + points + [(x, -y) for x, y in points[-2::-1]] + [(0, -R)], close=True
+    )
+    for xy in spec["xy"]:
+        for factor, layer in [(0.55, "DRILL"), (1, "CSK")]:
+            m.add_circle(xy, spec["diameter"] * factor, dxfattribs={"layer": layer})
+    m.add_text("mm / single leg reference / not flat blank", height=2).set_placement(
+        (0, -R - 5)
+    )
+    doc.saveas(path)
+
+
+def export(dest, design):
+    dest = Path(dest)
+    dest.mkdir(parents=True, exist_ok=True)
+    cfg = yaml.safe_load(Path("studies/d427e/conditions.yaml").read_text())
+    cfg["design"] = design
+    (dest / "conditions.yaml").write_text(yaml.safe_dump(cfg, sort_keys=False))
+    if not (dest / "model.step").exists():
+        cad(dest, design)
+        (dest / "stand.step").rename(dest / "model.step")
+    for name in design:
+        drawing(design[name], dest / (name + ".dxf"))
+
+
 def baseline():
- b=dict(profile=[101,25,13,13,11.5],t=6,ri=6,front=90,rear=90,diameter=6,xy=[[21,13],[21,-13],[68.5,-1.5]])
- return dict(Upper=b,Lower=b.copy())
-if __name__=='__main__':
- from copy import deepcopy
- src=Path('studies/d427e/model.step')
- folder=Path('trials/reference');folder.mkdir(parents=True,exist_ok=True)
- shutil.copyfile(src,folder/'model.step')
- export(folder,baseline())
- for name,xy in [('plus',[[46,0]]),('minus',[])]:
-    v=deepcopy(baseline())
-    for s in v.values():s['xy']=s['xy']+xy if xy else s['xy'][:2]
-    export('trials/'+name,v)
+    b = dict(
+        profile=[101, 25, 13, 13, 11.5],
+        t=6,
+        ri=6,
+        front=90,
+        rear=90,
+        diameter=6,
+        xy=[[21, 13], [21, -13], [68.5, -1.5]],
+    )
+    return dict(Upper=b, Lower=b.copy())
+
+
+if __name__ == "__main__":
+    from copy import deepcopy
+
+    src = Path("studies/d427e/model.step")
+    folder = Path("trials/reference")
+    folder.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(src, folder / "model.step")
+    export(folder, baseline())
+    for name, xy in [("plus", [[46, 0]]), ("minus", [])]:
+        v = deepcopy(baseline())
+        for s in v.values():
+            s["xy"] = s["xy"] + xy if xy else s["xy"][:2]
+        export("trials/" + name, v)
