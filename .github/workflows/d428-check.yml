@@ -104,5 +104,12 @@ jobs:
         if: always()
         with:
           name: ${{ matrix.name }}-${{ github.sha }}-${{ github.run_attempt }}
-          path: output
+          path: |
+            output/manifest.json
+            output/parts.json
+            output/comparison.csv
+            output/*/*/fasteners.csv
+            output/contact
+            output/*/*/history.csv
+            output/report.md
           retention-days: 3
