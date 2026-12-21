@@ -104,22 +104,47 @@ def cad(dest, design, holes=True, depth=14):
                 )
             for u, vv in [(A, N), (B, M)]:
                 p = lambda l, w: O + u * l + Y * w
-                Xs = 8 + (L - 8) * np.array([0, 0.4, 0.7, 0.9, 1, 1])
-                Ys = [R, R, b, waist, r, 0]
-                if "boundary" in spec:
-                    from automation.d429.search import poles
+                if "tip_radius" in spec:
+                    a = spec["tip_radius"]
+                    assert 0 < a < R and L - a > 8
+                    pts = [
+                        o.addPoint(*p(x, y))
+                        for x, y in [
+                            (8, R),
+                            (L - a, R),
+                            (L, R - a),
+                            (L, a - R),
+                            (L - a, -R),
+                            (8, -R),
+                        ]
+                    ]
+                    edges = [
+                        o.addCircleArc(
+                            pts[i],
+                            o.addPoint(*p(L - a, (R - a) * (1 if i == 1 else -1))),
+                            pts[i + 1],
+                        )
+                        if i in (1, 3)
+                        else o.addLine(pts[i], pts[(i + 1) % 6])
+                        for i in range(6)
+                    ]
+                else:
+                    Xs = 8 + (L - 8) * np.array([0, 0.4, 0.7, 0.9, 1, 1])
+                    Ys = [R, R, b, waist, r, 0]
+                    if "boundary" in spec:
+                        from automation.d429.search import poles
 
-                    Xs, Ys = poles(spec)
-                curve = o.addBSpline if "boundary" in spec else o.addBezier
-                upper = [o.addPoint(*p(i, j)) for i, j in zip(Xs, Ys)]
-                lower = [o.addPoint(*p(i, -j)) for i, j in zip(Xs[:-1], Ys[:-1])] + [
-                    upper[-1]
-                ]
-                edges = [
-                    curve(upper),
-                    curve(lower[::-1]),
-                    o.addLine(lower[0], upper[0]),
-                ]
+                        Xs, Ys = poles(spec)
+                    curve = o.addBSpline if "boundary" in spec else o.addBezier
+                    upper = [o.addPoint(*p(i, j)) for i, j in zip(Xs, Ys)]
+                    lower = [
+                        o.addPoint(*p(i, -j)) for i, j in zip(Xs[:-1], Ys[:-1])
+                    ] + [upper[-1]]
+                    edges = [
+                        curve(upper),
+                        curve(lower[::-1]),
+                        o.addLine(lower[0], upper[0]),
+                    ]
                 surface = o.addPlaneSurface([o.addCurveLoop(edges)])
                 wing = [k for k in o.extrude([(2, surface)], *(-t * vv)) if k[0] == 3]
                 plate = o.fuse(plate, wing)[0]
@@ -195,9 +220,18 @@ def drawing(spec, path):
         from automation.d429.search import outline
 
         points = list(zip(*outline(spec)))
-    m.add_lwpolyline(
-        [(0, R)] + points + [(x, -y) for x, y in points[-2::-1]] + [(0, -R)], close=True
-    )
+    if "tip_radius" in spec:
+        a = spec["tip_radius"]
+        m.add_line((0, R), (0, -R))
+        m.add_line((L, R - a), (L, a - R))
+        for sign in [-1, 1]:
+            m.add_line((0, sign * R), (L - a, sign * R))
+            m.add_arc((L - a, sign * (R - a)), a, 90 * min(sign, 0), 90 * max(sign, 0))
+    else:
+        m.add_lwpolyline(
+            [(0, R)] + points + [(x, -y) for x, y in points[-2::-1]] + [(0, -R)],
+            close=True,
+        )
     for xy in spec["xy"]:
         for factor, layer in [(0.55, "DRILL"), (1, "CSK")]:
             m.add_circle(xy, spec["diameter"] * factor, dxfattribs={"layer": layer})

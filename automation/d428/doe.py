@@ -56,6 +56,13 @@ def decode(u):
 
 
 def edges(spec):
+    if "tip_radius" in spec:
+        L, R, *_ = spec["profile"]
+        a = spec["tip_radius"]
+        u = np.linspace(0, np.pi / 2, 241)
+        return np.r_[np.linspace(8, L - a, 301), L - a + a * np.sin(u), L], np.r_[
+            np.full(301, R), R - a + a * np.cos(u), 0
+        ]
     if "boundary" in spec:
         from automation.d429.search import outline
 
