@@ -24,7 +24,7 @@ jobs:
           from pathlib import Path
           diff=subprocess.check_output(['git','diff','--name-only',os.environ['BEFORE'],'HEAD','--','verification/']).decode().splitlines()
           names=[q for f in diff if f.endswith('.txt') and Path(f).exists() for q in Path(f).read_text().split()]
-          assert all(re.fullmatch('(B|C|native|relaxed|spectrum|creep)-[A-Za-z0-9_]+',n) for n in names)
+          assert all(re.fullmatch('(B|C|D|E|native|relaxed|spectrum|creep)-[A-Za-z0-9_]+',n) for n in names)
           with open(os.environ['GITHUB_OUTPUT'],'a') as out:print('names='+json.dumps(sorted(set(names))),file=out)
           PY
   solve:
@@ -44,6 +44,7 @@ jobs:
       ENGINE: ea887129ce456007af5edaf59225b005dccf0d0e
       STUDY: ${{ matrix.name }}
       OPENBLAS_NUM_THREADS: 1
+      CCX_TIMEOUT: 2700
       MPLBACKEND: Agg
     steps:
       - uses: actions/checkout@v6

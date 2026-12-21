@@ -10,6 +10,8 @@ sys.path.insert(0, str(Path.cwd()))
 from src import jobs, accelerated426 as nl
 from src.connect import build
 
+nl.sizes.update(D=(20,4.5,2.0), E=(18,4,1.8))
+
 
 def require(ok, message):
     if not ok:
@@ -210,7 +212,7 @@ def run(folder, out):
     cond = folder / "conditions.yaml"
     cfg = conditions(cond)
     profile = os.getenv("CHECK", "standard")
-    if profile in ("B", "C"):
+    if profile in ("B", "C", "D", "E"):
         cfg.update(mesh=profile, loads=["front1000"], retained=[0.30])
     if profile == "spectrum":
         cfg.update(
@@ -351,7 +353,7 @@ def run(folder, out):
             path.mkdir(parents=True, exist_ok=True)
             for file in ["fasteners.csv", "history.csv", "contact.csv"]:
                 shutil.copyfile(dest / file, path / file)
-            if profile not in ("creep", "native", "relaxed", "B", "C"):
+            if profile not in ("creep", "native", "relaxed", "B", "C", "D", "E"):
                 if tag == "base" and fraction == 1:
                     shutil.copyfile(dest / "split.npz", out / "split.npz")
                 shutil.copyfile(dest / "solution.npz", path / "solution.npz")
