@@ -11,7 +11,7 @@ from src.post import dat, vm
 from .doe import out
 
 
-def isolate(model, H, level, beso=0, folder=None):
+def isolate(model, H, level, beso=0, folder=None, field=False):
     tmp = Path(".femcache/part") / model / str(level)
     tmp.mkdir(parents=True, exist_ok=True)
     src = Path("trials") / model if not folder else folder
@@ -135,6 +135,9 @@ def isolate(model, H, level, beso=0, folder=None):
                 elements=len(e),
             )
         )
+        if field:
+            assert np.array_equal(E[::4,0], e)
+            np.savez(tmp/'boundary.npz',xy=xy,vol=vol,W=E[:,2].reshape(-1,4).mean(1))
         if it == beso:
             break
         assert np.array_equal(E[::4, 0], e)

@@ -58,6 +58,7 @@ def decode(u):
 def edges(spec):
     if "boundary" in spec:
         from automation.d429.search import outline
+
         return outline(spec)
     L, R, b, w, r = spec["profile"]
     t = np.linspace(0, 1, 121)

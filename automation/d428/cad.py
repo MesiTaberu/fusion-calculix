@@ -108,8 +108,9 @@ def cad(dest, design, holes=True, depth=14):
                 Ys = [R, R, b, waist, r, 0]
                 if "boundary" in spec:
                     from automation.d429.search import poles
-                    Xs,Ys=poles(spec)
-                curve=o.addBSpline if "boundary" in spec else o.addBezier
+
+                    Xs, Ys = poles(spec)
+                curve = o.addBSpline if "boundary" in spec else o.addBezier
                 upper = [o.addPoint(*p(i, j)) for i, j in zip(Xs, Ys)]
                 lower = [o.addPoint(*p(i, -j)) for i, j in zip(Xs[:-1], Ys[:-1])] + [
                     upper[-1]
@@ -192,7 +193,8 @@ def drawing(spec, path):
         points.append((X, Y))
     if "boundary" in spec:
         from automation.d429.search import outline
-        points=list(zip(*outline(spec)))
+
+        points = list(zip(*outline(spec)))
     m.add_lwpolyline(
         [(0, R)] + points + [(x, -y) for x, y in points[-2::-1]] + [(0, -R)], close=True
     )

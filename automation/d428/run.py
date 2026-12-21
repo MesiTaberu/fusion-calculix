@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path.cwd()))
 from src import jobs, accelerated426 as nl
 from src.connect import build
 
-nl.sizes.update(D=(20,4.5,2.0), E=(18,4,1.8))
+nl.sizes.update(D=(20, 4.5, 2.0), E=(18, 4, 1.8))
 
 
 def require(ok, message):
@@ -171,8 +171,8 @@ def inspect_step(path, design):
                         )
                         holes[idx].append([station, dy, hole, sink])
                     spec = design[end]
-                    if depth=="Rear" and spec.get("mirror_rear",False):
-                        spec=dict(spec,xy=[[a,-b] for a,b in spec["xy"]])
+                    if depth == "Rear" and spec.get("mirror_rear", False):
+                        spec = dict(spec, xy=[[a, -b] for a, b in spec["xy"]])
                     for wing in holes:
                         ref = sorted(
                             [
