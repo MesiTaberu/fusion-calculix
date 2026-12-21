@@ -1,5 +1,8 @@
 # D428 ｜ 締結本数と金具輪郭の比較
 
+**最終細分化比較**　残存30%・前縁1000 Nで trim はD427Eに対し最大軸力 -13.95%、せん断力 -18.92%、鋼ピーク -8.22%、最大合成変位 +1.38%。
+D427Eの最終2区間での未達項目は pressure。未達項目の差は優劣保留。上側の根元2本への集中が残る。締結本数とコストは増えるため、量産前に実材の引抜きと繰返し後の軸力保持を確認する。
+
 **総合候補は trim**。D427Eを reference と表記。17案を同一の全体モデル条件で比較した。設計順位はAメッシュで統一。細分化による変化は後段に併記。安全性と実寿命は判定保留。
 [設計変数・制約・出典・評価式・再現方法](method.md)　[全結果](performance.csv)　[対基準の改善率](improvement.csv)　[全順位](ranking.csv)
 ![総合候補の寸法](trim-plan.png)
@@ -107,7 +110,31 @@ Cメッシュ、低下後前縁1000 N。未達はA→B、B→Cの少なくとも
 [収束率](convergence.csv)　[Cの改善率](fine-gain.csv)　[反力・計算時間・メモリ](runs.csv)
 
 **trim と D427E のC比較**　軸力 14.1%減、せん断力 19.3%減、鋼ピーク 9.1%減、全体最大変位 1.3%増。天板鉛直最大 1.402 mm、中央 0.445 mm。SS400の仮定降伏点245 MPaを鋼ピークで割った参考比 4.65。局所治具試験や木部の余裕とは別の指標。
-この載荷段階は 12.4 分、ソルバーのピーク 5.00 GiB。全 253 平衡行の最大反力残差 6.07e-05 N、最大モーメント残差 0.0208 N mm。重複した初期状態を含む。
+この載荷段階は 12.4 分、ソルバーのピーク 5.00 GiB。全 265 平衡行の最大反力残差 6.07e-05 N、最大モーメント残差 0.0208 N mm。重複した初期状態を含む。
+
+### 追加細分化 D・E
+圧力と回転の検証用にDとEを追加。C→DとD→Eの両方で判定。Eの全体・鋼・穴寸法は18/4/1.8 mm。
+
+|案|水準|千自由度|分|GiB|回転 °|圧 MPa|
+|---|---|---|---|---|---|---|
+|reference|C|513|9.9|4.46|0.2141|1.2334|
+|reference|D|600|13.6|5.37|0.2135|1.1693|
+|reference|E|731|16.1|7.20|0.2134|1.2239|
+|trim|C|567|12.4|5.00|0.2164|1.2663|
+|trim|D|662|11.5|6.23|0.2161|1.2130|
+|trim|E|816|15.7|8.43|0.2162|1.2597|
+
+|指標・絶対値|D427E・E|trim・E|増減|C→D|D→E|trim収束|
+|---|---|---|---|---|---|---|
+|umax|1.4048|1.4242|+1.38%|-0.06%|+0.15%|達成|
+|rotation|0.2134|0.2162|+1.32%|-0.16%|+0.05%|達成|
+|T|120.1359|103.3772|-13.95%|-0.25%|+0.28%|達成|
+|V|61.9315|50.2127|-18.92%|+0.35%|+0.04%|達成|
+|steel|58.3390|53.5434|-8.22%|+3.92%|-2.13%|達成|
+|pressure|1.2239|1.2597|+2.92%|-4.21%|+3.85%|達成|
+|center|0.4390|0.4458|+1.53%|-0.04%|+0.13%|達成|
+
+umax は全体最大変位、center は天板中央鉛直変位、rotation は接合部回転。T は軸力、V はせん断力、steel は鋼ピーク、pressure は接触圧。未達の指標は判定保留。
 
 ### 面対面摩擦接触の3回目
 前縁1000 N時の天板中央変位の絶対値、最大接触圧、鋼Goodman振幅。列は公称100 N / 30 N。主解析の平均残存率制御と異なる。
@@ -170,4 +197,4 @@ DXFは上・下各金具の片翼平面。折り曲げ加工前の展開図で�
 [解析元とハッシュ](sources.csv)　[反復履歴](iterations.csv)
 
 ## Actions
-[50632822454](https://github.com/MesiTaberu/fusion-calculix/actions/runs/50632822454)　[50633233114](https://github.com/MesiTaberu/fusion-calculix/actions/runs/50633233114)　[50633592960](https://github.com/MesiTaberu/fusion-calculix/actions/runs/50633592960)　[50633990352](https://github.com/MesiTaberu/fusion-calculix/actions/runs/50633990352)　[50735572123](https://github.com/MesiTaberu/fusion-calculix/actions/runs/50735572123)　[50735572127](https://github.com/MesiTaberu/fusion-calculix/actions/runs/50735572127)　[50735252865](https://github.com/MesiTaberu/fusion-calculix/actions/runs/50735252865)　[50735325935](https://github.com/MesiTaberu/fusion-calculix/actions/runs/50735325935)　[50735596926](https://github.com/MesiTaberu/fusion-calculix/actions/runs/50735596926)
+[50632822454](https://github.com/MesiTaberu/fusion-calculix/actions/runs/50632822454)　[50633233114](https://github.com/MesiTaberu/fusion-calculix/actions/runs/50633233114)　[50633592960](https://github.com/MesiTaberu/fusion-calculix/actions/runs/50633592960)　[50633990352](https://github.com/MesiTaberu/fusion-calculix/actions/runs/50633990352)　[50735572123](https://github.com/MesiTaberu/fusion-calculix/actions/runs/50735572123)　[50735572127](https://github.com/MesiTaberu/fusion-calculix/actions/runs/50735572127)　[50735252865](https://github.com/MesiTaberu/fusion-calculix/actions/runs/50735252865)　[50735325935](https://github.com/MesiTaberu/fusion-calculix/actions/runs/50735325935)　[50735596926](https://github.com/MesiTaberu/fusion-calculix/actions/runs/50735596926)　[50741072502](https://github.com/MesiTaberu/fusion-calculix/actions/runs/50741072502)

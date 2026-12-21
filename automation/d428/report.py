@@ -30,6 +30,20 @@ def report():
     def link(i):
         return f"[{i}]({i}-plan.png)"
 
+    e_data = read("fine").query("level=='E'").set_index("id")
+    if w in e_data.index and "reference" in e_data.index:
+        diff = (
+            e_data.loc[w, ["T", "V", "steel", "umax"]]
+            / e_data.loc["reference", ["T", "V", "steel", "umax"]]
+            - 1
+        ) * 100
+        failed = z[(z.id == "reference") & ~z.last_two_stable].metric.tolist()
+        say(
+            f"**最終細分化比較**　残存30%・前縁1000 Nで {w} はD427Eに対し最大軸力 {diff['T']:+.2f}%、せん断力 {diff.V:+.2f}%、鋼ピーク {diff.steel:+.2f}%、最大合成変位 {diff.umax:+.2f}%。",
+            "D427Eの最終2区間での未達項目は "
+            + (", ".join(failed) or "なし")
+            + "。未達項目の差は優劣保留。上側の根元2本への集中が残る。締結本数とコストは増えるため、量産前に実材の引抜きと繰返し後の軸力保持を確認する。",
+        )
     say(
         f"**総合候補は {w}**。D427Eを reference と表記。{len(g)}案を同一の全体モデル条件で比較した。設計順位はAメッシュで統一。細分化による変化は後段に併記。安全性と実寿命は判定保留。",
         "[設計変数・制約・出典・評価式・再現方法](method.md)　[全結果](performance.csv)　[対基準の改善率](improvement.csv)　[全順位](ranking.csv)",
