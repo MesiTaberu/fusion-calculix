@@ -92,7 +92,7 @@ def run(folder,out):
         cfg.update(mesh=profile,loads=['front1000'],retained=[.30])
     if profile=='spectrum':
         cfg.update(loads=['center300','front500','offset300','uniform300','LC11','center1000'],retained=[1])
-    if profile in ('creep','native'):
+    if profile in ('creep','native','relaxed'):
         cfg.update(loads=[],retained=[1])
     if profile=='creep':
         from src.durcreep import state
@@ -153,7 +153,7 @@ def run(folder,out):
             path=out/str(fraction)/tag
             path.mkdir(parents=True,exist_ok=True)
             for file in ['fasteners.csv','history.csv','contact.csv']:shutil.copyfile(dest/file,path/file)
-            if profile not in ('creep','native','B','C'):
+            if profile not in ('creep','native','relaxed','B','C'):
                 if tag=='base' and fraction==1:shutil.copyfile(dest/'split.npz',out/'split.npz')
                 shutil.copyfile(dest/'solution.npz',path/'solution.npz')
             with (out/'comparison.csv').open('w',newline='') as f:

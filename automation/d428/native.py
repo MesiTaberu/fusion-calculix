@@ -6,7 +6,16 @@ from src import durcycle as dc, durhistory as dh
 base=Path(sys.argv[1]).resolve()
 load=sys.argv[2] if len(sys.argv)>2 else 'front1000'
 low=pd.read_csv(base/'comparison.csv').iloc[0]
-out=dc.out=dh.out=dc.CACHE/'native428'/low['hash']
+import os
+mode=os.getenv('CHECK','native')
+out=dc.out=dh.out=dc.CACHE/'native428'/low['hash']/mode
+if mode=='relaxed':
+    # Keep the same linearized spring tangents, scale only initial force pairs.
+    original=dc.remap
+    def scaled(*args):
+        rows=original(*args).strip().splitlines()
+        return '\n'+''.join(f'{i},{j},{.3*float(v):.12g}\n' for i,j,v in (line.split(',') for line in rows))
+    dc.remap=scaled
 dh.docs=base/'contact'
 dh.docs.mkdir(parents=True,exist_ok=True)
 master=out/'A/base'

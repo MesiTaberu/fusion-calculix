@@ -24,7 +24,7 @@ jobs:
           from pathlib import Path
           diff=subprocess.check_output(['git','diff','--name-only',os.environ['BEFORE'],'HEAD','--','verification/']).decode().splitlines()
           names=[q for f in diff if f.endswith('.txt') and Path(f).exists() for q in Path(f).read_text().split()]
-          assert all(re.fullmatch('(B|C|native|spectrum|creep)-[A-Za-z0-9_]+',n) for n in names)
+          assert all(re.fullmatch('(B|C|native|relaxed|spectrum|creep)-[A-Za-z0-9_]+',n) for n in names)
           with open(os.environ['GITHUB_OUTPUT'],'a') as out:print('names='+json.dumps(sorted(set(names))),file=out)
           PY
   solve:
@@ -82,7 +82,7 @@ jobs:
           git apply ../automation/d428/engine.patch
           export CHECK="${STUDY%%-*}"
           python -u ../automation/d428/run.py "../trials/${STUDY#*-}" ../output
-          if [ "$CHECK" = native ]; then python -u ../automation/d428/native.py ../output; fi
+          if [ "$CHECK" = native ] || [ "$CHECK" = relaxed ]; then python -u ../automation/d428/native.py ../output; fi
       - if: always()
         run: |
           if test -f output/report.md; then cat output/report.md >> "$GITHUB_STEP_SUMMARY"; fi
