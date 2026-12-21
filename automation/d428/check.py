@@ -1,6 +1,8 @@
 """Geometry, force balance and rank reproducibility checks."""
 
 from .aggregate import root
+import hashlib, json
+from pathlib import Path
 from .doe import edges, margin, out
 from .results import design
 import numpy as np, pandas as pd
@@ -17,6 +19,23 @@ def check():
     )
     assert (runs.floor < 1e-7).all() and (runs.frd < 1e-4).all()
     assert (runs.contact_error < 1e-6).all() and (runs.curve_error < 0.01).all()
+    for key in runs.model.unique():
+        folder = root / key
+        m = json.loads((folder / "manifest.json").read_text())
+        design_dir = Path("trials") / m["model"]
+        assert m["model"] == key.split("-", 1)[-1]
+        for file, tag in [("conditions.yaml", "conditions"), ("model.step", "step")]:
+            raw = (design_dir / file).read_bytes()
+            assert m[tag] in [
+                hashlib.sha256(data).hexdigest()
+                for data in (raw, raw.replace(b"\r\n", b"\n"))
+            ], (key, tag)
+        if key.startswith(("native-", "relaxed-")):
+            cycle = pd.read_csv(folder / "contact/front1000.csv")
+            assert cycle.step.tolist() == list(range(1, 9))
+            assert np.isfinite(
+                cycle.loc[cycle.step.isin([3, 5, 7]), "peak_goodman"]
+            ).all()
     rows = []
     for name in df.id.unique():
         d = design(name)

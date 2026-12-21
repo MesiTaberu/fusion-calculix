@@ -168,6 +168,14 @@ def report():
         "![収束](mesh.png)",
         "[収束率](convergence.csv)　[Cの改善率](fine-gain.csv)　[反力・計算時間・メモリ](runs.csv)",
     )
+    if w in c.index:
+        gain = read("fine-gain").set_index("id").loc[w]
+        case = c.loc[w]
+        run = read("runs")
+        say(
+            f"**{w} と D427E のC比較**　軸力 {gain['T']:.1f}%減、せん断力 {gain.V:.1f}%減、鋼ピーク {gain.steel:.1f}%減、全体最大変位 {-gain.umax:.1f}%増。天板鉛直最大 {case.uz:.3f} mm、中央 {abs(case.center):.3f} mm。SS400の仮定降伏点245 MPaを鋼ピークで割った参考比 {245 / case.steel:.2f}。局所治具試験や木部の余裕とは別の指標。",
+            f"この載荷段階は {case.seconds / 60:.1f} 分、ソルバーのピーク {case.peak_MiB / 1024:.2f} GiB。全 {len(run)} 平衡行の最大反力残差 {run.residual_N.max():.3g} N、最大モーメント残差 {run.moment_Nmm.max():.3g} N mm。重複した初期状態を含む。",
+        )
     say(
         "### 面対面摩擦接触の3回目",
         "前縁1000 N時の天板中央変位の絶対値、最大接触圧、鋼Goodman振幅。列は公称100 N / 30 N。主解析の平均残存率制御と異なる。",
