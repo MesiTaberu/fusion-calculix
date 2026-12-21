@@ -35,10 +35,10 @@ def summary():
  a=ax[0];a.set_title('FEM   /   relative to D427E')
  for name,r in q.iterrows():
     a.scatter(r.kg,r.durable,s=40*r['count'],c='#19766d' if r.pareto else '#aaa')
-    a.annotate(name,(r.kg,r.durable),xytext=(3,3),textcoords='offset points',fontsize=8)
+    a.annotate(name,(r.kg,r.durable),xytext={"margin":(5,-8),"score":(5,7),"plus":(-25,-9),"position":(-33,-9),"minus":(-1,6),"trim":(-26,6),"reference":(2,-9),"n2":(0,-10)}.get(name,(3,3)),textcoords='offset points',fontsize=8)
  a.set(xlabel='Steel mass ratio',ylabel='Durability index  (lower better)')
- a=ax[1];a.set_title('Screening   /   best observed score')
- for method,g in pd.read_csv(out/'methods.csv').groupby('method'):a.plot(g.calls,g.best,label=method)
+ a=ax[1];a.set_title('Screening   /   best so far')
+ for method,g in pd.read_csv(out/'methods.csv').groupby('method'):a.plot(g.calls,g.best.cummin(),label=method)
  gp=pd.read_csv(out/'gp.csv');a.plot(gp.calls,gp.best,label='GP-EI');a.legend();a.set_xlabel('Model calls')
  a=ax[2];z=pd.read_csv(out/'sensitivity.csv').pivot(index='variable',columns='tier',values='share')
  z.loc[z.max(axis=1).nlargest(9).index].plot.bar(ax=a,color=['#1d7976','#eea855'],rot=25);a.set_title('Screening   /   permutation importance')

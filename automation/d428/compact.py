@@ -6,6 +6,9 @@ for name,d in folders().items():
  sub=Path('compact')/name
  sub.mkdir(exist_ok=True,parents=True)
  shutil.copy(d/'comparison.csv',sub)
+ if (d/'manifest.json').exists():shutil.copy(d/'manifest.json',sub)
+ for f in d.glob('*/*/history.csv'):
+    shutil.copy(f,sub/(f.parent.parent.name+f.parent.name+'-history.csv'))
  if (d/'contact').exists():shutil.copytree(d/'contact',sub/'contact',dirs_exist_ok=True)
  if name.startswith('spectrum-') and len(pd.read_csv(d/'comparison.csv'))==7:
     pd.DataFrame([metrics(name[9:],d,True)]).to_csv(sub/'spectrum.csv',index=False)

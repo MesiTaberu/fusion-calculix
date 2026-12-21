@@ -15,6 +15,15 @@ def collect():
     if (d/'contact/front1000.csv').exists():cycles.append(pd.read_csv(d/'contact/front1000.csv').assign(id=d.name))
  runs=pd.concat(raw,ignore_index=True);runs.to_csv(out/'runs.csv',index=False)
  if spec:pd.concat(spec).to_csv(out/'spectrum.csv',index=False)
+ hist=[];schema=[]
+ for d in sorted(root.iterdir()):
+    if (d/'manifest.json').exists():
+        item=json.loads((d/'manifest.json').read_text())
+        schema.append(dict(id=d.name,**{k:item[k] for k in ['sha','engine','step','conditions','solver']}))
+    for path in sorted(d.glob('*-history.csv')):
+        hist.append(pd.read_csv(path).assign(id=d.name,case=path.stem[:-8]))
+ if hist:pd.concat(hist).to_csv(out/'iterations.csv',index=False)
+ if schema:pd.DataFrame(schema).to_csv(out/'sources.csv',index=False)
  if cycles:pd.concat(cycles).to_csv(out/'cycles.csv',index=False)
  df=pd.concat(metrics,ignore_index=True);df.to_csv(out/'performance.csv',index=False)
  q=rank(df)

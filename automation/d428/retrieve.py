@@ -3,7 +3,8 @@ from pathlib import Path
 dest=Path('.femcache/artifacts');dest.mkdir(exist_ok=True)
 def fetch(task):
  rid,name=task
- r=sp.run(['gh','run','download',rid,'-n',name,'-D',str(dest/name)],capture_output=True,timeout=480)
+ try:r=sp.run(['gh','run','download',rid,'-n',name,'-D',str(dest/name)],capture_output=True,timeout=480)
+ except sp.TimeoutExpired:print(name,"timed out");return
  if r.returncode==0:(dest/name/'retrieved').touch();print(name,'ok',flush=True)
  else:print(name,r.stderr[:128],flush=True)
 ids=list(sys.argv[1:])

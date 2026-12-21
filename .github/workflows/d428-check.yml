@@ -68,7 +68,8 @@ jobs:
           path: engine/.femcache/meshes
           key: d428-mesh-${{ env.ENGINE }}-${{ matrix.name }}-${{ hashFiles('trials/**/conditions.yaml','trials/**/model.step') }}
           restore-keys: d428-mesh-${{ env.ENGINE }}-${{ matrix.name }}-
-      - uses: actions/cache@v5
+      - uses: actions/cache/restore@v5
+        id: resume
         with:
           path: |
             engine/.femcache/d425/*/*.npz
@@ -76,7 +77,8 @@ jobs:
             engine/.femcache/d425/*/info.json
             engine/.femcache/d425/*/*.inp
             engine/.femcache/d425/*/weights.json
-          key: d428-check-${{ matrix.name }}-${{ env.ENGINE }}-${{ hashFiles('automation/d428/run.py','automation/d428/engine.patch','trials/**/conditions.yaml','trials/**/model.step') }}
+          key: d428-check-${{ matrix.name }}-${{ env.ENGINE }}-${{ hashFiles('automation/d428/run.py','automation/d428/engine.patch','trials/**/conditions.yaml','trials/**/model.step') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: d428-check-${{ matrix.name }}-${{ env.ENGINE }}-${{ hashFiles('automation/d428/run.py','automation/d428/engine.patch','trials/**/conditions.yaml','trials/**/model.step') }}-
       - run: |
           cd engine
           git apply ../automation/d428/engine.patch
@@ -87,6 +89,16 @@ jobs:
         run: |
           if test -f output/report.md; then cat output/report.md >> "$GITHUB_STEP_SUMMARY"; fi
           echo "Job status = ${{ job.status }}" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/cache/save@v5
+        if: always() && hashFiles('engine/.femcache/d425/*/info.json') != ''
+        with:
+          path: |
+            engine/.femcache/d425/*/*.npz
+            engine/.femcache/d425/*/*.csv
+            engine/.femcache/d425/*/info.json
+            engine/.femcache/d425/*/*.inp
+            engine/.femcache/d425/*/weights.json
+          key: ${{ steps.resume.outputs.cache-primary-key }}
       - uses: actions/upload-artifact@v6
         if: always()
         with:

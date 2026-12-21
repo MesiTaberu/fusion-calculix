@@ -68,13 +68,15 @@ jobs:
           path: engine/.femcache/meshes
           key: d428-v1-${{ env.ENGINE }}-${{ matrix.name }}-${{ hashFiles(format('trials/{0}/*',matrix.name)) }}
           restore-keys: d428-v1-${{ env.ENGINE }}-${{ matrix.name }}-
-      - uses: actions/cache@v5
+      - uses: actions/cache/restore@v5
+        id: resume
         with:
           path: |
             engine/.femcache/d425/*/*.npz
             engine/.femcache/d425/*/*.csv
             engine/.femcache/d425/*/info.json
-          key: d428-state-${{ env.ENGINE }}-${{ hashFiles('automation/d428/run.py','automation/d428/engine.patch',format('trials/{0}/*',matrix.name)) }}
+          key: d428-state-${{ env.ENGINE }}-${{ hashFiles('automation/d428/run.py','automation/d428/engine.patch',format('trials/{0}/*',matrix.name)) }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: d428-state-${{ env.ENGINE }}-${{ hashFiles('automation/d428/run.py','automation/d428/engine.patch',format('trials/{0}/*',matrix.name)) }}-
       - run: |
           cd engine
           git apply ../automation/d428/engine.patch
@@ -83,6 +85,14 @@ jobs:
         run: |
           if test -f output/report.md; then cat output/report.md >> "$GITHUB_STEP_SUMMARY"; fi
           echo "Job status = ${{ job.status }}" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/cache/save@v5
+        if: always() && hashFiles('engine/.femcache/d425/*/info.json') != ''
+        with:
+          path: |
+            engine/.femcache/d425/*/*.npz
+            engine/.femcache/d425/*/*.csv
+            engine/.femcache/d425/*/info.json
+          key: ${{ steps.resume.outputs.cache-primary-key }}
       - uses: actions/upload-artifact@v6
         if: always()
         with:

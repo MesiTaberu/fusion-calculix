@@ -16,10 +16,10 @@ def draw(name,d,sub):
     tri=e[ids][:,[[0,1,2],[0,1,3],[0,2,3],[1,2,3]]].reshape(-1,3)
     _,i,c=np.unique(np.sort(tri),axis=0,return_index=True,return_counts=True)
     idx=i[c==1];points=x[tri[idx]]
-    view=np.array([.38 if 'R' not in str(m['names'][j]) else -.38,-1,-.51])
+    view=np.array([.38 if 'R' not in str(m['names'][j]) else -.38,-1,-.51]) if label.startswith('|U|') else np.array([.9 if 'R' not in str(m['names'][j]) else -.9,-1,-.78])
     view/=np.linalg.norm(view);r=np.cross([0,0,1],view);r/=np.linalg.norm(r)
     order=np.argsort(points.mean(1)@view)
     pc=PolyCollection((points@np.array([r,np.cross(view,r)]).T)[order],array=val[idx//4][order],cmap='viridis',clim=lim,edgecolors='face',linewidths=.25)
-    ax.add_collection(pc);ax.autoscale_view();ax.set_aspect('equal');ax.axis('off');ax.set_title(label+'   [%.2f, %.2f]'%(min(val),max(val)))
+    ax.add_collection(pc);ax.autoscale_view();ax.set_aspect('equal');ax.axis('off');ax.set_title(label+'   [%.2f, %.2f]'%(min(val),max(val)) + ('   /   corner mean' if label.startswith('|U|') else ''),fontsize=10)
     fig.colorbar(pc,ax=ax,shrink=.78,extend='both')
  fig.savefig(sub/'fields.png',dpi=125);plt.close(fig)
