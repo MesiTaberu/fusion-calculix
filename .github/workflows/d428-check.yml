@@ -32,7 +32,7 @@ jobs:
     if: needs.plan.outputs.names != '[]'
     strategy:
       fail-fast: false
-      max-parallel: 5
+      max-parallel: 12
       matrix:
         name: ${{ fromJSON(needs.plan.outputs.names) }}
     concurrency:
