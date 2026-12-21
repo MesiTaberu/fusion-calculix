@@ -176,6 +176,47 @@ def report():
             f"**{w} と D427E のC比較**　軸力 {gain['T']:.1f}%減、せん断力 {gain.V:.1f}%減、鋼ピーク {gain.steel:.1f}%減、全体最大変位 {-gain.umax:.1f}%増。天板鉛直最大 {case.uz:.3f} mm、中央 {abs(case.center):.3f} mm。SS400の仮定降伏点245 MPaを鋼ピークで割った参考比 {245 / case.steel:.2f}。局所治具試験や木部の余裕とは別の指標。",
             f"この載荷段階は {case.seconds / 60:.1f} 分、ソルバーのピーク {case.peak_MiB / 1024:.2f} GiB。全 {len(run)} 平衡行の最大反力残差 {run.residual_N.max():.3g} N、最大モーメント残差 {run.moment_Nmm.max():.3g} N mm。重複した初期状態を含む。",
         )
+    fine = read("fine")
+    if set(fine.query("level=='E'").id) >= {"reference", w}:
+        say(
+            "### 追加細分化 D・E",
+            "圧力と回転の検証用にDとEを追加。C→DとD→Eの両方で判定。Eの全体・鋼・穴寸法は18/4/1.8 mm。",
+        )
+        e = fine[fine.level == "E"].set_index("id")
+        table(
+            "案|水準|千自由度|分|GiB|回転 °|圧 MPa",
+            [
+                [
+                    v.id,
+                    v.level,
+                    round(v.dof / 1000),
+                    f"{v.seconds / 60:.1f}",
+                    f"{v.peak_MiB / 1024:.2f}",
+                    f"{v.rotation:.4f}",
+                    f"{v.pressure:.4f}",
+                ]
+                for v in fine.itertuples()
+                if v.id in ["reference", w] and v.level in "CDE"
+            ],
+        )
+        table(
+            "指標・絶対値|D427E・E|trim・E|増減|C→D|D→E|trim収束",
+            [
+                [
+                    k,
+                    f"{abs(e.loc['reference', k]):.4f}",
+                    f"{abs(e.loc[w, k]):.4f}",
+                    f"{100 * (e.loc[w, k] / e.loc['reference', k] - 1):+.2f}%",
+                    f"{v.CD:+.2f}%",
+                    f"{v.DE:+.2f}%",
+                    "達成" if v.last_two_stable else "未達",
+                ]
+                for k, v in z[z.id == w].set_index("metric").iterrows()
+            ],
+        )
+        say(
+            "umax は全体最大変位、center は天板中央鉛直変位、rotation は接合部回転。T は軸力、V はせん断力、steel は鋼ピーク、pressure は接触圧。未達の指標は判定保留。"
+        )
     say(
         "### 面対面摩擦接触の3回目",
         "前縁1000 N時の天板中央変位の絶対値、最大接触圧、鋼Goodman振幅。列は公称100 N / 30 N。主解析の平均残存率制御と異なる。",

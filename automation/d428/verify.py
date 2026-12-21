@@ -14,9 +14,14 @@ def compare():
     for name in r.index:
         if "C-" + name not in r.index or "B-" + name not in r.index:
             continue
-        a = r.loc[[name, "B-" + name, "C-" + name]].copy()
+        levels = "ABC"
+        if "D-" + name in r.index:
+            levels += "D"
+            if "E-" + name in r.index:
+                levels += "E"
+        a = r.loc[[name] + [i + "-" + name for i in levels[1:]]].copy()
         a["id"] = name
-        a["level"] = list("ABC")
+        a["level"] = list(levels)
         groups.append(a)
         for field, t in zip(k, tol):
             y = abs(a[field].to_numpy())
@@ -31,8 +36,15 @@ def compare():
                     AB=delta[0],
                     BC=delta[1],
                     limit=t,
-                    stable=max(abs(delta)) <= t,
-                    monotone=np.prod(delta) > 0,
+                    stable=max(abs(delta[:2])) <= t,
+                    D=y[3] if len(y) > 3 else np.nan,
+                    E=y[4] if len(y) > 4 else np.nan,
+                    CD=delta[2] if len(delta) > 2 else np.nan,
+                    DE=delta[3] if len(delta) > 3 else np.nan,
+                    last=levels[-1],
+                    last_two_stable=max(abs(delta[-2:])) <= t,
+                    final_spread_pct=np.ptp(y[-3:]) * 100 / y[-1],
+                    monotone=bool((delta > 0).all() or (delta < 0).all()),
                     spread_pct=np.ptp(y) * 100 / y[-1],
                 )
             )
