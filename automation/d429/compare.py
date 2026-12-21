@@ -27,6 +27,8 @@ def summarize():
         d = p.parent
         key = d.name.rsplit("-", 2)[0]
         name = key.split("-")[-1]
+        if name.startswith("D430"):
+            continue
         meta = json.loads((d / "manifest.json").read_text())
         assert meta["model"] == name
         for file, col in [("model.step", "step"), ("conditions.yaml", "conditions")]:
