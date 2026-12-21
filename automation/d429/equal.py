@@ -48,3 +48,14 @@ if __name__ == "__main__":
         v = volume(path / "model.step")
         print(name, t, v, v / ref, flush=True)
         assert abs(v - predicted(d, t)) < 0.1
+
+    # Same thickness, hole layout, root width, bend, installation and volume.
+    d = design("reference")
+    for s in d.values():
+        s.update(profile=[80, 25, 0, 0, 0], tip_radius=20)
+    length = 80 + (ref - predicted(d, 6)) / (16 * 50 * 6)
+    for s in d.values():
+        s["profile"][0] = float(length)
+    path = Path("trials/D430iso")
+    export(path, d)
+    assert abs(volume(path / "model.step") - ref) < 0.1
