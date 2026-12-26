@@ -1,5 +1,9 @@
 # Google Colab CLI の初期設定
 
+**共通解析の認証は[非公開の共通側](https://github.com/MesiTaberu/furniture-fem#colab)で一度だけ設定します。** [標準デスク](https://github.com/MesiTaberu/furniture-fem/actions/workflows/desk.yml) ・ [接合部](https://github.com/MesiTaberu/furniture-fem/actions/workflows/joints.yml) ・ [利用状況の確認](https://github.com/MesiTaberu/furniture-fem/actions/workflows/colab-check.yml) ・ [PC とスマートフォンでの起動方法](github_actions.md#共通解析)
+
+以下はこのリポジトリで独立して動かしていた経路の説明です。共通側からこのリポジトリの Secrets は参照されません。
+
 ## Actions での診断
 
 Actions の Colab diagnostic を main で手動実行する。通常は利用状況の取得のみ。cpu_smoke を選ぶと事前判定を通った場合だけ標準RAMのCPUを作り、短い加算テスト後に停止する。診断成功は割当成功を意味しない。Job Summary の起動見送り、CPU演算成功、停止後の行を確認する。

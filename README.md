@@ -1,5 +1,9 @@
 # StandFEM | Fusion と CalculiX で家具を解析する
 
+**共通解析（管理者向け・非公開）**　[デスク v02 / v03](https://github.com/MesiTaberu/furniture-fem/actions/workflows/desk.yml) ・ [D430 / D425〜D427](https://github.com/MesiTaberu/furniture-fem/actions/workflows/joints.yml) ・ [起動方法](docs/github_actions.md#共通解析)
+
+Colab を使う場合は上のリンクから main を選択。PC では `python run_fem.py desk backend=colab loadcases=LC04`。共通側にアクセスできるアカウントが必要です。
+
 [STEPと条件ファイルだけで自動解析](docs/two_file_study.md) ・ [D426の入力](studies/d426) ・ [手動実行](https://github.com/MesiTaberu/fusion-calculix/actions/workflows/standfem.yml)
 
 [D427 金具の6案と締結力低下後の比較](docs/results/d427/README.md)

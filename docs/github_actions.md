@@ -1,5 +1,21 @@
 # iPhoneからの実行
 
+## 共通解析
+
+[標準のデスク](https://github.com/MesiTaberu/furniture-fem/actions/workflows/desk.yml) または [D430 などの接合部](https://github.com/MesiTaberu/furniture-fem/actions/workflows/joints.yml) → **Run workflow** → **main**。共通側の非公開リポジトリに書込権限のあるアカウントを使用します。結果とログもそちらで開きます。非公開画面は権限がなければ 404 になります。
+
+GitHub CLI で `gh auth login` 済みならこのフォルダからも起動できます。送るのは実行条件のみ。手元の変更はアップロードされません。
+
+```sh
+python run_fem.py desk backend=colab variant=v03 mesh=coarse loadcases=LC04
+python run_fem.py joints backend=colab model=D430std
+python run_fem.py check mode=usage
+```
+
+`--dry-run` で送信先と条件を表示。`python run_fem.py joints --web` で手動画面を開きます。Colab に限定するなら `backend=colab-only`。通常の `colab` は開始前に利用できない場合だけ GitHub CPU を使います。実行した計算機は Summary と `backend.json` に記録されます。入力、エンジンの固定版は `request.json` を参照してください。認証は共通側の [設定手順](https://github.com/MesiTaberu/furniture-fem#colab) に従います。この起動方法で公開側に認証を登録する必要はありません。
+
+## このリポジトリ内の従来の実行
+
 [Actions](https://github.com/MesiTaberu/fusion-calculix/actions) をSafariで開き、書込権限のあるアカウントでログインする。Run workflowが見えない場合はデスクトップ用Webサイトを開く。
 
 1. [FEM analysis](https://github.com/MesiTaberu/fusion-calculix/actions/workflows/fem-analysis.yml) または [FEM study](https://github.com/MesiTaberu/fusion-calculix/actions/workflows/fem-study.yml) → Run workflow → main。
