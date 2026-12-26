@@ -4,6 +4,8 @@
 
 Colab を使う場合は上のリンクから main を選択。PC では `python run_fem.py desk backend=colab loadcases=LC04`。共通側にアクセスできるアカウントが必要です。
 
+共通側の既定設定では、保有 CU があると `colab` は GitHub CPU で計算し、`colab-only` は起動を見送ります。今回だけ保有 CU を使う場合は `backend=colab-prepaid` を選びます。実行先は結果の `backend.json` で確認できます。
+
 [STEPと条件ファイルだけで自動解析](docs/two_file_study.md) ・ [D426の入力](studies/d426) ・ [手動実行](https://github.com/MesiTaberu/fusion-calculix/actions/workflows/standfem.yml)
 
 [D427 金具の6案と締結力低下後の比較](docs/results/d427/README.md)

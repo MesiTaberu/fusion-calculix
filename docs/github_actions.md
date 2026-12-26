@@ -12,7 +12,7 @@ python run_fem.py joints backend=colab model=D430std
 python run_fem.py check mode=usage
 ```
 
-`--dry-run` で送信先と条件を表示。`python run_fem.py joints --web` で手動画面を開きます。Colab に限定するなら `backend=colab-only`。通常の `colab` は開始前に利用できない場合だけ GitHub CPU を使います。実行した計算機は Summary と `backend.json` に記録されます。入力、エンジンの固定版は `request.json` を参照してください。認証は共通側の [設定手順](https://github.com/MesiTaberu/furniture-fem#colab) に従います。この起動方法で公開側に認証を登録する必要はありません。
+`--dry-run` で送信先と条件を表示。`python run_fem.py joints --web` で手動画面を開きます。Colab に限定するなら `backend=colab-only`。通常の `colab` は開始前に利用できない場合だけ GitHub CPU を使います。既定では保有 CU があると Colab の割り当てを見送ります。`backend=colab-prepaid` はその実行に限り保有 CU での計算を許可し、Colab が使えない場合は中止します。実行した計算機は Summary と `backend.json` に記録されます。入力、エンジンの固定版は `request.json` を参照してください。認証は共通側の [設定手順](https://github.com/MesiTaberu/furniture-fem#colab) に従います。この起動方法で公開側に認証を登録する必要はありません。
 
 ## このリポジトリ内の従来の実行
 
